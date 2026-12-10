@@ -705,12 +705,6 @@ function gpBuildMenu() {
       logs: '<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3" fill="#526579"/><path d="M11 11h10M11 16h10M11 21h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
       "owner-settings":
         '<svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 8v7c0 7-4.7 11.5-11 14-6.3-2.5-11-7-11-14V8z" fill="#d69224"/><path d="m11 16 3 3 7-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      "owner-themes":
-        '<svg viewBox="0 0 32 32" fill="none"><path d="M6 7h20v18H6z" fill="#39724b"/><path d="M10 12h12M10 17h8M10 22h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
-      "owner-icons":
-        '<svg viewBox="0 0 32 32" fill="none"><circle cx="10" cy="10" r="4" fill="#39724b"/><circle cx="22" cy="10" r="4" fill="#d69224"/><circle cx="10" cy="22" r="4" fill="#7b68ee"/><circle cx="22" cy="22" r="4" fill="#e76a4b"/></svg>',
-      "owner-games":
-        '<svg viewBox="0 0 32 32" fill="none"><rect x="3" y="8" width="26" height="17" rx="5" fill="#7b68ee"/><path d="M9 16h6m-3-3v6m9-2h.1m3-3h.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
       "owner-mutes":
         '<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11" r="6" fill="#526579"/><path d="M5 28c.7-6.2 4.5-9 11-9s10.3 2.8 11 9M24 6l5 5m0-5-5 5" stroke="#526579" stroke-width="2.4" stroke-linecap="round"/></svg>',
       "blocked-words":
