@@ -109,58 +109,11 @@ De websiteversie staat in [`website/`](website/) en gebruikt dezelfde chat, prof
 
 De website kan de lokaal opgeslagen punten en accentkleur lezen wanneer ze in dezelfde browser wordt geopend. Punten worden daarvoor niet naar een Yalsify-server gestuurd. De website en de extensie gebruiken wel dezelfde backend voor de chat en gedeelde scoreborden.
 
-## Database instellen
-
-De chat, klasgroepen, thema’s en gedeelde scoreborden gebruiken Supabase. De SQL-bestanden staan in [`sql/`](sql/). Voer ze uit in de SQL Editor van hetzelfde Supabase-project, in de volgorde die bij jouw installatie past.
-
-Belangrijke scripts zijn:
-
-- `chat-setup.sql` voor de basis van de chat;
-- `yalsify-minigame-leaderboards.sql` voor gedeelde minigame-scoreborden en ownerbeheer;
-- `yalsify-profile-themes.sql` voor de thema-bibliotheek;
-- `yalsify-class-groups.sql` voor klasgroepen;
-- de overige `chat-*.sql`- en `discord-*.sql`-bestanden voor extra chatfuncties, moderatie en Discord-webhooks.
-
-Voor de website-chat moet `https://codevictorini.github.io/yalsifyweb/html/index.html` als redirect-URL zijn toegestaan in de Supabase Auth-configuratie.
-
 ## Machtigingen en privacy
 
 Yalsify gebruikt browseropslag voor lokale instellingen, punten, notities, flashcards, spelinstellingen en persoonlijke records. De extensie vraagt daarnaast machtigingen voor meldingen, identiteitsaanmelding en het detecteren van andere geïnstalleerde Smartschool-extensies.
 
 De extensie werkt op Smartschool-pagina’s onder `*.smartschool.be`. Ze gebruikt netwerktoegang voor de Yalsify-website, Supabase en de gekozen AI-provider. Controleer officiële punten en schoolinformatie altijd in Smartschool zelf.
-
-## Mapstructuur
-
-```text
-chrome/             Chrome-extensie
-firefox/            Firefox-extensie
-website/            Website voor GitHub Pages
-sql/                Supabase SQL-scripts
-data/               Gegevensbestanden, zoals bannedwords.txt
-store-screenshots/  Screenshots voor extensiewinkels
-archive/            Oude back-ups en zip-bestanden
-```
-
-De extensiemappen bevatten elk:
-
-```text
-js/       JavaScript
-html/     Popup en ondersteunende pagina’s
-css/      Stijlen
-images/   Logo’s, iconen en afbeeldingen
-```
-
-## Ontwikkeling
-
-Het project gebruikt losse HTML-, CSS- en JavaScript-bestanden en heeft geen buildstap of package manager. Na een wijziging kun je de extensie opnieuw laden via de extensiebeheerpagina van Chrome of Firefox.
-
-De JavaScript-bestanden kunnen syntactisch worden gecontroleerd met:
-
-```text
-node --check chrome/js/profile.js
-node --check firefox/js/profile.js
-node --check website/js/profile.js
-```
 
 ## Licentie
 
