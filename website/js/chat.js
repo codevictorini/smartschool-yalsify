@@ -13,6 +13,7 @@
   const CHAT_ROOM = "algemeen";
   const MOD_ROOM = "mod";
   const CHAT_MODAL_ID = "gg-gridgrades-chat";
+  const CHAT_MAINTENANCE = true;
   const COUNTING_MODAL_ID = "gg-gridgrades-counting";
   const GUESS_NUMBER_MODAL_ID = "gg-gridgrades-guess-number";
   const WORD_SNAKE_MODAL_ID = "gg-gridgrades-word-snake";
@@ -8123,6 +8124,16 @@
 
   window.ggOpenGridGradesChat = (options = {}) => {
     document.dispatchEvent(new Event("gg-yalsify-close-window"));
+    if (CHAT_MAINTENANCE) {
+      buildChat();
+      const modal = document.getElementById(CHAT_MODAL_ID);
+      const main = modal.querySelector("#gg-chat-main");
+      main.innerHTML = '<section class="gg-chat-gate"><h2>Chat tijdelijk in onderhoud</h2><p>De Yalsify-chat is momenteel tijdelijk niet beschikbaar. Probeer het later opnieuw.</p></section>';
+      modal.querySelector("#gg-chat-admin-tools").hidden = true;
+      modal.querySelector("#gg-chat-main").hidden = false;
+      showChatModal();
+      return;
+    }
     buildChat();
     rulesAcceptedForOpening = false;
     const modal = document.getElementById(CHAT_MODAL_ID);
