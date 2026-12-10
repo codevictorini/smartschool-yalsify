@@ -1423,7 +1423,7 @@ function ggBuildModal() {
         <button class="gg-settings-trigger" id="gg-settings-trigger" type="button" aria-expanded="false" aria-controls="gg-settings-popover" aria-label="Punteninstellingen" title="Punteninstellingen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.7 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.7 8.92a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.02 4a1.65 1.65 0 0 0 1-1.51V2.4a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
-        <button class="gg-ads-trigger" id="gg-ads-trigger" type="button" aria-label="Reclame bekijken" title="Reclame">Reclame</button>
+        <button class="gg-ads-trigger" id="gg-ads-trigger" type="button" aria-label="Extensies van dezelfde maker bekijken" title="Extensies van dezelfde maker">Extensies van dezelfde maker</button>
         <button class="gg-tour-btn" id="gg-tour-trigger" type="button" aria-label="Rondleiding met Rossi starten" title="Rondleiding met Rossi">Rondleiding</button>
         <button class="gg-help-trigger" id="gg-help-trigger" type="button" aria-label="Yalsify-help openen" title="Uitleg over Yalsify">?</button>
         <button class="gg-sync-header gg-yals-export" id="gg-yals-sync" type="button" disabled>Sync with YALS</button>
@@ -1482,10 +1482,10 @@ function ggBuildModal() {
     </div>
     <section id="gg-ads-page" hidden aria-labelledby="gg-ads-title">
       <div class="gg-help-inner">
-        <div class="gg-help-top"><button class="gg-help-return" id="gg-ads-return" type="button">← Terug naar punten</button><div><h1 id="gg-ads-title">Reclame</h1><p>Andere extensies en projecten die we je willen laten zien.</p></div></div>
+        <div class="gg-help-top"><button class="gg-help-return" id="gg-ads-return" type="button">← Terug naar punten</button><div><h1 id="gg-ads-title">Extensies van dezelfde maker</h1><p>Andere extensies en projecten van dezelfde maker.</p></div></div>
         <div class="gg-help-grid gg-ads-grid" id="gg-ads-list"></div>
         <article class="gg-help-card gg-ads-howto"><h2>Installeren</h2><p>Open de link, kies <strong>Toevoegen aan Chrome</strong> en herlaad daarna Smartschool. Bekijk altijd de machtigingen die een extensie vraagt voor je hem installeert. Verwijderen kan via <strong>chrome://extensions</strong>.</p></article>
-        <p class="gg-help-note">Dit is reclame voor andere projecten. De links gaan naar de Chrome Web Store. Yalsify is niet verantwoordelijk voor de inhoud van die extensies. Meer volgt binnenkort.</p>
+        <p class="gg-help-note">Hier vind je andere extensies en projecten van dezelfde maker. De links gaan naar de Chrome Web Store. Yalsify is niet verantwoordelijk voor de inhoud van die extensies.</p>
       </div>
     </section>
     <section id="gg-help-page" hidden aria-labelledby="gg-help-title">
@@ -1558,7 +1558,7 @@ function ggBuildModal() {
     helpTabs.hidden = open;
     helpBody.hidden = open;
     helpDisclaimer.hidden = open;
-    el.querySelector(".gg-title").textContent = open ? "Reclame" : "Puntenoverzicht";
+    el.querySelector(".gg-title").textContent = open ? "Extensies van dezelfde maker" : "Puntenoverzicht";
     if (open) {
       helpPage.hidden = true;
       closeSettings();
@@ -1577,7 +1577,7 @@ function ggBuildModal() {
           const titles = document.createElement("div");
           const tag = document.createElement("span");
           tag.className = "gg-ad-tag";
-          tag.textContent = ad.featured ? "Reclame · Uitgelicht" : "Reclame";
+      tag.textContent = ad.featured ? "Extensies van dezelfde maker · Uitgelicht" : "Extensies van dezelfde maker";
           const title = document.createElement("h2");
           title.textContent = ad.name;
           titles.append(tag, title);
@@ -2495,7 +2495,7 @@ const GG_TOUR_STEPS = [
   { target: ".gg-discord-header", title: "Discord", text: "Naar de Yalsify-server voor vragen en meldingen." },
   { target: ".gg-yals-home", title: "YALS", text: "Opent de YALS-website." },
   { target: "#gg-settings-trigger", title: "Punteninstellingen", text: "Kleuren, drempels voor voldoende en goed, en welke onderdelen je ziet." },
-  { target: "#gg-ads-trigger", title: "Reclame", text: "Andere extensies en projecten. De links gaan naar de Chrome Web Store." },
+  { target: "#gg-ads-trigger", title: "Extensies van dezelfde maker", text: "Andere extensies en projecten van dezelfde maker. De links gaan naar de Chrome Web Store." },
   { target: "#gg-tour-trigger", title: "Rondleiding", text: "Start deze rondleiding opnieuw." },
   { target: "#gg-help-trigger", title: "Uitleg", text: "Uitleg bij alle onderdelen van Yalsify." },
   { target: "#gg-yals-sync", title: "Sync with YALS", text: "Stuurt je punten door naar je YALS-account. De knop werkt pas als je punten geladen zijn." },

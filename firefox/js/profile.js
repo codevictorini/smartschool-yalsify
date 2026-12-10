@@ -9845,7 +9845,7 @@ function gpShowWhatsNew(update) {
           <li><strong>Rossi als hulpje</strong><span class="description">Linksonder op Smartschool staat Rossi met een tip, een quote en snelle knoppen naar de timer, flashcards, het notitieblok, de rekenmachine en de AI-chat. Verbergen kan met het kruisje, helemaal uitzetten met Niet meer tonen of in Aanpassen.</span></li>
           <li><strong>Rondleiding in Aanpassen</strong><span class="description">Rossi legt ook Aanpassen uit. Dat start de eerste keer vanzelf, daarna met de knop Rondleiding op dat tabblad.</span></li>
           <li><strong>Rossi in je tools</strong><span class="description">In de timer, flashcards, het notitieblok en het inlogvenster van de games heeft Rossi een kort berichtje. In de samenvatting van het puntenoverzicht reageert hij op je gemiddelde.</span></li>
-          <li><strong>Rondleiding met Rossi</strong><span class="description">De eerste keer dat je het puntenoverzicht opent, wijst Rossi je de onderdelen aan. Opnieuw bekijken kan met de knop Rondleiding naast Reclame.</span></li>
+          <li><strong>Rondleiding met Rossi</strong><span class="description">De eerste keer dat je het puntenoverzicht opent, wijst Rossi je de onderdelen aan. Opnieuw bekijken kan met de knop Rondleiding naast Extensies van dezelfde maker.</span></li>
         </ul>
         <h2>Puntenoverzicht</h2>
         <ul class="updates">
@@ -9863,9 +9863,9 @@ function gpShowWhatsNew(update) {
         <ul class="updates">
           <li><strong>Yalsify in het gebruikersmenu</strong><span class="description">In het menu bij je profielfoto (Profiel, Instellingen berichtgeving, Privacy) staat nu ook Yalsify. Die opent de Yalsify-website in een venster.</span></li>
         </ul>
-        <h2>Reclame</h2>
+        <h2>Extensies van dezelfde maker</h2>
         <ul class="updates">
-          <li><strong>Nieuwe knop Reclame</strong><span class="description">Bovenaan in het resultatenvenster. Daar vind je andere extensies van dezelfde maker: een groot uitgelicht vak voor Samurai Ad Blocker en daaronder Smartschool Mod en Smartschool PuntKlik, met logo, functies en een knop naar de Chrome Web Store.</span></li>
+          <li><strong>Nieuwe knop Extensies van dezelfde maker</strong><span class="description">Bovenaan in het resultatenvenster. Daar vind je andere extensies van dezelfde maker: een groot uitgelicht vak voor Samurai Ad Blocker en daaronder Smartschool Mod en Smartschool PuntKlik, met logo, functies en een knop naar de Chrome Web Store.</span></li>
         </ul>
         <h2>Inloggen en fouten</h2>
         <ul class="updates">
