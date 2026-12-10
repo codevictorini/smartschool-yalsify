@@ -1,0 +1,184 @@
+:root {
+  --bg:      #f9f8f5;
+  --surface: #ffffff;
+  --border:  #e4e1d9;
+  --text:    #1a1a1a;
+  --muted:   #6b6b6b;
+  --accent:  #2563eb;
+  --accent-h:#1d4ed8;
+  --red:     #dc2626;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+/* ── HEADER ── */
+header { border-bottom: 1px solid #e4e1d9; background: #ffffff; position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; align-items: center; height: 56px; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; color: #1a1a1a; text-decoration: none; flex-shrink: 0; }
+.logo img { width: 28px; height: 28px; }
+nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+nav a { display: inline-flex; align-items: center; height: 34px; padding: 0 10px; border-radius: 6px; background: #ffffff; color: #6b6b6b; font-size: 13px; font-weight: 500; transition: background .12s, color .12s; text-decoration: none; }
+nav a:hover { background: #f0ede8; color: #1a1a1a; text-decoration: none; }
+
+/* ── PAGINA ── */
+.page { max-width: 680px; padding: 48px 0 64px; }
+.page-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+.page-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.page h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; }
+
+/* owner knop */
+.btn-edit-mode {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); font-size: 12px; font-weight: 500;
+  transition: border-color .12s, color .12s, background .12s;
+  white-space: nowrap;
+}
+.btn-edit-mode:hover { border-color: #bbb8b0; color: var(--text); background: #f5f3ef; }
+.btn-edit-mode.active { border-color: var(--accent); color: var(--accent); background: #eff4ff; }
+.btn-edit-mode svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* lege staat */
+.empty-state {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.empty-state p { margin-top: 8px; font-size: 13px; }
+
+/* ── SECTIES ── */
+.section { margin-bottom: 32px; }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.section-title-text {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.section-actions { display: flex; gap: 6px; }
+
+/* ── CREDIT RIJEN ── */
+.credit-list { display: flex; flex-direction: column; gap: 2px; }
+.credit {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color .12s;
+}
+.credit:hover { border-color: #bbb8b0; }
+.credit-emoji {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: #f0ede8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; flex-shrink: 0;
+  user-select: none;
+}
+.credit-body { flex: 1; min-width: 0; }
+.credit-name { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credit-desc { font-size: 13px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credit-link { font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+.credit-link:hover { text-decoration: underline; }
+
+/* edit mode: rij controls */
+.credit-edit-controls {
+  display: none; align-items: center; gap: 4px; flex-shrink: 0;
+}
+body.edit-mode .credit-edit-controls { display: flex; }
+body.edit-mode .credit-link { display: none; }
+body.edit-mode .credit:hover { border-color: var(--accent); }
+
+.btn-icon {
+  width: 28px; height: 28px; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); display: grid; place-items: center;
+  transition: border-color .12s, color .12s, background .12s;
+  flex-shrink: 0;
+}
+.btn-icon:hover { border-color: #bbb8b0; color: var(--text); background: #f5f3ef; }
+.btn-icon.danger:hover { border-color: #fca5a5; color: var(--red); background: #fff5f5; }
+.btn-icon svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* drag handle */
+.credit-drag {
+  display: none; cursor: grab; color: var(--muted); padding: 0 2px; flex-shrink: 0;
+}
+body.edit-mode .credit-drag { display: flex; align-items: center; }
+.credit-drag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.credit.dragging { opacity: .4; }
+
+/* secties verbergen/tonen in edit mode */
+body:not(.edit-mode) .section-add-btn { display: none; }
+body:not(.edit-mode) .section-delete-btn { display: none; }
+body:not(.edit-mode) .section-rename-btn { display: none; }
+
+/* ── KNOPPEN algemeen ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 13px; font-weight: 500;
+  transition: border-color .12s, background .12s;
+  white-space: nowrap;
+}
+.btn:hover { border-color: #bbb8b0; background: #f5f3ef; }
+.btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn-primary:hover { border-color: var(--accent-h); background: var(--accent-h); }
+
+/* add-sectie knop */
+.add-section-wrap { margin-bottom: 32px; }
+
+/* ── MODAAL ── */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  width: min(480px, 100%); background: var(--surface);
+  border-radius: 10px; border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12);
+  padding: 24px;
+}
+.modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; }
+.modal-field input[type="text"] {
+  width: 100%; height: 38px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 14px;
+  outline: none; transition: border-color .12s;
+}
+.modal-field input[type="text"]:focus { border-color: var(--accent); }
+.modal-field small { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.modal-cancel { height: 36px; padding: 0 14px; border-radius: 6px; border: none; background: transparent; color: var(--muted); font: inherit; font-size: 13px; }
+.modal-cancel:hover { color: var(--text); text-decoration: underline; }
+.modal-status { font-size: 12px; color: var(--red); min-height: 1.2em; margin-top: 8px; }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 20px 0; margin-top: 8px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); text-decoration: none; }
+
+@media (max-width: 600px) {
+  .page-top { flex-direction: column; gap: 12px; }
+  .credit-desc { display: none; }
+}

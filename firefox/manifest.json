@@ -1,0 +1,102 @@
+{
+  "manifest_version": 3,
+  "name": "Smartschool Yalsify",
+  "short_name": "Yalsify",
+  "version": "7",
+  "description": "Pas Smartschool aan met profielinstellingen, chat, handige tools en resultatenfuncties.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yalsify@gridgrades",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "identity",
+    "notifications",
+    "management"
+  ],
+  "host_permissions": [
+    "https://codevictorini.github.io/yalsifyweb/*",
+    "https://ckyesuxrwsavqmqverdb.supabase.co/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "images/icon_16.png",
+        "images/icon_48.png",
+        "images/icon_128.png",
+        "images/yals-logo.svg",
+        "images/rossi-avatar.png",
+        "images/rossi-banner.png",
+        "images/ad-samurai-ad-blocker.png",
+        "images/ad-smartschool-mod.png",
+        "images/ad-smartschool-puntklik.png",
+        "html/bouncing-logo.html"
+      ],
+      "matches": [
+        "https://*.smartschool.be/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "images/icon_16.png",
+    "48": "images/icon_48.png",
+    "128": "images/icon_128.png"
+  },
+  "action": {
+    "default_title": "Yalsify-punten",
+    "default_popup": "html/popup.html"
+  },
+  "background": {
+    "scripts": [
+      "js/service-worker.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.smartschool.be/*"
+      ],
+      "js": [
+        "js/api-navigation-guard.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.smartschool.be/*"
+      ],
+      "js": [
+        "js/profile.js",
+        "js/emoji-data.js",
+        "js/chat.js",
+        "js/grades-tracker.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.smartschool.be/results*",
+        "https://*.smartschool.be/Resultaten*"
+      ],
+      "js": [
+        "js/results.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://codevictorini.github.io/yalsifyweb/*"
+      ],
+      "js": [
+        "js/grades-bridge-content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}
+

@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --page: #f6f3eb;
+  --panel: #fffdf8;
+  --ink: #263246;
+  --muted: #6e6c63;
+  --line: #ded8cb;
+  --blue: #315fbd;
+  --blue-dark: #294f9e;
+  --blue-pale: #edf1f8;
+  --accent-line: #b7c5df;
+  --focus-outline: #91a9df;
+  --orange: #d9684a;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--page); }
+button, input { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: 3px; }
+.frame { width: min(840px, calc(100% - 40px)); margin: 0 auto; }
+.site-header { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.brand { position: relative; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; object-fit: contain; }
+.brand.has-new-grades::after, .brand.has-no-grades::after { position: absolute; top: -5px; left: 24px; display: grid; width: 17px; height: 17px; place-items: center; border: 2px solid var(--page); border-radius: 50%; color: #fff; content: "!"; font-size: 11px; font-weight: 700; line-height: 1; }
+.brand.has-new-grades::after { background: #258653; }
+.brand.has-no-grades::after { background: #c43d3d; }
+.brand-copy { display: grid; gap: 1px; }
+.brand-copy strong { color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 16px; }
+.brand-copy small { color: var(--muted); font-size: 10px; }
+.back-link { color: var(--muted); font-size: 12px; text-decoration: none; }
+.back-link:hover { color: var(--blue); }
+main { padding: 38px 0 52px; }
+.eyebrow { margin: 0 0 6px; color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { font-family: "Space Grotesk", sans-serif; }
+h1 { margin-bottom: 8px; font-size: 32px; }
+.intro { margin-bottom: 25px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.settings-panel { margin-top: 14px; padding: 21px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.settings-panel h2 { margin: 0 0 5px; font-size: 17px; }
+.panel-copy { margin: 0 0 17px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.color-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
+.color-controls input[type="color"] { width: 46px; height: 40px; padding: 3px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid #26324630; border-radius: 50%; background: var(--swatch); cursor: pointer; }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--swatch); outline-offset: 3px; }
+.reset-button { min-height: 35px; margin-left: auto; padding: 0 11px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); font-size: 11px; cursor: pointer; }
+.reset-button:hover { border-color: var(--blue); color: var(--blue); }
+.feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+.feature-setting { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 12px; }
+.feature-setting input { width: 17px; height: 17px; flex: none; accent-color: var(--blue); cursor: pointer; }
+.settings-status { min-height: 1.4em; margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+.settings-status.error { color: #b8423c; }
+@media (max-width: 600px) {
+  .frame { width: calc(100% - 24px); }
+  main { padding-top: 27px; }
+  h1 { font-size: 28px; }
+  .settings-panel { padding: 17px 15px; }
+  .feature-list { grid-template-columns: 1fr; }
+  .reset-button { margin-left: 0; }
+}

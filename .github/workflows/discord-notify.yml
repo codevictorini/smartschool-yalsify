@@ -1,0 +1,54 @@
+name: Discord update notification
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post update embed
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          commit_message="$(jq -r '(.head_commit.message // "Geen commitomschrijving opgegeven") | if length > 4000 then .[0:3997] + "..." else . end' "$GITHUB_EVENT_PATH")"
+          commit_timestamp="$(jq -r '.head_commit.timestamp // empty' "$GITHUB_EVENT_PATH")"
+          short_sha="${GITHUB_SHA:0:7}"
+          actor_avatar="https://github.com/${GITHUB_ACTOR}.png?size=64"
+          actor_url="${GITHUB_SERVER_URL}/${GITHUB_ACTOR}"
+
+          payload="$(jq -n \
+            --arg title "✨ Yalsify — Update gepubliceerd" \
+            --arg description "$commit_message" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg author "$GITHUB_ACTOR" \
+            --arg actor_avatar "$actor_avatar" \
+            --arg actor_url "$actor_url" \
+            --arg commit "$short_sha" \
+            --arg timestamp "$commit_timestamp" \
+            '{
+              embeds: [{
+                title: $title,
+                description: $description,
+                color: 3066993,
+                author: {
+                  name: $author,
+                  url: $actor_url,
+                  icon_url: $actor_avatar
+                },
+                fields: [
+                  {name: "🌿 Branch", value: ("`" + $branch + "`"), inline: true},
+                  {name: "🔖 Commit", value: ("`" + $commit + "`"), inline: true},
+                  {name: "Official Links", value: "🦊 [Firefox](https://addons.mozilla.org/nl/firefox/addon/yalsify/)\n🌐 [Chrome](https://chromewebstore.google.com/detail/yalsify-smartschool/milkjfkemfcabnobbbobmimndgbfgmcp?authuser=0&hl=en)", inline: false},
+                  {name: "📦 Beschikbaarheid", value: "De update is nog niet in de extensie gepusht. De devs zullen je wel informeren als dat er is.", inline: false}
+                ],
+                footer: {text: "Yalsify  •  GitHub update"}
+              } + (if $timestamp == "" then {} else {timestamp: $timestamp} end)]
+            }')"
+
+          curl --fail-with-body --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$payload" \
+            "$DISCORD_WEBHOOK"

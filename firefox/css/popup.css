@@ -1,0 +1,36 @@
+:root { color-scheme:light;--paper:#f6f3eb;--card:#fffdf8;--ink:#243247;--muted:#6b7280;--line:#ded8cb;--accent:#ff520e;--accent-dark:#d13d00;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper); }
+* { box-sizing:border-box; }
+body { width:340px;margin:0;padding:16px; }
+main { padding:18px;border:1px solid var(--line);background:var(--card); }
+header { display:flex;align-items:center;gap:9px;padding-bottom:13px;border-bottom:1px solid var(--line); }
+header img { width:28px;height:28px;object-fit:contain; }
+header strong { font-family:Georgia,"Times New Roman",serif;font-size:18px; }
+.eyebrow { margin:18px 0 4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase; }
+#average { display:block;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-size:42px;font-weight:600;line-height:1.1; }
+#count,#status { display:block;margin-top:8px;color:var(--muted);font-size:11px;line-height:1.5; }
+#grade-badge-status { display:block;margin-top:10px;padding:8px 9px;border-left:3px solid transparent;font-size:10px;line-height:1.5; }
+#grade-badge-status.error { border-color:#c43d3d;background:#fff0ee;color:#8f2d2d; }
+#grade-badge-status.success { border-color:#258653;background:#edf8f1;color:#1d6a41; }
+#grade-badge-status.disabled { border-color:var(--line);background:#f8f6f1;color:var(--muted); }
+.alert-option { display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:11px;line-height:1.4;cursor:pointer; }
+.alert-option input { width:15px;height:15px;margin:0;accent-color:var(--accent); }
+a { display:flex;min-height:38px;align-items:center;justify-content:center;margin-top:17px;border:1px solid var(--accent);background:var(--accent);color:white;font-size:12px;font-weight:650;text-decoration:none; }
+a:hover { border-color:var(--accent-dark);background:var(--accent-dark); }
+.yalsify-toggle { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:8px 0;color:var(--ink);font-size:11px;cursor:pointer; }
+.yalsify-toggle input { width:16px;height:16px;margin:0;accent-color:var(--accent); }
+#yalsify-toggle-status { display:block;color:var(--muted);font-size:10px;line-height:1.5; }
+.extensions { margin-top:16px;padding-top:14px;border-top:1px solid var(--line); }
+.extensions h2 { margin:0;color:var(--ink);font-size:12px; }
+.extensions-intro { margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.5; }
+#extensions-status { display:block;margin-top:9px;color:var(--muted);font-size:10px;line-height:1.5; }
+#extensions-list { display:grid;gap:8px;max-height:180px;overflow:auto;margin-top:8px; }
+.extension-card { padding:9px;border:1px solid var(--line);border-radius:5px;background:#fff; }
+.extension-card strong { display:block;font-size:11px; }
+.extension-meta,.extension-description,.extension-compatibility { display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.45; }
+.extension-compatibility.overlap { color:#8f4b12; }
+.extension-compatibility.clear { color:#1d6a41; }
+
+.whatsnew-btn { display:flex;width:100%;min-height:36px;align-items:center;justify-content:center;margin-top:14px;border:1px solid var(--accent);border-radius:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;font-weight:650;cursor:pointer; }
+.whatsnew-btn:hover { background:rgba(255,82,14,.08); }
+#whats-new-status { display:block;margin-top:6px;font-size:11px; }
+#whats-new-status[hidden] { display:none; }

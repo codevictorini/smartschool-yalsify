@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yalsify-punten</title>
+<link rel="stylesheet" href="../css/popup.css">
+  </head>
+  <body>
+    <main>
+      <header><img src="../images/icon_48.png" alt=""><strong>Yalsify</strong></header>
+      <label class="yalsify-toggle"><span id="yalsify-toggle-label">Yalsify-extensie aan</span><input id="yalsify-enabled" type="checkbox" checked aria-label="Yalsify-extensie aanzetten"></label>
+      <span id="yalsify-toggle-status" role="status" aria-live="polite" hidden></span>
+      <p class="eyebrow">Gemiddelde van je punten</p>
+      <strong id="average">—</strong>
+      <span id="count">Punten worden automatisch bijgehouden.</span>
+      <span id="status" role="status" aria-live="polite">Open Smartschool met de extensie; je punten worden automatisch bijgewerkt.</span>
+      <span id="grade-badge-status" role="status" aria-live="polite" hidden></span>
+      <label class="alert-option"><input id="grade-alert" type="checkbox" checked><span>Toon ! bij nieuwe of ontbrekende punten</span></label>
+      <label class="alert-option"><input id="streak-enabled" type="checkbox" checked><span>Toon de streak op de startpagina</span></label>
+      <button id="whats-new-btn" type="button" class="whatsnew-btn">Toon What's new</button>
+      <span id="whats-new-status" role="status" aria-live="polite" hidden></span>
+      <a href="https://codevictorini.github.io/yalsifyweb/" target="_blank" rel="noopener noreferrer">Open Yalsify ↗</a>
+      <section class="extensions" aria-labelledby="extensions-title">
+        <h2 id="extensions-title">Andere Smartschool-extensies</h2>
+        <p class="extensions-intro">Bekijk welke extensies zijn geïnstalleerd en of ze ook toegang hebben tot Smartschool. Gedeelde toegang kan overlappen, maar betekent niet automatisch dat er een bug is.</p>
+        <span id="extensions-status" role="status" aria-live="polite">Geïnstalleerde extensies controleren…</span>
+        <div id="extensions-list"></div>
+      </section>
+      <section class="extensions" aria-labelledby="extensions-title">
+        <h2 id="extensions-title">credits</h2>
+        <p class="extensions-intro">deze extensie is gemaakt door de belgische dev victorini en de leerwebsite yals(yals.netlify.app)</p>
+        <span id="extensions-status" role="status" aria-live="polite">bekijk de andere extensies van victorini en zeker ook de website (codevictorini.github.io/yalsifyweb)</span>
+        <div id="extensions-list"></div>
+      </section>
+    </main>
+    <script src="../js/popup.js"></script>
+    <script src="../js/smartschool-extensions.js"></script>
+  </body>
+</html>
