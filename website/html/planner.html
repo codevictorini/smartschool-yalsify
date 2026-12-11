@@ -1,70 +1,79 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f8fa">
-    <meta name="description" content="Beheer je eigen studietaken en bewaarde links met Yalsify.">
-    <title>Yalsify · Planning & favorieten</title>
-    <link rel="icon" href="../images/icon_128.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/planner.css">
-  </head>
-  <body>
-    <div class="frame">
-      <header class="masthead">
-        <a class="brand" href="index.html">
-          <img src="../images/icon_128.png" alt="">
-          <span><strong>Yalsify</strong><small>Jouw Smartschool, slimmer.</small></span>
-        </a>
-        <a class="back-link" href="index.html">← Terug naar start</a>
-      </header>
-      <main>
-        <p class="eyebrow">Een beetje meer overzicht</p>
-        <h1>Planning & favorieten</h1>
-        <p class="intro">Bewaar je eigen studietaken en links op dit apparaat. Deze persoonlijke lijst is niet gekoppeld aan of gesynchroniseerd met je Smartschool-account.</p>
-        <section class="panel week-panel" aria-labelledby="week-title">
-          <div class="week-head">
-            <div><h2 id="week-title">Mijn week</h2><p id="week-range" class="status">Lesuren en taken uit je Smartschool-planner.</p></div>
-            <div class="week-nav" aria-label="Week kiezen">
-              <button type="button" id="week-prev" aria-label="Vorige week">←</button>
-              <button type="button" id="week-today">Vandaag</button>
-              <button type="button" id="week-next" aria-label="Volgende week">→</button>
-            </div>
-          </div>
-          <div class="week-grid" id="week-grid"></div>
-          <p class="status" id="planner-status" role="status" aria-live="polite"></p>
-        </section>
-        <div class="columns">
-          <section class="panel" aria-labelledby="tasks-title">
-            <h2 id="tasks-title">Mijn taken</h2>
-            <p>Schrijf op wat je nog wilt doen en vink het af als je klaar bent.</p>
-            <form class="form" id="task-form">
-              <input id="task-title" type="text" maxlength="160" placeholder="Bijvoorbeeld: hoofdstuk 3 herhalen" aria-label="Nieuwe taak" required>
-              <button type="submit">Taak toevoegen</button>
-              <input id="task-date" type="date" aria-label="Optionele deadline">
-            </form>
-            <p class="status" id="task-status" role="status" aria-live="polite"></p>
-            <ul class="list" id="task-list" aria-label="Taken"></ul>
-          </section>
-          <section class="panel" aria-labelledby="favorites-title">
-            <h2 id="favorites-title">Bewaarde links</h2>
-            <p>Bewaar websites die je vaak gebruikt. Alleen http- en https-links zijn toegestaan.</p>
-            <form class="form" id="favorite-form">
-              <input id="favorite-title" type="text" maxlength="80" placeholder="Naam van de link" aria-label="Naam van de link" required>
-              <input id="favorite-url" type="url" maxlength="2000" placeholder="https://…" aria-label="Webadres" required>
-              <button type="submit">Link bewaren</button>
-            </form>
-            <p class="status" id="favorite-status" role="status" aria-live="polite"></p>
-            <ul class="list" id="favorite-list" aria-label="Bewaarde links"></ul>
-          </section>
-        </div>
-        <p class="notice">Taken en links worden lokaal in deze browser opgeslagen. Gebruik Yalsify in Smartschool om daar huiswerk automatisch te herkennen en Smartschool-pagina’s als favoriet te bewaren.</p>
-      </main>
-    </div>
-    <script src="../js/grades-bridge.js" defer></script>
-    <script src="../js/planner.js" defer></script>
-  </body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f6f8fa" />
+		<meta name="description" content="Beheer je eigen studietaken en bewaarde links met Yalsify." />
+		<title>Yalsify · Planning & favorieten</title>
+		<link rel="icon" href="../images/icon_128.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/planner.css" />
+	</head>
+	<body>
+		<div class="frame">
+			<header class="masthead">
+				<a class="brand" href="index.html">
+					<img src="../images/icon_128.png" alt="" />
+					<span><strong>Yalsify</strong><small>Jouw Smartschool, slimmer.</small></span>
+				</a>
+				<a class="back-link" href="index.html">← Terug naar start</a>
+			</header>
+			<main>
+				<p class="eyebrow">Een beetje meer overzicht</p>
+				<h1>Planning & favorieten</h1>
+				<p class="intro">
+					Bewaar je eigen studietaken en links op dit apparaat. Deze persoonlijke lijst is niet gekoppeld aan of gesynchroniseerd met je
+					Smartschool-account.
+				</p>
+				<section class="panel week-panel" aria-labelledby="laura_1105">
+					<div class="week-head">
+						<div>
+							<h2 id="laura_1105">Mijn week</h2>
+							<p id="maya_1129" class="status">Lesuren en taken uit je Smartschool-planner.</p>
+						</div>
+						<div class="week-nav" aria-label="Week kiezen">
+							<button type="button" id="koen_1692" aria-label="Vorige week">←</button>
+							<button type="button" id="fleur_7009">Vandaag</button>
+							<button type="button" id="willem_2941" aria-label="Volgende week">→</button>
+						</div>
+					</div>
+					<div class="week-grid" id="eva_1610"></div>
+					<p class="status" id="zara_4951" role="status" aria-live="polite"></p>
+				</section>
+				<div class="columns">
+					<section class="panel" aria-labelledby="jasmine_4774">
+						<h2 id="jasmine_4774">Mijn taken</h2>
+						<p>Schrijf op wat je nog wilt doen en vink het af als je klaar bent.</p>
+						<form class="form" id="luna_7393">
+							<input id="quinn_1834" type="text" maxlength="160" placeholder="Bijvoorbeeld: hoofdstuk 3 herhalen" aria-label="Nieuwe taak" required />
+							<button type="submit">Taak toevoegen</button>
+							<input id="leon_4647" type="date" aria-label="Optionele deadline" />
+						</form>
+						<p class="status" id="maya_7730" role="status" aria-live="polite"></p>
+						<ul class="list" id="rick_1415" aria-label="Taken"></ul>
+					</section>
+					<section class="panel" aria-labelledby="seppe_9304">
+						<h2 id="seppe_9304">Bewaarde links</h2>
+						<p>Bewaar websites die je vaak gebruikt. Alleen http- en https-links zijn toegestaan.</p>
+						<form class="form" id="ines_5703">
+							<input id="lotte_7893" type="text" maxlength="80" placeholder="Naam van de link" aria-label="Naam van de link" required />
+							<input id="nina_6021" type="url" maxlength="2000" placeholder="https://…" aria-label="Webadres" required />
+							<button type="submit">Link bewaren</button>
+						</form>
+						<p class="status" id="eli_9504" role="status" aria-live="polite"></p>
+						<ul class="list" id="fleur_2593" aria-label="Bewaarde links"></ul>
+					</section>
+				</div>
+				<p class="notice">
+					Taken en links worden lokaal in deze browser opgeslagen. Gebruik Yalsify in Smartschool om daar huiswerk automatisch te herkennen en
+					Smartschool-pagina’s als favoriet te bewaren.
+				</p>
+			</main>
+		</div>
+		<script src="../js/grades-bridge.js" defer></script>
+		<script src="../js/planner.js" defer></script>
+	</body>
 </html>

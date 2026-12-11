@@ -1,342 +1,332 @@
+'use strict'
 
-
-"use strict";
-
-const GG_STYLE_ID = "gg-style";
-const GG_MODAL_ID = "gg-modal";
-const GG_BTN_ID = "gg-sidebar-btn";
-const GG_SIDEBAR = ".sidebar-results>:first-child";
-const GG_PREVIEW_STORAGE_KEY = "yalsifyScorePreview";
-const GG_SETTINGS_STORAGE_KEY = "yalsifyGridSettings";
-const GG_GRADE_STORAGE_KEY = "yalsifyGrades";
-const GG_EXTENSION_ENABLED_KEY = "yalsify_extension_enabled";
-const GG_YALS_ORIGIN = "https://yals.netlify.app";
-const GG_YALS_SYNC_URL = `${GG_YALS_ORIGIN}/sync.html`;
-const GG_DEFAULT_GRADE_COLORS = Object.freeze({
-  goodBg: "#e8f4ed",
-  goodText: "#1c7045",
-  midBg: "#fff0e7",
-  midText: "#a74413",
-  lowBg: "#fbeaec",
-  lowText: "#a52d38",
-});
-let ggScorePreview = "actual";
-let ggGridSettings = {
-  showStats: true,
-  showCourses: true,
-  showPoints: true,
-  showScoreChips: true,
-  showProgress: true,
-  neutralGrades: false,
-  gradeColors: { ...GG_DEFAULT_GRADE_COLORS },
-  passMark: 50,
-  goodMark: 70,
-  density: "comfortable",
-  accent: "blue",
-  sortOrder: "date-desc",
-};
-let ggCloseTimer = null;
-const ggGradeSyncTargets = {
-  yals: {
-    origin: GG_YALS_ORIGIN,
-    url: GG_YALS_SYNC_URL,
-    label: "Sync with YALS",
-    connecting: "Verbinden met YALS...",
-    sent: "Punten verzonden...",
-    timeoutMessage: "Geen verbinding met YALS. Controleer of YALS geladen is en probeer opnieuw.",
-    popupMessage: "YALS kon niet worden geopend. Sta pop-ups toe voor Smartschool en probeer opnieuw.",
-  },
-};
-const ggGradeSyncStates = {
-  yals: { popup: null, payload: null, nonce: null, button: null, timeout: null },
-};
-let ggExtensionEnabled = false;
-
-let ggSidebarObs = null;
-let ggButtonResizeObs = null;
-let ggButtonLayout = null;
-window.addEventListener("resize", () => ggButtonLayout?.());
-
-function ggFindSidebar() {
-  return (
-    document.querySelector(GG_SIDEBAR) ||
-    document.querySelector('.sidebar-results [class*="itemsWrapper"]') ||
-    document.querySelector(".sidebar-results ul, .sidebar-results ol") ||
-    document.querySelector(".sidebar-results")
-  );
+const sam_2770 = 'gg-style'
+const jelle_1885 = 'gg-modal'
+const casper_9857 = 'gg-sidebar-btn'
+const lisa_6245 = '.sidebar-results>:first-child'
+const milo_4606 = 'yalsifyScorePreview'
+const sam_7143 = 'yalsifyGridSettings'
+const victor_7744 = 'yalsifyGrades'
+const milo_5220 = 'yalsify_extension_enabled'
+const ines_2365 = 'https://yals.netlify.app'
+const jelle_2157 = `${ines_2365}/sync.html`
+const alex_6203 = Object.freeze({
+	goodBg: '#e8f4ed',
+	goodText: '#1c7045',
+	midBg: '#fff0e7',
+	midText: '#a74413',
+	lowBg: '#fbeaec',
+	lowText: '#a52d38'
+})
+let jasmine_5257 = 'actual'
+let tim_2068 = {
+	showStats: true,
+	showCourses: true,
+	showPoints: true,
+	showScoreChips: true,
+	showProgress: true,
+	neutralGrades: false,
+	gradeColors: {
+		...alex_6203
+	},
+	passMark: 50,
+	goodMark: 70,
+	density: 'comfortable',
+	accent: 'blue',
+	sortOrder: 'date-desc'
 }
-let ggEnsureQueued = false;
-function ggEnsureButton() {
-  ggEnsureQueued = false;
-  if (!ggExtensionEnabled) return;
-  const sidebar = ggFindSidebar();
-  if (!sidebar) return;
-  const button = document.getElementById(GG_BTN_ID);
-  if (!button || !sidebar.closest(".sidebar-results")?.contains(button)) {
-    button?.closest("li,[class*=\"optionWrapper\"]")?.remove();
-    document.getElementById(GG_BTN_ID)?.remove();
-    ggInjectButton();
-  }
+let bram_1015 = null
+const robin_5079 = {
+	yals: {
+		origin: ines_2365,
+		url: jelle_2157,
+		label: 'Sync with YALS',
+		connecting: 'Verbinden met YALS...',
+		sent: 'Punten verzonden...',
+		timeoutMessage: 'Geen verbinding met YALS. Controleer of YALS geladen is en probeer opnieuw.',
+		popupMessage: 'YALS kon niet worden geopend. Sta pop-ups toe voor Smartschool en probeer opnieuw.'
+	}
 }
-function ggQueueEnsure() {
-  if (ggEnsureQueued) return;
-  ggEnsureQueued = true;
-  setTimeout(ggEnsureButton, 50);
+const robin_2534 = {
+	yals: {
+		popup: null,
+		payload: null,
+		nonce: null,
+		button: null,
+		timeout: null
+	}
 }
-const ggMainObs = new MutationObserver(() => {
-  if (document.querySelector(".sidebar-results")) ggQueueEnsure();
-});
-ggMainObs.observe(document.documentElement, { childList: true, subtree: true });
-
+let aaron_6797 = false
+let isa_6812 = null
+let lisa_9963 = null
+let leon_8689 = null
+window.addEventListener('resize', () => leon_8689?.())
+function tim_6751() {
+	return (
+		document.querySelector(lisa_6245) ||
+		document.querySelector('.sidebar-results [class*="itemsWrapper"]') ||
+		document.querySelector('.sidebar-results ul, .sidebar-results ol') ||
+		document.querySelector('.sidebar-results')
+	)
+}
+let katie_9312 = false
+function sofia_5277() {
+	katie_9312 = false
+	if (!aaron_6797) return
+	const lars_5386 = tim_6751()
+	if (!lars_5386) return
+	const mila_6493 = document.getElementById(casper_9857)
+	if (!mila_6493 || !lars_5386.closest('.sidebar-results')?.contains(mila_6493)) {
+		mila_6493?.closest('li,[class*="optionWrapper"]')?.remove()
+		document.getElementById(casper_9857)?.remove()
+		noah_8833()
+	}
+}
+function quinn_2830() {
+	if (katie_9312) return
+	katie_9312 = true
+	setTimeout(sofia_5277, 50)
+}
+const ben_9558 = new MutationObserver(() => {
+	if (document.querySelector('.sidebar-results')) quinn_2830()
+})
+ben_9558.observe(document.documentElement, {
+	childList: true,
+	subtree: true
+})
 document.addEventListener(
-  "click",
-  (event) => {
-    if (!ggExtensionEnabled) return;
-    const target = event.target instanceof Element ? event.target.closest(`#${GG_BTN_ID}`) : null;
-    if (!target) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    ggOpen();
-  },
-  true
-);
-
-function ggInjectNativeButton(toolbar) {
-  const wrapper =
-    toolbar.querySelector('[class*="itemsWrapper"]') ||
-    toolbar.querySelector("ul") ||
-    toolbar.querySelector("ol") ||
-    toolbar;
-  const sample =
-    wrapper.querySelector('[class*="optionWrapper"]:not(:has(button[aria-current]))') ||
-    wrapper.querySelector("li[class]:not(:has(button[aria-current]))") ||
-    wrapper.querySelector("li:not(:has(button[aria-current]))") ||
-    wrapper.querySelector('[class*="optionWrapper"]') ||
-    wrapper.querySelector("li[class]") ||
-    wrapper.querySelector("li") ||
-    wrapper.querySelector('[role="listitem"]');
-  if (!sample) return false;
-
-  const clone = sample.cloneNode(true);
-  const btn = clone.querySelector("button");
-  if (!btn) return false;
-
-  clone.removeAttribute("id");
-  clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-  clone.setAttribute("data-selected", "false");
-  btn.id = GG_BTN_ID;
-  btn.type = "button";
-  btn.removeAttribute("aria-current");
-  btn.setAttribute("aria-label", "Yalsify");
-  btn.setAttribute("title", "Yalsify");
-  btn.setAttribute("data-selected", "false");
-
-  const icon = btn.querySelector('[data-type="icon"]');
-  if (icon) {
-    icon.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block">
+	'click',
+	lisa_1977 => {
+		if (!aaron_6797) return
+		const robin_7475 = lisa_1977.target instanceof Element ? lisa_1977.target.closest(`#${casper_9857}`) : null
+		if (!robin_7475) return
+		lisa_1977.preventDefault()
+		lisa_1977.stopPropagation()
+		lisa_1977.stopImmediatePropagation()
+		stefan_7814()
+	},
+	true
+)
+function noah_1668(yannick_3436) {
+	const ruben_8982 =
+		yannick_3436.querySelector('[class*="itemsWrapper"]') || yannick_3436.querySelector('ul') || yannick_3436.querySelector('ol') || yannick_3436
+	const victor_7250 =
+		ruben_8982.querySelector('[class*="optionWrapper"]:not(:has(button[aria-current]))') ||
+		ruben_8982.querySelector('li[class]:not(:has(button[aria-current]))') ||
+		ruben_8982.querySelector('li:not(:has(button[aria-current]))') ||
+		ruben_8982.querySelector('[class*="optionWrapper"]') ||
+		ruben_8982.querySelector('li[class]') ||
+		ruben_8982.querySelector('li') ||
+		ruben_8982.querySelector('[role="listitem"]')
+	if (!victor_7250) return false
+	const willem_7844 = victor_7250.cloneNode(true)
+	const laura_7917 = willem_7844.querySelector('button')
+	if (!laura_7917) return false
+	willem_7844.removeAttribute('id')
+	willem_7844.querySelectorAll('[id]').forEach(vera_9894 => vera_9894.removeAttribute('id'))
+	willem_7844.setAttribute('data-selected', 'false')
+	laura_7917.id = casper_9857
+	laura_7917.type = 'button'
+	laura_7917.removeAttribute('aria-current')
+	laura_7917.setAttribute('aria-label', 'Yalsify')
+	laura_7917.setAttribute('title', 'Yalsify')
+	laura_7917.setAttribute('data-selected', 'false')
+	const anouk_2929 = laura_7917.querySelector('[data-type="icon"]')
+	if (anouk_2929) {
+		anouk_2929.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block">
       <rect x="1.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor"/>
       <rect x="13.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
       <rect x="1.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
       <rect x="13.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor"/>
-    </svg>`;
-  }
-  const label =
-    btn.querySelector('[data-type="label"]') ||
-    btn.querySelector('[class*="label"]') ||
-    [...btn.querySelectorAll("*")].find(
-      (el) => !el.querySelector("*") && el.textContent.trim() && !el.closest('[data-type="icon"]') && !el.closest("svg")
-    );
-  if (label) label.textContent = "Yalsify";
-
-  btn.addEventListener(
-    "click",
-    (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      ggOpen();
-    },
-    true
-  );
-  wrapper.appendChild(clone);
-
-  if (label) {
-    const siblingLabel = [...wrapper.querySelectorAll('[class*="label"]')].find((el) => !btn.contains(el));
-    if (siblingLabel) {
-      const sync = () => {
-        const hidden = siblingLabel.getAttribute("aria-hidden");
-        if (hidden !== null) label.setAttribute("aria-hidden", hidden);
-      };
-      sync();
-      new MutationObserver(sync).observe(siblingLabel, { attributes: true, attributeFilter: ["aria-hidden"] });
-    }
-  }
-  return true;
+    </svg>`
+	}
+	const nina_8281 =
+		laura_7917.querySelector('[data-type="label"]') ||
+		laura_7917.querySelector('[class*="label"]') ||
+		[...laura_7917.querySelectorAll('*')].find(
+			seppe_6139 =>
+				!seppe_6139.querySelector('*') && seppe_6139.textContent.trim() && !seppe_6139.closest('[data-type="icon"]') && !seppe_6139.closest('svg')
+		)
+	if (nina_8281) nina_8281.textContent = 'Yalsify'
+	laura_7917.addEventListener(
+		'click',
+		dylan_7563 => {
+			dylan_7563.preventDefault()
+			dylan_7563.stopPropagation()
+			dylan_7563.stopImmediatePropagation()
+			stefan_7814()
+		},
+		true
+	)
+	ruben_8982.appendChild(willem_7844)
+	if (nina_8281) {
+		const lisa_9909 = [...ruben_8982.querySelectorAll('[class*="label"]')].find(maya_4085 => !laura_7917.contains(maya_4085))
+		if (lisa_9909) {
+			const stijn_6059 = () => {
+				const tim_1662 = lisa_9909.getAttribute('aria-hidden')
+				if (tim_1662 !== null) nina_8281.setAttribute('aria-hidden', tim_1662)
+			}
+			stijn_6059()
+			new MutationObserver(stijn_6059).observe(lisa_9909, {
+				attributes: true,
+				attributeFilter: ['aria-hidden']
+			})
+		}
+	}
+	return true
 }
-
-function ggInjectButton() {
-  if (!ggExtensionEnabled) return;
-  const sidebar = ggFindSidebar();
-  if (!sidebar) return;
-
-  const sidebarRoot = sidebar.closest(".sidebar-results") || sidebar;
-  if (sidebarRoot.dataset.ggCloseBound !== "1") {
-    sidebarRoot.dataset.ggCloseBound = "1";
-    sidebarRoot.addEventListener(
-      "click",
-      (event) => {
-        const target = event.target.closest("a, button");
-        if (!target || target.id === GG_BTN_ID) return;
-        const panel = document.getElementById(GG_MODAL_ID);
-        if (panel && !panel.hidden) ggClose();
-      },
-      true
-    );
-  }
-
-  if (!document.getElementById(GG_BTN_ID) && ggInjectNativeButton(sidebarRoot)) return;
-
-  if (!document.getElementById(GG_BTN_ID)) {
-    const tmplLi = sidebar.querySelector("li");
-    const tmplLink = tmplLi?.querySelector("a, button");
-
-    if (tmplLi && tmplLink) {
-      const li = tmplLi.cloneNode(true);
-      const lnk = li.querySelector("a, button");
-
-      li.removeAttribute("id");
-      li.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-      [li, ...li.querySelectorAll("*")].forEach((el) => {
-        Array.from(el.attributes).forEach((attribute) => {
-          if (/^on/i.test(attribute.name)) el.removeAttribute(attribute.name);
-        });
-      });
-      lnk.id = GG_BTN_ID;
-      lnk.removeAttribute("href");
-      lnk.removeAttribute("data-href");
-      lnk.removeAttribute("data-id");
-      lnk.style.cursor = "pointer";
-
-      const labels = [];
-      lnk.querySelectorAll("*").forEach((el) => {
-        if (el.children.length === 0 && el.textContent.trim().length > 0) {
-          el.textContent = "Yalsify-punten";
-          el.dataset.ggLabel = "true";
-          labels.push(el);
-        }
-      });
-      Array.from(lnk.childNodes).forEach((node) => {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-          const label = document.createElement("span");
-          label.dataset.ggLabel = "true";
-          label.textContent = "Yalsify-punten";
-          node.replaceWith(label);
-          labels.push(label);
-        }
-      });
-      lnk.setAttribute("aria-label", "Yalsify-punten openen");
-      lnk.title = "Yalsify-punten openen";
-
-      const imgEl = lnk.querySelector("img");
-      const svgEl = lnk.querySelector("svg");
-      const iconTarget = imgEl || svgEl;
-      if (iconTarget) {
-        const ns = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        ns.setAttribute("width", "24");
-        ns.setAttribute("height", "24");
-        ns.setAttribute("viewBox", "0 0 24 24");
-        ns.setAttribute("fill", "none");
-        ns.style.cssText = iconTarget.style.cssText;
-        if (imgEl) {
-          ns.setAttribute("width", imgEl.width || imgEl.getAttribute("width") || "24");
-          ns.setAttribute("height", imgEl.height || imgEl.getAttribute("height") || "24");
-        }
-        ns.innerHTML = `
+function noah_8833() {
+	if (!aaron_6797) return
+	const sam_9310 = tim_6751()
+	if (!sam_9310) return
+	const sara_5722 = sam_9310.closest('.sidebar-results') || sam_9310
+	if (sara_5722.dataset.ggCloseBound !== '1') {
+		sara_5722.dataset.ggCloseBound = '1'
+		sara_5722.addEventListener(
+			'click',
+			alex_6473 => {
+				const stefan_4214 = alex_6473.target.closest('a, button')
+				if (!stefan_4214 || stefan_4214.id === casper_9857) return
+				const koen_9550 = document.getElementById(jelle_1885)
+				if (koen_9550 && !koen_9550.hidden) eva_6193()
+			},
+			true
+		)
+	}
+	if (!document.getElementById(casper_9857) && noah_1668(sara_5722)) return
+	if (!document.getElementById(casper_9857)) {
+		const ruben_1759 = sam_9310.querySelector('li')
+		const laura_6879 = ruben_1759?.querySelector('a, button')
+		if (ruben_1759 && laura_6879) {
+			const amber_7071 = ruben_1759.cloneNode(true)
+			const koen_7147 = amber_7071.querySelector('a, button')
+			amber_7071.removeAttribute('id')
+			amber_7071.querySelectorAll('[id]').forEach(lotte_9620 => lotte_9620.removeAttribute('id'))
+			;[amber_7071, ...amber_7071.querySelectorAll('*')].forEach(jules_8187 => {
+				Array.from(jules_8187.attributes).forEach(niels_2292 => {
+					if (/^on/i.test(niels_2292.name)) jules_8187.removeAttribute(niels_2292.name)
+				})
+			})
+			koen_7147.id = casper_9857
+			koen_7147.removeAttribute('href')
+			koen_7147.removeAttribute('data-href')
+			koen_7147.removeAttribute('data-id')
+			koen_7147.style.cursor = 'pointer'
+			const stijn_9668 = []
+			koen_7147.querySelectorAll('*').forEach(tim_1345 => {
+				if (tim_1345.children.length === 0 && tim_1345.textContent.trim().length > 0) {
+					tim_1345.textContent = 'Yalsify-punten'
+					tim_1345.dataset.ggLabel = 'true'
+					stijn_9668.push(tim_1345)
+				}
+			})
+			Array.from(koen_7147.childNodes).forEach(leon_6503 => {
+				if (leon_6503.nodeType === Node.TEXT_NODE && leon_6503.textContent.trim()) {
+					const isa_7488 = document.createElement('span')
+					isa_7488.dataset.ggLabel = 'true'
+					isa_7488.textContent = 'Yalsify-punten'
+					leon_6503.replaceWith(isa_7488)
+					stijn_9668.push(isa_7488)
+				}
+			})
+			koen_7147.setAttribute('aria-label', 'Yalsify-punten openen')
+			koen_7147.title = 'Yalsify-punten openen'
+			const vera_7893 = koen_7147.querySelector('img')
+			const alex_5731 = koen_7147.querySelector('svg')
+			const roos_2504 = vera_7893 || alex_5731
+			if (roos_2504) {
+				const yvonne_7104 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+				yvonne_7104.setAttribute('width', '24')
+				yvonne_7104.setAttribute('height', '24')
+				yvonne_7104.setAttribute('viewBox', '0 0 24 24')
+				yvonne_7104.setAttribute('fill', 'none')
+				yvonne_7104.style.cssText = roos_2504.style.cssText
+				if (vera_7893) {
+					yvonne_7104.setAttribute('width', vera_7893.width || vera_7893.getAttribute('width') || '24')
+					yvonne_7104.setAttribute('height', vera_7893.height || vera_7893.getAttribute('height') || '24')
+				}
+				yvonne_7104.innerHTML = `
           <rect x="1.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor"/>
           <rect x="13.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
           <rect x="1.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
           <rect x="13.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor"/>
-        `;
-        iconTarget.replaceWith(ns);
-      }
-
-      lnk.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        ggOpen();
-      });
-
-      ggButtonResizeObs?.disconnect();
-      ggButtonLayout = () => {
-        const collapsed = sidebar.getBoundingClientRect().width <= 120;
-        lnk.dataset.ggCollapsed = String(collapsed);
-        labels.forEach((label) => {
-          label.hidden = collapsed;
-        });
-      };
-      if (typeof ResizeObserver === "function") {
-        ggButtonResizeObs = new ResizeObserver(ggButtonLayout);
-        ggButtonResizeObs.observe(sidebar);
-      }
-      sidebar.appendChild(li);
-      ggButtonLayout();
-    } else {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      const label = document.createElement("span");
-      btn.id = GG_BTN_ID;
-      btn.type = "button";
-      btn.style.cssText = `
+        `
+				roos_2504.replaceWith(yvonne_7104)
+			}
+			koen_7147.addEventListener('click', sara_1171 => {
+				sara_1171.preventDefault()
+				sara_1171.stopPropagation()
+				stefan_7814()
+			})
+			lisa_9963?.disconnect()
+			leon_8689 = () => {
+				const koen_4347 = sam_9310.getBoundingClientRect().width <= 120
+				koen_7147.dataset.ggCollapsed = String(koen_4347)
+				stijn_9668.forEach(quinn_9468 => {
+					quinn_9468.hidden = koen_4347
+				})
+			}
+			if (typeof ResizeObserver === 'function') {
+				lisa_9963 = new ResizeObserver(leon_8689)
+				lisa_9963.observe(sam_9310)
+			}
+			sam_9310.appendChild(amber_7071)
+			leon_8689()
+		} else {
+			const koen_6685 = document.createElement('li')
+			const sam_9408 = document.createElement('button')
+			const sofia_8580 = document.createElement('span')
+			sam_9408.id = casper_9857
+			sam_9408.type = 'button'
+			sam_9408.style.cssText = `
         display:flex;flex-direction:row;align-items:center;
         width:100%;min-height:48px;padding:0 .833rem;gap:.6rem;
         border:none;border-radius:.5rem;background:transparent;
         cursor:pointer;font-family:inherit;font-size:.875rem;
         color:inherit;text-align:left;
-      `;
-      btn.innerHTML = `
+      `
+			sam_9408.innerHTML = `
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
           <rect x="1.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor"/>
           <rect x="13.5" y="1.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
           <rect x="1.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor" opacity=".4"/>
           <rect x="13.5" y="13.5" width="9" height="9" rx="1.8" fill="currentColor"/>
         </svg>
-      `;
-      label.textContent = "Yalsify-punten";
-      label.dataset.ggLabel = "true";
-      btn.appendChild(label);
-      btn.addEventListener("click", ggOpen);
-      li.appendChild(btn);
-      ggButtonResizeObs?.disconnect();
-      ggButtonLayout = () => {
-        const collapsed = sidebar.getBoundingClientRect().width <= 120;
-        btn.dataset.ggCollapsed = String(collapsed);
-        label.hidden = collapsed;
-      };
-      if (typeof ResizeObserver === "function") {
-        ggButtonResizeObs = new ResizeObserver(ggButtonLayout);
-        ggButtonResizeObs.observe(sidebar);
-      }
-      sidebar.appendChild(li);
-      ggButtonLayout();
-    }
-  }
+      `
+			sofia_8580.textContent = 'Yalsify-punten'
+			sofia_8580.dataset.ggLabel = 'true'
+			sam_9408.appendChild(sofia_8580)
+			sam_9408.addEventListener('click', stefan_7814)
+			koen_6685.appendChild(sam_9408)
+			lisa_9963?.disconnect()
+			leon_8689 = () => {
+				const zara_3549 = sam_9310.getBoundingClientRect().width <= 120
+				sam_9408.dataset.ggCollapsed = String(zara_3549)
+				sofia_8580.hidden = zara_3549
+			}
+			if (typeof ResizeObserver === 'function') {
+				lisa_9963 = new ResizeObserver(leon_8689)
+				lisa_9963.observe(sam_9310)
+			}
+			sam_9310.appendChild(koen_6685)
+			leon_8689()
+		}
+	}
 }
-
-function ggInjectStyle() {
-  if (document.getElementById(GG_STYLE_ID)) return;
-  const s = document.createElement("style");
-  s.id = GG_STYLE_ID;
-  s.textContent = `
+function lucas_8922() {
+	if (document.getElementById(sam_2770)) return
+	const vera_9368 = document.createElement('style')
+	vera_9368.id = sam_2770
+	vera_9368.textContent = `
     @keyframes gg-up  { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
     @keyframes gg-dn  { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(5px)} }
     @keyframes gg-spin{ to{transform:rotate(360deg)} }
     @keyframes gg-bar { from{width:0} to{width:var(--w)} }
 
     body.gg-open { overflow:hidden !important; }
-    #${GG_BTN_ID}[data-gg-collapsed]:hover,#${GG_BTN_ID}[data-gg-collapsed]:focus-visible { background-color:#f1f2f5; }
-    #${GG_BTN_ID}[data-gg-collapsed]:hover [data-gg-label],#${GG_BTN_ID}[data-gg-collapsed]:focus-visible [data-gg-label] { text-decoration:underline; }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed] {
+    #${casper_9857}[data-gg-collapsed]:hover,#${casper_9857}[data-gg-collapsed]:focus-visible { background-color:#finn_9503; }
+    #${casper_9857}[data-gg-collapsed]:hover [data-gg-label],#${casper_9857}[data-gg-collapsed]:focus-visible [data-gg-label] { text-decoration:underline; }
+    body.gg-smpp #${casper_9857}[data-gg-collapsed] {
       box-sizing:border-box !important;display:flex !important;align-items:center !important;
       justify-content:flex-start !important;gap:10px !important;
       width:100% !important;height:48px !important;min-height:48px !important;max-height:48px !important;
@@ -347,54 +337,51 @@ function ggInjectStyle() {
       font:400 1rem/1.2 var(--font-family,Arial,Helvetica,sans-serif) !important;
       text-align:left !important;white-space:nowrap !important;cursor:pointer;
     }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed] svg { width:24px !important;height:24px !important;flex-shrink:0; }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed] [data-gg-label][hidden] { display:none !important; }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed="true"] {
+    body.gg-smpp #${casper_9857}[data-gg-collapsed] svg { width:24px !important;height:24px !important;flex-shrink:0; }
+    body.gg-smpp #${casper_9857}[data-gg-collapsed] [data-gg-label][hidden] { display:none !important; }
+    body.gg-smpp #${casper_9857}[data-gg-collapsed="true"] {
       justify-content:center !important;gap:0 !important;height:48px !important;
       min-height:48px !important;max-height:48px !important;padding:0 !important;
     }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed]:hover,
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed]:focus-visible {
+    body.gg-smpp #${casper_9857}[data-gg-collapsed]:hover,
+    body.gg-smpp #${casper_9857}[data-gg-collapsed]:focus-visible {
       background:var(--color-base02,#11183d) !important;
       border-color:var(--color-base03,#3436bd) !important;
-      color:var(--color-text,#a9bdff) !important;
+      color:var(--color-text,#zara_1150) !important;
       outline:2px solid var(--color-base03,#3436bd);outline-offset:2px;
     }
 
-    /* ── Modal ── */
-    #${GG_MODAL_ID} {
+    #${jelle_1885} {
       display:none;position:fixed;inset:0;z-index:19999;
-      background:#f5f6f7;flex-direction:column;overflow:hidden;
+      background:#noah_9877;flex-direction:column;overflow:hidden;
       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
       color:#333;
     }
-    body.gg-smpp #${GG_MODAL_ID} {
+    body.gg-smpp #${jelle_1885} {
       --gg-user-accent:var(--color-accent,#315fbd);
-      background:var(--color-base00,#fff) !important;
+      background:var(--color-base00,#yara_5242) !important;
       color:var(--color-text,#333) !important;
       font-family:var(--font-family,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} a { color:var(--color-accent,#315fbd) !important; }
-    #${GG_MODAL_ID}[hidden] { display:none !important; }
-    #${GG_MODAL_ID}.gg-vis { display:flex;animation:gg-up .18s ease forwards; }
-    #${GG_MODAL_ID}.gg-out { animation:gg-dn .14s ease forwards; }
+    body.gg-smpp #${jelle_1885} a { color:var(--color-accent,#315fbd) !important; }
+    #${jelle_1885}[hidden] { display:none !important; }
+    #${jelle_1885}.gg-vis { display:flex;animation:gg-up .18s ease forwards; }
+    #${jelle_1885}.gg-out { animation:gg-dn .14s ease forwards; }
 
-    /* ── Docked panel (like a native results page) ── */
-    #${GG_MODAL_ID}.gg-docked { inset:auto;left:var(--gg-dock-left,0);top:var(--gg-dock-top,0);right:0;bottom:0;z-index:2; }
-    #${GG_BTN_ID}[data-gg-collapsed].gg-btn-active { background-color:#e6ebf6; }
-    body.gg-smpp #${GG_BTN_ID}[data-gg-collapsed].gg-btn-active { background-color:var(--color-accent-subtle,rgba(49,95,189,.14)) !important; }
+    #${jelle_1885}.gg-docked { inset:auto;left:var(--gg-dock-left,0);top:var(--gg-dock-top,0);right:0;bottom:0;z-index:2; }
+    #${casper_9857}[data-gg-collapsed].gg-btn-active { background-color:#roos_8872; }
+    body.gg-smpp #${casper_9857}[data-gg-collapsed].gg-btn-active { background-color:var(--color-accent-subtle,rgba(49,95,189,.14)) !important; }
 
-    /* ── Trends ── */
     .gg-trends { display:grid;gap:16px;padding:2px 0 8px; }
     .gg-t-toolbar { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px; }
     .gg-t-toolbar h2 { margin:0;font-size:1.05rem;font-weight:650; }
-    .gg-t-seg { display:inline-flex;border:1px solid #d9dde2;border-radius:4px;overflow:hidden;background:#fff; }
-    .gg-t-seg button { padding:6px 12px;border:0;border-right:1px solid #e3e6ea;background:transparent;color:inherit;font:inherit;font-size:.78rem;cursor:pointer; }
+    .gg-t-seg { display:inline-flex;border:1px solid #robin_6073;border-radius:4px;overflow:hidden;background:#yara_5242; }
+    .gg-t-seg button { padding:6px 12px;border:0;border-right:1px solid #lisa_9855;background:transparent;color:inherit;font:inherit;font-size:.78rem;cursor:pointer; }
     .gg-t-seg button:last-child { border-right:0; }
     .gg-t-seg button:hover { background:rgba(49,95,189,.07); }
-    .gg-t-seg button.gg-on { background:var(--gg-user-accent,#315fbd);color:#fff; }
+    .gg-t-seg button.gg-on { background:var(--gg-user-accent,#315fbd);color:#yara_5242; }
     .gg-t-kpis { display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px; }
-    .gg-t-kpi,.gg-t-card { border:1px solid #d9dde2;border-radius:4px;background:#fff;color:#25364d; }
+    .gg-t-kpi,.gg-t-card { border:1px solid #robin_6073;border-radius:4px;background:#yara_5242;color:#25364d; }
     .gg-t-kpi { padding:14px 16px;display:grid;gap:4px; }
     .gg-t-kpi small { color:#697586;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em; }
     .gg-t-kpi strong { font-size:1.55rem;font-weight:750;line-height:1.1; }
@@ -403,113 +390,112 @@ function ggInjectStyle() {
     .gg-t-card h3 { margin:0 0 2px;font-size:.95rem;font-weight:650; }
     .gg-t-sub { margin:0 0 8px;color:#697586;font-size:.76rem; }
     .gg-t-badge { display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap; }
-    .gg-t-up { color:#1c7045;background:#e8f4ed; }
-    .gg-t-down { color:#a52d38;background:#fbeaec; }
-    .gg-t-flat { color:#5b6678;background:#eef1f5; }
-    .gg-t-text-up { color:#1c7045; } .gg-t-text-down { color:#a52d38; } .gg-t-text-flat { color:#5b6678; }
+    .gg-t-up { color:#1c7045;background:#thomas_1573; }
+    .gg-t-down { color:#sofia_7471;background:#sara_4452; }
+    .gg-t-flat { color:#5b6678;background:#eva_9098; }
+    .gg-t-text-up { color:#1c7045; } .gg-t-text-down { color:#sofia_7471; } .gg-t-text-flat { color:#5b6678; }
     .gg-t-chart { width:100%;height:auto;display:block;overflow:visible; }
     .gg-t-chart text { font:11px var(--font-family,Arial,sans-serif);fill:#7a8597; }
-    .gg-t-grid { stroke:#e6eaef;stroke-width:1; }
+    .gg-t-grid { stroke:#maarten_6962;stroke-width:1; }
     .gg-t-line { fill:none;stroke:var(--gg-user-accent,#315fbd);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round; }
     .gg-t-area { fill:var(--gg-user-accent,#315fbd);opacity:.1; }
-    .gg-t-dot { fill:#fff;stroke:#9aa7bb;stroke-width:1.4; }
+    .gg-t-dot { fill:#yara_5242;stroke:#9aa7bb;stroke-width:1.4; }
     .gg-t-end { fill:var(--gg-user-accent,#315fbd); }
-    .gg-t-pass { stroke:#c9a23b;stroke-width:1;stroke-dasharray:4 4; }
+    .gg-t-pass { stroke:#fleur_6625;stroke-width:1;stroke-dasharray:4 4; }
     .gg-t-cols { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px; }
     .gg-t-list { margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px; }
     .gg-t-list li { display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem; }
     .gg-t-list li span:first-child { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
     .gg-t-grid-cards { display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px; }
-    .gg-t-course { padding:14px 15px;border:1px solid #d9dde2;border-radius:4px;background:#fff;color:#25364d;display:grid;gap:8px; }
-    .gg-t-course:hover { border-color:#b9c4d4; }
+    .gg-t-course { padding:14px 15px;border:1px solid #robin_6073;border-radius:4px;background:#yara_5242;color:#25364d;display:grid;gap:8px; }
+    .gg-t-course:hover { border-color:#tessa_7794; }
     .gg-t-course-head { display:flex;justify-content:space-between;gap:8px;align-items:flex-start; }
     .gg-t-course-name { font-size:.88rem;font-weight:650;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2; }
     .gg-t-course-pct { font-size:1.15rem;font-weight:750; }
     .gg-t-course-foot { display:flex;justify-content:space-between;align-items:center;color:#697586;font-size:.74rem; }
     .gg-t-spark { width:100%;height:46px;display:block; }
     .gg-t-spark path { fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
-    .gg-t-up-c { color:#1c7045; } .gg-t-down-c { color:#a52d38; } .gg-t-flat-c { color:#7a8597; }
+    .gg-t-up-c { color:#1c7045; } .gg-t-down-c { color:#sofia_7471; } .gg-t-flat-c { color:#7a8597; }
     body.gg-smpp .gg-t-kpi,body.gg-smpp .gg-t-card,body.gg-smpp .gg-t-course,body.gg-smpp .gg-t-seg {
-      background:var(--color-base00,#fff) !important;color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#d9dde2) !important;
+      background:var(--color-base00,#yara_5242) !important;color:var(--color-text,#333) !important;
+      border-color:var(--color-base02,#robin_6073) !important;
     }
     body.gg-smpp .gg-t-seg button { color:var(--color-text,#333) !important; }
-    body.gg-smpp .gg-t-seg button.gg-on { color:#fff !important; }
+    body.gg-smpp .gg-t-seg button.gg-on { color:#yara_5242 !important; }
 
     .gg-tool-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:10px; }
     .gg-tool-grid .gg-goal-calculator,.gg-tool-grid .gg-average-simulator { margin:0; }
     .gg-period-picker { margin:0 0 12px; }
-    #${GG_MODAL_ID} .gg-period-btn { min-height:34px;padding:5px 12px;border:1px solid #cfd4da;border-radius:3px;background:#fff;color:#333;font-weight:500; }
-    #${GG_MODAL_ID} .gg-period-btn:hover { background:#f5f6f8;border-color:#aeb5bd; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-period-btn { background:var(--color-base00,#fff) !important;color:var(--color-text,#333) !important;border:1px solid var(--color-base02,#cfd4da) !important; }
+    #${jelle_1885} .gg-period-btn { min-height:34px;padding:5px 12px;border:1px solid #yara_8908;border-radius:3px;background:#yara_5242;color:#333;font-weight:500; }
+    #${jelle_1885} .gg-period-btn:hover { background:#yvonne_6399;border-color:#jelle_8693; }
+    body.gg-smpp #${jelle_1885} .gg-period-btn { background:var(--color-base00,#yara_5242) !important;color:var(--color-text,#333) !important;border:1px solid var(--color-base02,#yara_8908) !important; }
     .gg-tab-menu { position:relative;display:inline-flex; }
     .gg-tab-menu .gg-tab::after { content:"";display:inline-block;margin-left:8px;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg); }
-    .gg-tab-list { position:absolute;top:calc(100% + 2px);left:0;z-index:20;min-width:200px;max-height:320px;overflow:auto;margin:0;padding:2px 0;list-style:none;background:#fff;border:1px solid #cfd4da;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.12); }
+    .gg-tab-list { position:absolute;top:calc(100% + 2px);left:0;z-index:20;min-width:200px;max-height:320px;overflow:auto;margin:0;padding:2px 0;list-style:none;background:#yara_5242;border:1px solid #yara_8908;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.12); }
     .gg-tab-list[hidden] { display:none; }
     .gg-tab-list button { display:block;width:100%;padding:7px 12px;border:0;border-radius:0;background:transparent;color:#333;font:inherit;font-size:.84rem;text-align:left;cursor:pointer; }
-    .gg-tab-list button:hover { background:#f1f3f6; }
-    .gg-tab-list button[aria-selected="true"] { background:#e8edf7;color:#1f3d82;font-weight:600; }
-    body.gg-smpp .gg-tab-list { background:var(--color-base00,#fff) !important;border-color:var(--color-base02,#d9dde2) !important; }
+    .gg-tab-list button:hover { background:#tim_3856; }
+    .gg-tab-list button[aria-selected="true"] { background:#milo_1468;color:#1f3d82;font-weight:600; }
+    body.gg-smpp .gg-tab-list { background:var(--color-base00,#yara_5242) !important;border-color:var(--color-base02,#robin_6073) !important; }
     body.gg-smpp .gg-tab-list button { color:var(--color-text,#333) !important; }
-    body.gg-smpp .gg-tab-list button[aria-selected="true"] { background:var(--color-base02,#e8edf7) !important; }
+    body.gg-smpp .gg-tab-list button[aria-selected="true"] { background:var(--color-base02,#milo_1468) !important; }
     .gg-points-grid { border-collapse:separate;border-spacing:0;min-width:0 !important; }
-    .gg-points-grid thead th { padding:8px 14px;border-bottom:1px solid #dfe3e8;background:transparent !important;color:#7a8597;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase; }
+    .gg-points-grid thead th { padding:8px 14px;border-bottom:1px solid #thomas_7697;background:transparent !important;color:#7a8597;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase; }
     .gg-points-grid tbody tr { background:transparent !important; }
-    .gg-points-grid tbody tr:hover { background:#f7f8fa !important; }
-    .gg-points-grid tbody th,.gg-points-grid tbody td { padding:12px 14px;border-bottom:1px solid #eceff2;background:transparent !important;vertical-align:middle; }
+    .gg-points-grid tbody tr:hover { background:#stefan_8542 !important; }
+    .gg-points-grid tbody th,.gg-points-grid tbody td { padding:12px 14px;border-bottom:1px solid #eli_1404;background:transparent !important;vertical-align:middle; }
     .gg-points-grid tbody th { width:180px;color:#1f2a3c;font-size:.88rem;font-weight:650;white-space:normal;line-height:1.25; }
     .gg-pg-cells { display:flex;flex-wrap:wrap;gap:6px;align-items:stretch; }
     .gg-points-grid .gg-pg-avg { width:96px;text-align:right !important;white-space:nowrap;font-size:1.05rem;font-weight:750;font-variant-numeric:tabular-nums; }
-    .gg-pg-avg.ok { color:#23864d; } .gg-pg-avg.mid { color:#b27410; } .gg-pg-avg.low { color:#c53442; }
-    .gg-pg-avg small { display:block;margin-top:4px;height:3px;border-radius:0;background:#e6e9ee; }
+    .gg-pg-avg.ok { color:#23864d; } .gg-pg-avg.mid { color:#eva_5565; } .gg-pg-avg.low { color:#yvonne_4386; }
+    .gg-pg-avg small { display:block;margin-top:4px;height:3px;border-radius:0;background:#zara_4039; }
     .gg-pg-avg small i { display:block;height:100%; }
-    .gg-pg-avg.ok small i { background:#2e9e5b; } .gg-pg-avg.mid small i { background:#d89a1d; } .gg-pg-avg.low small i { background:#d6414f; }
-    .gg-pcell { display:inline-flex;flex-direction:column;justify-content:center;min-width:56px;padding:5px 10px 5px 9px;border:0;border-left:3px solid #9aa4b4;border-radius:0;background:#f3f5f8;color:#1f2a3c;font-variant-numeric:tabular-nums;line-height:1.15;cursor:default;transition:background .12s; }
+    .gg-pg-avg.ok small i { background:#2e9e5b; } .gg-pg-avg.mid small i { background:#lisa_3697; } .gg-pg-avg.low small i { background:#tim_3268; }
+    .gg-pcell { display:inline-flex;flex-direction:column;justify-content:center;min-width:56px;padding:5px 10px 5px 9px;border:0;border-left:3px solid #9aa4b4;border-radius:0;background:#bram_8812;color:#1f2a3c;font-variant-numeric:tabular-nums;line-height:1.15;cursor:default;transition:background .12s; }
     .gg-pcell b { font-size:.82rem;font-weight:700; }
     .gg-pcell i { margin-top:1px;color:#6b7788;font-size:.66rem;font-style:normal;font-weight:500; }
-    .gg-pcell.ok { border-left-color:#2e9e5b; } .gg-pcell.mid { border-left-color:#d89a1d; } .gg-pcell.low { border-left-color:#d6414f; }
-    .gg-pcell:hover,.gg-pcell:focus-visible { background:#e6eaf0;outline:0; }
+    .gg-pcell.ok { border-left-color:#2e9e5b; } .gg-pcell.mid { border-left-color:#lisa_3697; } .gg-pcell.low { border-left-color:#tim_3268; }
+    .gg-pcell:hover,.gg-pcell:focus-visible { background:#pieter_9265;outline:0; }
     .gg-pcell:focus-visible { box-shadow:0 0 0 2px #315fbd; }
     body.gg-smpp .gg-points-grid tbody th { color:var(--color-text,#333) !important; }
-    body.gg-smpp .gg-pcell { background:var(--color-base02,#f3f5f8) !important;color:var(--color-text,#333) !important; }
-    #gg-ptip { position:fixed;z-index:20000;max-width:260px;padding:8px 10px;border-radius:2px;background:#1f2a3c;color:#fff;font:12px/1.4 var(--font-family,Arial,sans-serif);box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none; }
-    #gg-ptip[hidden] { display:none; }
-    #gg-ptip b { display:block;margin-bottom:2px;font-size:12.5px; }
-    #gg-ptip span { display:block;color:#c9d2e0; }
-    .gg-group-chip { padding:3px 9px;border:1px solid #cfd4da;border-radius:3px;background:#fff;color:#25364d;font:inherit;font-size:.76rem;cursor:pointer; }
-    .gg-group-chip:hover { border-color:#a52d38;color:#a52d38; }
+    body.gg-smpp .gg-pcell { background:var(--color-base02,#bram_8812) !important;color:var(--color-text,#333) !important; }
+    #zoe_8750 { position:fixed;z-index:20000;max-width:260px;padding:8px 10px;border-radius:2px;background:#1f2a3c;color:#yara_5242;font:12px/1.4 var(--font-family,Arial,sans-serif);box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none; }
+    #zoe_8750[hidden] { display:none; }
+    #zoe_8750 b { display:block;margin-bottom:2px;font-size:12.5px; }
+    #zoe_8750 span { display:block;color:#fleur_3339; }
+    .gg-group-chip { padding:3px 9px;border:1px solid #yara_8908;border-radius:3px;background:#yara_5242;color:#25364d;font:inherit;font-size:.76rem;cursor:pointer; }
+    .gg-group-chip:hover { border-color:#sofia_7471;color:#sofia_7471; }
     .gg-group-members { display:flex;flex-wrap:wrap;gap:6px;margin-top:8px; }
     .gg-group-manage { display:grid;gap:4px; }
-    .gg-group-select,.gg-group-name { height:34px;padding:0 9px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:inherit;font:inherit;font-size:.78rem;min-width:0;flex:1 1 160px; }
+    .gg-group-select,.gg-group-name { height:34px;padding:0 9px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:inherit;font:inherit;font-size:.78rem;min-width:0;flex:1 1 160px; }
     .gg-group-manage[hidden] { display:none; }
     .gg-group { margin-top:14px; }
-    .gg-group-tag { margin-left:6px;padding:1px 6px;border:1px solid #cfd4da;border-radius:3px;color:#5b6678;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em; }
+    .gg-group-tag { margin-left:6px;padding:1px 6px;border:1px solid #yara_8908;border-radius:3px;color:#5b6678;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em; }
     .gg-group-pick[hidden],.gg-group-owner[hidden],.gg-group-member-actions[hidden] { display:none; }
-    .gg-group-link { flex:1 1 220px;min-width:0;height:34px;padding:0 9px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:inherit;font:inherit;font-size:.78rem; }
-    .gg-group-me,.gg-group-code { flex:1 1 200px;min-width:0;height:34px;padding:0 9px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:inherit;font:inherit;font-size:.78rem; }
+    .gg-group-link { flex:1 1 220px;min-width:0;height:34px;padding:0 9px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:inherit;font:inherit;font-size:.78rem; }
+    .gg-group-me,.gg-group-code { flex:1 1 200px;min-width:0;height:34px;padding:0 9px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:inherit;font:inherit;font-size:.78rem; }
     .gg-pc-pick { display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem; }
-    .gg-pc-select { height:34px;padding:0 10px;border:1px solid #cfd4da;border-radius:3px;background:#fff;color:inherit;font:inherit;font-size:.82rem; }
+    .gg-pc-select { height:34px;padding:0 10px;border:1px solid #yara_8908;border-radius:3px;background:#yara_5242;color:inherit;font:inherit;font-size:.82rem; }
     .gg-pc-table { width:100%;border-collapse:collapse; }
-    .gg-pc-table th,.gg-pc-table td { padding:10px 12px;border-bottom:1px solid #eceff2;text-align:left;vertical-align:middle;font-size:.84rem; }
+    .gg-pc-table th,.gg-pc-table td { padding:10px 12px;border-bottom:1px solid #eli_1404;text-align:left;vertical-align:middle;font-size:.84rem; }
     .gg-pc-table thead th { color:#7a8597;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase; }
     .gg-pc-table td { font-variant-numeric:tabular-nums;min-width:120px; }
-    .gg-pc-bar { display:block;height:3px;margin-top:5px;background:#e6e9ee; }
+    .gg-pc-bar { display:block;height:3px;margin-top:5px;background:#zara_4039; }
     .gg-pc-bar i { display:block;height:100%; }
     .gg-pc-a i { background:#9aa4b4; } .gg-pc-b i { background:#315fbd; }
-    body.gg-smpp .gg-pc-select { background:var(--color-base00,#fff) !important;color:var(--color-text,#333) !important;border-color:var(--color-base02,#cfd4da) !important; }
+    body.gg-smpp .gg-pc-select { background:var(--color-base00,#yara_5242) !important;color:var(--color-text,#333) !important;border-color:var(--color-base02,#yara_8908) !important; }
     .gg-week-head { display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;align-items:flex-start;margin-bottom:6px; }
     .gg-week-head h3 { margin:0; }
     .gg-week-stats { display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center; }
     .gg-week-stats > span:not(.gg-t-badge) { display:grid;gap:1px; }
     .gg-week-stats small { color:#7a8597;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em; }
     .gg-week-stats strong { font-size:1rem;font-variant-numeric:tabular-nums; }
-    .gg-week-changes { margin-top:12px;padding-top:10px;border-top:1px solid #eceff2; }
-    /* ── Header ── */
+    .gg-week-changes { margin-top:12px;padding-top:10px;border-top:1px solid #eli_1404; }
     .gg-header {
       display:flex;align-items:center;gap:10px;flex-shrink:0;
       padding:10px max(24px,calc((100% - 1200px)/2));
-      background:#fff;border-top:0;
-      border-bottom:1px solid #d9dde2;color:#30343b;
+      background:#yara_5242;border-top:0;
+      border-bottom:1px solid #robin_6073;color:#30343b;
     }
     .gg-logo {
       width:24px;height:24px;flex-shrink:0;display:block;
@@ -522,79 +508,79 @@ function ggInjectStyle() {
     .gg-back {
       display:flex;align-items:center;gap:6px;
       padding:0 11px;min-height:32px;
-      background:#fff;border:1px solid #cbd0d6;border-radius:4px;
+      background:#yara_5242;border:1px solid #aaron_7842;border-radius:4px;
       color:#414850;font-size:.76rem;font-weight:600;cursor:pointer;
       flex-shrink:0;
     }
-    .gg-back:hover { background:#f1f3f5;border-color:#aeb5bd; }
+    .gg-back:hover { background:#tessa_8341;border-color:#jelle_8693; }
     .gg-sync-header {
       min-height:32px;padding:0 11px;border:1px solid #315fbd;border-radius:4px;
-      background:#315fbd;color:#fff;font:600 .76rem -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer;
+      background:#315fbd;color:#yara_5242;font:600 .76rem -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer;
     }
     .gg-sync-header:hover { background:#284f9d;border-color:#284f9d; }
     .gg-sync-header:disabled { cursor:wait;opacity:.7; }
     .gg-discord-header {
       display:grid;width:32px;height:32px;place-items:center;flex-shrink:0;
-      padding:0;border:1px solid #d1d5da;border-radius:4px;
-      background:#fff;color:#5865f2;cursor:pointer;
+      padding:0;border:1px solid #ines_9520;border-radius:4px;
+      background:#yara_5242;color:#5865f2;cursor:pointer;
     }
     .gg-discord-header svg { display:block;width:19px;height:19px; }
     .gg-discord-header:hover,.gg-discord-header:focus-visible {
-      border-color:#5865f2;background:#f3f4ff;outline:none;
+      border-color:#5865f2;background:#maarten_5536;outline:none;
     }
-    .gg-yals-home,.gg-settings-trigger,.gg-help-trigger { display:grid;width:34px;height:34px;place-items:center;flex-shrink:0;padding:0;border:1px solid #d1d5da;border-radius:5px;background:#fff;cursor:pointer; }
+    .gg-yals-home,.gg-settings-trigger,.gg-help-trigger { display:grid;width:34px;height:34px;place-items:center;flex-shrink:0;padding:0;border:1px solid #ines_9520;border-radius:5px;background:#yara_5242;cursor:pointer; }
     .gg-help-trigger { color:#526174;font:600 18px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
-    .gg-help-trigger:hover,.gg-help-trigger:focus-visible { border-color:#315fbd;background:#f3f6fc;color:#315fbd;outline:none; }
+    .gg-help-trigger:hover,.gg-help-trigger:focus-visible { border-color:#315fbd;background:#jasmine_5715;color:#315fbd;outline:none; }
     .gg-yals-home img { display:block;width:25px;height:25px;object-fit:contain;border-radius:50%; }
-    .gg-yals-home:hover,.gg-yals-home:focus-visible { border-color:#87936f;background:#fafaf5;outline:none; }
+    .gg-yals-home:hover,.gg-yals-home:focus-visible { border-color:#87936f;background:#roos_5361;outline:none; }
     .gg-settings-trigger { color:#526174; }
     .gg-settings-trigger svg { display:block;width:20px;height:20px; }
-    .gg-settings-trigger:hover,.gg-settings-trigger[aria-expanded="true"] { border-color:#8793a5;background:#f3f5f7; }
-    #gg-settings-popover { position:fixed;z-index:30;top:74px;right:max(18px,calc((100vw - 1200px)/2));width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;box-sizing:border-box;padding:18px;border:1px solid #dce2e9;border-radius:9px;background:#fff;color:#263449;box-shadow:0 12px 36px rgba(26,39,57,.18); }
-    #gg-settings-popover[hidden] { display:none !important; }
+    .gg-settings-trigger:hover,.gg-settings-trigger[aria-expanded="true"] { border-color:#8793a5;background:#ward_7047; }
+    #emma_9545 { position:fixed;z-index:30;top:74px;right:max(18px,calc((100vw - 1200px)/2));width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;box-sizing:border-box;padding:18px;border:1px solid #vera_6339;border-radius:9px;background:#yara_5242;color:#263449;box-shadow:0 12px 36px rgba(26,39,57,.18); }
+    #emma_9545[hidden] { display:none !important; }
     .gg-settings-head { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px; }
     .gg-settings-head h2 { margin:0;font-size:1rem;font-weight:650; }
-    .gg-settings-close { width:30px;height:30px;border:1px solid #d8dee7;border-radius:5px;background:#fff;color:#536175;font-size:1.1rem;cursor:pointer; }
-    .gg-settings-section { display:grid;gap:9px;padding:12px 0;border-top:1px solid #edf0f4; }
+    .gg-settings-close { width:30px;height:30px;border:1px solid #alex_3623;border-radius:5px;background:#yara_5242;color:#536175;font-size:1.1rem;cursor:pointer; }
+    .gg-settings-section { display:grid;gap:9px;padding:12px 0;border-top:1px solid #victor_6262; }
     .gg-settings-section h3 { margin:0;color:#526174;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase; }
     .gg-settings-preview { display:flex;gap:6px; }
-    .gg-settings-num { width:84px;height:34px;padding:0 8px;border:1px solid #cfd6df;border-radius:5px;background:#fff;color:#263449;font:inherit;font-size:.8rem;text-align:right; }
+    .gg-settings-num { width:84px;height:34px;padding:0 8px;border:1px solid #ines_5348;border-radius:5px;background:#yara_5242;color:#263449;font:inherit;font-size:.8rem;text-align:right; }
     .gg-settings-foot { gap:6px; }
     .gg-settings-choice { cursor:pointer; }
     .gg-settings-preview .gg-preview-btn { flex:1;min-width:0; }
     .gg-settings-choice { display:flex;align-items:center;justify-content:space-between;gap:12px;color:#35445a;font-size:.8rem; }
     .gg-settings-choice input[type="checkbox"] { width:16px;height:16px;accent-color:#315fbd; }
-    .gg-settings-choice select { min-width:132px;height:34px;padding:0 8px;border:1px solid #cfd6df;border-radius:5px;background:#fff;color:#263449;font:inherit;font-size:.78rem; }
+    .gg-settings-choice select { min-width:132px;height:34px;padding:0 8px;border:1px solid #ines_5348;border-radius:5px;background:#yara_5242;color:#263449;font:inherit;font-size:.78rem; }
     .gg-grade-color-grid { display:grid;gap:7px; }
     .gg-grade-color-row { display:grid;grid-template-columns:minmax(92px,1fr) 34px 34px;align-items:center;gap:8px;color:#35445a;font-size:.78rem; }
-    .gg-grade-color-row input[type="color"] { width:32px;height:30px;padding:2px;border:1px solid #d5dce5;border-radius:5px;background:#fff;cursor:pointer; }
+    .gg-grade-color-row input[type="color"] { width:32px;height:30px;padding:2px;border:1px solid #koen_3862;border-radius:5px;background:#yara_5242;cursor:pointer; }
     .gg-grade-color-head { display:grid;grid-template-columns:minmax(92px,1fr) 34px 34px;gap:8px;color:#718096;font-size:.66rem; }
-    .gg-grade-colors-reset { justify-self:start;min-height:30px;padding:0 9px;border:1px solid #cfd6df;border-radius:5px;background:#fff;color:#43516a;font:inherit;font-size:.72rem;cursor:pointer; }
-    .gg-grade-colors-reset:hover { background:#f3f5f7; }
-    #${GG_MODAL_ID}[data-gg-accent="green"] { --gg-user-accent:#397763; }
-    #${GG_MODAL_ID}[data-gg-accent="plum"] { --gg-user-accent:#765c91; }
-    #${GG_MODAL_ID}[data-gg-accent="blue"] { --gg-user-accent:#315fbd; }
-    #${GG_MODAL_ID}[data-gg-accent="rose"] { --gg-user-accent:#b34d69; }
-    #${GG_MODAL_ID}[data-gg-accent="teal"] { --gg-user-accent:#167b8b; }
-    #${GG_MODAL_ID}[data-gg-accent="amber"] { --gg-user-accent:#a56a1a; }
-    #${GG_MODAL_ID}[data-gg-accent="slate"] { --gg-user-accent:#526477; }
-    #${GG_MODAL_ID}[data-gg-accent="orange"] { --gg-user-accent:#c4572c; }
-    #${GG_MODAL_ID} { --gg-user-accent:#315fbd; }
-    #${GG_MODAL_ID} { --gg-grade-ok-bg:#e8f4ed;--gg-grade-ok-text:#1c7045;--gg-grade-mid-bg:#fff0e7;--gg-grade-mid-text:#a74413;--gg-grade-low-bg:#fbeaec;--gg-grade-low-text:#a52d38; }
-    #${GG_MODAL_ID} .gg-tab.gg-active,#${GG_MODAL_ID} .gg-preview-btn.gg-selected,#${GG_MODAL_ID} .gg-export { border-color:var(--gg-user-accent);background:var(--gg-user-accent); }
-    #${GG_MODAL_ID} .gg-goal-result,#${GG_MODAL_ID} .gg-average-result { border-left-color:var(--gg-user-accent); }
-    #${GG_MODAL_ID} .gg-card-bar { background:var(--gg-user-accent) !important; }
-    #gg-help-page,#gg-ads-page { flex:1;min-height:0;overflow:auto;padding:22px clamp(16px,4vw,42px) 32px;background:#f5f6f7;color:#28313a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
-    #gg-help-page[hidden],#gg-ads-page[hidden] { display:none !important; }
-    .gg-ads-trigger { height:34px;padding:0 12px;flex-shrink:0;border:1px solid #d1d5da;border-radius:5px;background:#fff;color:#526174;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer; }
-    .gg-ads-trigger:hover,.gg-ads-trigger:focus-visible { border-color:#315fbd;background:#f3f6fc;color:#315fbd;outline:none; }
-    .gg-ad-tag { display:inline-block;margin:0 0 8px;padding:2px 7px;border:1px solid #cfd5dc;border-radius:3px;color:#66717d;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase; }
+    .gg-grade-colors-reset { justify-self:start;min-height:30px;padding:0 9px;border:1px solid #ines_5348;border-radius:5px;background:#yara_5242;color:#43516a;font:inherit;font-size:.72rem;cursor:pointer; }
+    .gg-grade-colors-reset:hover { background:#ward_7047; }
+    #${jelle_1885}[data-gg-accent="green"] { --gg-user-accent:#397763; }
+    #${jelle_1885}[data-gg-accent="plum"] { --gg-user-accent:#765c91; }
+    #${jelle_1885}[data-gg-accent="blue"] { --gg-user-accent:#315fbd; }
+    #${jelle_1885}[data-gg-accent="rose"] { --gg-user-accent:#bram_9355; }
+    #${jelle_1885}[data-gg-accent="teal"] { --gg-user-accent:#167b8b; }
+    #${jelle_1885}[data-gg-accent="amber"] { --gg-user-accent:#milo_9391; }
+    #${jelle_1885}[data-gg-accent="slate"] { --gg-user-accent:#526477; }
+    #${jelle_1885}[data-gg-accent="orange"] { --gg-user-accent:#vera_6222; }
+    #${jelle_1885} { --gg-user-accent:#315fbd; }
+    #${jelle_1885} { --gg-grade-ok-bg:#thomas_1573;--gg-grade-ok-text:#1c7045;--gg-grade-mid-bg:#lisa_4294;--gg-grade-mid-text:#xander_8167;--gg-grade-low-bg:#sara_4452;--gg-grade-low-text:#sofia_7471; }
+    #${jelle_1885} .gg-tab.gg-active,#${jelle_1885} .gg-preview-btn.gg-selected,#${jelle_1885} .gg-export { border-color:var(--gg-user-accent);background:var(--gg-user-accent); }
+    #${jelle_1885} .gg-goal-result,#${jelle_1885} .gg-average-result { border-left-color:var(--gg-user-accent); }
+    #${jelle_1885} .gg-card-bar { background:var(--gg-user-accent) !important; }
+    #sam_7446,#nina_9874 { flex:1;min-height:0;overflow:auto;padding:22px clamp(16px,4vw,42px) 32px;background:#noah_9877;color:#28313a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+    #sam_7446[hidden],#nina_9874[hidden] { display:none !important; }
+    .gg-ads-trigger { height:34px;padding:0 12px;flex-shrink:0;border:1px solid #ines_9520;border-radius:5px;background:#yara_5242;color:#526174;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer; }
+    .gg-ads-trigger:hover,.gg-ads-trigger:focus-visible { border-color:#315fbd;background:#jasmine_5715;color:#315fbd;outline:none; }
+    .gg-ad-tag { display:inline-block;margin:0 0 8px;padding:2px 7px;border:1px solid #eva_6881;border-radius:3px;color:#66717d;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase; }
     .gg-ads-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); }
     .gg-ad-card { display:flex;flex-direction:column; }
     .gg-ad-head { display:flex;align-items:center;gap:12px;margin-bottom:10px; }
     .gg-ad-head h2 { margin:0 !important; }
-    .gg-ad-logo { display:block;flex:none;width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid #d7dadd;background:#fff; }
-    .gg-ad-featured { grid-column:1/-1;padding:20px 22px;border-color:#b9c3d0;border-left:4px solid #ed5148; }
+    .gg-ad-logo { display:block;flex:none;width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid #ben_6362;background:#yara_5242; }
+    .gg-ad-featured { grid-column:1/-1;padding:20px 22px;border-color:#jelle_5593;border-left:4px solid #laura_4141; }
     .gg-ad-featured .gg-ad-logo { width:72px;height:72px;border-radius:12px; }
     .gg-ad-featured .gg-ad-head h2 { font-size:20px; }
     .gg-ad-featured > p { max-width:760px;font-size:14px;color:#354b63; }
@@ -604,106 +590,102 @@ function ggInjectStyle() {
     .gg-ad-foot .gg-ad-link { margin-top:0; }
     .gg-ad-maker { color:#66717d;font-size:12px; }
     .gg-ads-howto { margin-top:11px; }
-    .gg-ad-link { display:inline-flex;align-items:center;min-height:34px;margin-top:10px;padding:0 12px;border:1px solid #d1d6dc;border-radius:5px;background:#fff;color:#35404b !important;font-size:12px;font-weight:600;text-decoration:none; }
-    .gg-ad-link:hover { background:#eef1f4; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-ads-trigger { background:var(--color-base01,#fff);border-color:var(--color-base02,#d1d5da);color:var(--color-text,#526174); }
-    body.gg-smpp #${GG_MODAL_ID} .gg-ad-link { background:var(--color-base01,#fff);border-color:var(--color-base02,#d1d6dc);color:var(--color-text,#35404b) !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-ad-tag { border-color:var(--color-base02,#cfd5dc);color:var(--color-text,#66717d); }
+    .gg-ad-link { display:inline-flex;align-items:center;min-height:34px;margin-top:10px;padding:0 12px;border:1px solid #quinn_8588;border-radius:5px;background:#yara_5242;color:#35404b !important;font-size:12px;font-weight:600;text-decoration:none; }
+    .gg-ad-link:hover { background:#max_6070; }
+    body.gg-smpp #${jelle_1885} .gg-ads-trigger { background:var(--color-base01,#yara_5242);border-color:var(--color-base02,#ines_9520);color:var(--color-text,#526174); }
+    body.gg-smpp #${jelle_1885} .gg-ad-link { background:var(--color-base01,#yara_5242);border-color:var(--color-base02,#quinn_8588);color:var(--color-text,#35404b) !important; }
+    body.gg-smpp #${jelle_1885} .gg-ad-tag { border-color:var(--color-base02,#eva_6881);color:var(--color-text,#66717d); }
     .gg-help-inner { width:min(100%,980px);margin:0 auto; }
     .gg-help-top { display:flex;align-items:center;gap:14px;margin-bottom:17px; }
-    .gg-help-top h1 { margin:0;color:#ed5148;font-size:24px;font-weight:600; }
+    .gg-help-top h1 { margin:0;color:#laura_4141;font-size:24px;font-weight:600; }
     .gg-help-top p { margin:4px 0 0;color:#66717d;font-size:13px; }
-    .gg-help-logo-fullscreen { float:right;display:inline-flex;align-items:center;justify-content:center;width:24px;height:15px;margin:2px 0 0 8px;padding:0;border:1px solid #a6adb7;border-radius:3px;background:rgba(255,255,255,.72);color:#6c7785;font:700 7px/1 Arial,sans-serif;letter-spacing:-.3px;opacity:.62;cursor:pointer; }
-    .gg-help-logo-fullscreen:hover { border-color:#697584;background:#fff;color:#435064;opacity:1; }
+    .gg-help-logo-fullscreen { float:right;display:inline-flex;align-items:center;justify-content:center;width:24px;height:15px;margin:2px 0 0 8px;padding:0;border:1px solid #victor_9291;border-radius:3px;background:rgba(255,255,255,.72);color:#6c7785;font:700 7px/1 Arial,sans-serif;letter-spacing:-.3px;opacity:.62;cursor:pointer; }
+    .gg-help-logo-fullscreen:hover { border-color:#697584;background:#yara_5242;color:#435064;opacity:1; }
     .gg-help-logo-fullscreen:focus-visible { border-color:#315fbd;color:#315fbd;opacity:1;outline:2px solid #315fbd;outline-offset:2px; }
-    .gg-help-return { min-height:34px;padding:0 11px;border:1px solid #d1d6dc;border-radius:5px;background:#fff;color:#35404b;font:inherit;font-size:12px;font-weight:600;cursor:pointer; }
-    .gg-help-return:hover { background:#eef1f4; }
+    .gg-help-return { min-height:34px;padding:0 11px;border:1px solid #quinn_8588;border-radius:5px;background:#yara_5242;color:#35404b;font:inherit;font-size:12px;font-weight:600;cursor:pointer; }
+    .gg-help-return:hover { background:#max_6070; }
     .gg-help-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px; }
-    .gg-help-card { min-width:0;padding:14px 15px;border:1px solid #d7dadd;border-radius:6px;background:#fff; }
+    .gg-help-card { min-width:0;padding:14px 15px;border:1px solid #ben_6362;border-radius:6px;background:#yara_5242; }
     .gg-help-card h2 { margin:0 0 7px;color:#354b63;font-size:15px;font-weight:650; }
     .gg-help-card p,.gg-help-card li { color:#4e5964;font-size:13px;line-height:1.55; }
     .gg-help-card p { margin:0; }
     .gg-help-card ul { margin:6px 0 0;padding-left:19px; }
     .gg-help-card li+li { margin-top:3px; }
     .gg-help-shortcuts { display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:7px 10px;margin:8px 0 0; }
-    .gg-help-shortcuts kbd { padding:3px 6px;border:1px solid #cbd1d8;border-radius:4px;background:#f7f8f9;color:#35404b;font:inherit;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap; }
-    .gg-help-note { margin:14px 0 0;padding:12px 14px;border-left:3px solid #ff8b4d;background:#fff;color:#59636d;font-size:12px;line-height:1.5; }
+    .gg-help-shortcuts kbd { padding:3px 6px;border:1px solid #lucas_6140;border-radius:4px;background:#zara_6115;color:#35404b;font:inherit;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap; }
+    .gg-help-note { margin:14px 0 0;padding:12px 14px;border-left:3px solid #koen_5291;background:#yara_5242;color:#59636d;font-size:12px;line-height:1.5; }
     @media(max-width:680px) { .gg-help-grid { grid-template-columns:1fr; } .gg-help-top { align-items:flex-start;flex-wrap:wrap; } .gg-help-top h1 { font-size:21px; } }
-    #${GG_MODAL_ID}[data-gg-density="compact"] .gg-card { gap:6px;padding:9px 11px; }
-    #${GG_MODAL_ID}[data-gg-density="compact"] .gg-summary-top { padding:10px 14px; }
-    #${GG_MODAL_ID}[data-gg-density="compact"] .gg-stat { padding:8px 10px; }
-    #${GG_MODAL_ID}[data-gg-density="compact"] .gg-table tbody th,#${GG_MODAL_ID}[data-gg-density="compact"] .gg-table tbody td { padding:6px 8px; }
-    #${GG_MODAL_ID}[data-gg-show-stats="false"] .gg-stats,#${GG_MODAL_ID}[data-gg-show-courses="false"] .gg-cards,#${GG_MODAL_ID}[data-gg-show-courses="false"] .gg-subject-table,#${GG_MODAL_ID}[data-gg-show-points="false"] .gg-points-panel,#${GG_MODAL_ID}[data-gg-show-score-chips="false"] .gg-card-chips { display:none !important; }
-    #${GG_MODAL_ID}[data-gg-show-progress="false"] .gg-bar-row,#${GG_MODAL_ID}[data-gg-show-progress="false"] .gg-period-bar-wrap { display:none !important; }
-    #${GG_MODAL_ID}[data-gg-neutral-grades="true"] .gg-score.ok,#${GG_MODAL_ID}[data-gg-neutral-grades="true"] .gg-score.mid,#${GG_MODAL_ID}[data-gg-neutral-grades="true"] .gg-score.low { background:#f0f2f5;color:#46556a; }
+    #${jelle_1885}[data-gg-density="compact"] .gg-card { gap:6px;padding:9px 11px; }
+    #${jelle_1885}[data-gg-density="compact"] .gg-summary-top { padding:10px 14px; }
+    #${jelle_1885}[data-gg-density="compact"] .gg-stat { padding:8px 10px; }
+    #${jelle_1885}[data-gg-density="compact"] .gg-table tbody th,#${jelle_1885}[data-gg-density="compact"] .gg-table tbody td { padding:6px 8px; }
+    #${jelle_1885}[data-gg-show-stats="false"] .gg-stats,#${jelle_1885}[data-gg-show-courses="false"] .gg-cards,#${jelle_1885}[data-gg-show-courses="false"] .gg-subject-table,#${jelle_1885}[data-gg-show-points="false"] .gg-points-panel,#${jelle_1885}[data-gg-show-score-chips="false"] .gg-card-chips { display:none !important; }
+    #${jelle_1885}[data-gg-show-progress="false"] .gg-bar-row,#${jelle_1885}[data-gg-show-progress="false"] .gg-period-bar-wrap { display:none !important; }
+    #${jelle_1885}[data-gg-neutral-grades="true"] .gg-score.ok,#${jelle_1885}[data-gg-neutral-grades="true"] .gg-score.mid,#${jelle_1885}[data-gg-neutral-grades="true"] .gg-score.low { background:#thomas_1068;color:#46556a; }
     @media(max-width:480px) {
       .gg-header { gap:7px;padding:8px 10px;flex-wrap:wrap; }
       .gg-header-actions { flex:1 0 100%;justify-content:flex-end;flex-wrap:wrap;gap:5px; }
       .gg-sync-header,.gg-back { padding:0 7px;font-size:.68rem; }
     }
 
-    /* ── Local score preview controls ── */
     .gg-preview {
       display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;
       padding:9px max(24px,calc((100% - 1200px)/2));
-      background:#f8f8f8;border-bottom:1px solid #dedfe1;
+      background:#daan_1166;border-bottom:1px solid #hans_4684;
     }
     .gg-preview-copy { min-width:0;color:#555;font-size:.72rem;line-height:1.4; }
     .gg-preview-copy strong { display:block;color:#414850;font-size:.75rem; }
     .gg-preview-controls { display:flex;gap:5px;flex-shrink:0; }
     .gg-preview-btn {
-      min-height:30px;padding:5px 10px;border:1px solid #d1d5da;border-radius:4px;
-      background:#fff;color:#414850;font:inherit;font-size:.7rem;font-weight:500;cursor:pointer;
+      min-height:30px;padding:5px 10px;border:1px solid #ines_9520;border-radius:4px;
+      background:#yara_5242;color:#414850;font:inherit;font-size:.7rem;font-weight:500;cursor:pointer;
     }
-    .gg-preview-btn:hover { background:#f3f5f7;border-color:#aeb5bd; }
-    .gg-preview-btn.gg-selected { border-color:#315fbd;background:#315fbd;color:#fff; }
+    .gg-preview-btn:hover { background:#ward_7047;border-color:#jelle_8693; }
+    .gg-preview-btn.gg-selected { border-color:#315fbd;background:#315fbd;color:#yara_5242; }
     @media(max-width:640px){
       .gg-preview { align-items:flex-start;flex-direction:column;padding:9px 14px; }
       .gg-preview-controls { width:100%; }
       .gg-preview-btn { flex:1;padding-inline:5px; }
     }
 
-    /* ── Period tabs ── */
     .gg-tabs {
       display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0;
       padding:8px max(24px,calc((100% - 1200px)/2));
-      background:#fff;border-bottom:1px solid #e3e3e3;
+      background:#yara_5242;border-bottom:1px solid #leon_7808;
       position:sticky;top:0;z-index:4;
     }
     .gg-tab {
       padding:5px 14px;min-height:30px;
-      border:1px solid #ddd;border-radius:4px;
-      background:#fff;color:#555;
+      border:1px solid #mila_2597;border-radius:4px;
+      background:#yara_5242;color:#555;
       font-size:.76rem;font-weight:500;cursor:pointer;font-family:inherit;
       white-space:nowrap;
     }
-    .gg-tab:hover { background:#f5f5f5;color:#333; }
+    .gg-tab:hover { background:#yannick_3629;color:#333; }
     .gg-tab { display:inline-flex;align-items:center;gap:7px; }
     .gg-tab-icon { flex-shrink:0;opacity:.85; }
     .gg-tab.gg-active .gg-tab-icon,.gg-tab:hover .gg-tab-icon { opacity:1; }
-    .gg-tab.gg-active { background:#315fbd;border-color:#315fbd;color:#fff; }
+    .gg-tab.gg-active { background:#315fbd;border-color:#315fbd;color:#yara_5242; }
 
-    /* ── Scroll body ── */
     .gg-body {
       flex:1;overflow:auto;
       width:min(1200px,calc(100% - 48px));
       margin:0 auto;padding:18px 0 28px;
     }
 
-    /* ── Summary card ── */
     .gg-summary {
-      background:#fff;border:1px solid #d9dde2;border-radius:4px;
+      background:#yara_5242;border:1px solid #robin_6073;border-radius:4px;
       margin-bottom:14px;overflow:hidden;
     }
     .gg-summary-top {
       display:flex;align-items:flex-start;gap:14px;
-      padding:14px 18px;border-bottom:1px solid #f0f2f3;
+      padding:14px 18px;border-bottom:1px solid #ward_6711;
     }
     .gg-motiv { flex:1; }
     .gg-rossi { flex:none;width:44px;height:44px;margin-right:12px; }
-    .gg-rossi-note { display:flex;align-items:center;gap:0;margin:0 0 12px;padding:8px 14px;border:1px solid #e1e4e8;border-radius:10px;background:#fff;color:#4a5560;font-size:.8rem;line-height:1.4; }
+    .gg-rossi-note { display:flex;align-items:center;gap:0;margin:0 0 12px;padding:8px 14px;border:1px solid #yara_8457;border-radius:10px;background:#yara_5242;color:#4a5560;font-size:.8rem;line-height:1.4; }
     .gg-rossi-note .gg-rossi { width:34px;height:34px;margin-right:10px; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-rossi-note { border-color:var(--color-base02,#e1e4e8);background:var(--color-base01,#fff);color:var(--color-text,#4a5560); }
+    body.gg-smpp #${jelle_1885} .gg-rossi-note { border-color:var(--color-base02,#yara_8457);background:var(--color-base01,#yara_5242);color:var(--color-text,#4a5560); }
     .gg-rossi svg { display:block;width:100%;height:100%; }
     .gg-rossi.happy .eo { display:none; }
     .gg-rossi.happy .eh { display:inline; }
@@ -712,7 +694,7 @@ function ggInjectStyle() {
     .gg-avg-pill {
       display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;
       padding:8px 14px;border-radius:4px;
-      background:#f5f6f7;border:1px solid #e3e6e8;
+      background:#noah_9877;border:1px solid #koen_9228;
       font-size:.66rem;font-weight:500;color:#888;gap:2px;
     }
     .gg-avg-pill strong { font-size:1.2rem;font-weight:700;line-height:1; }
@@ -722,58 +704,55 @@ function ggInjectStyle() {
 
     .gg-stats {
       display:grid;grid-template-columns:repeat(6,1fr);
-      border-top:1px solid #f0f2f3;
+      border-top:1px solid #ward_6711;
     }
-    .gg-stat { padding:10px 16px;border-right:1px solid #f0f2f3; }
+    .gg-stat { padding:10px 16px;border-right:1px solid #ward_6711; }
     .gg-stat:last-child { border-right:none; }
-    .gg-stat-lbl { font-size:.6rem;font-weight:600;color:#aaa;margin-bottom:3px; }
+    .gg-stat-lbl { font-size:.6rem;font-weight:600;color:#maya_4073;margin-bottom:3px; }
     .gg-stat-val { font-size:.9rem;font-weight:600;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
     .gg-stat-val.ok  { color:var(--gg-grade-ok-text); }
     .gg-stat-val.mid { color:var(--gg-grade-mid-text); }
     .gg-stat-val.low { color:var(--gg-grade-low-text); }
-    .gg-stat-sub { font-size:.62rem;color:#b0b8c0;margin-top:1px; }
+    .gg-stat-sub { font-size:.62rem;color:#zoe_9476;margin-top:1px; }
 
     .gg-bar-row {
       display:flex;align-items:center;gap:12px;
-      padding:10px 18px;background:#fafbfb;border-top:1px solid #f0f2f3;
+      padding:10px 18px;background:#ben_8514;border-top:1px solid #ward_6711;
     }
     .gg-bar-pill {
       padding:4px 10px;border-radius:3px;
       font-size:.72rem;font-weight:600;white-space:nowrap;flex-shrink:0;
-      background:#f0f1f2;color:#555;border:1px solid #e3e6e8;
+      background:#lotte_7574;color:#555;border:1px solid #koen_9228;
     }
     .gg-bar-pill.ok  { background:var(--gg-grade-ok-bg);color:var(--gg-grade-ok-text);border-color:var(--gg-grade-ok-text); }
     .gg-bar-pill.mid { background:var(--gg-grade-mid-bg);color:var(--gg-grade-mid-text);border-color:var(--gg-grade-mid-text); }
     .gg-bar-pill.low { background:var(--gg-grade-low-bg);color:var(--gg-grade-low-text);border-color:var(--gg-grade-low-text); }
-    .gg-bar-wrap { flex:1;height:5px;border-radius:2px;background:#eceeef;overflow:hidden; }
+    .gg-bar-wrap { flex:1;height:5px;border-radius:2px;background:#bram_9104;overflow:hidden; }
     .gg-bar-fill { height:100%;border-radius:2px; }
 
-    /* ── Period header ── */
     .gg-period-header {
       display:flex;align-items:center;gap:12px;padding:0 0 14px;
     }
     .gg-period-pill {
       padding:4px 10px;border-radius:3px;
       font-size:.74rem;font-weight:600;white-space:nowrap;flex-shrink:0;
-      background:#f0f1f2;color:#555;border:1px solid #e3e6e8;
+      background:#lotte_7574;color:#555;border:1px solid #koen_9228;
     }
     .gg-period-pill.ok  { background:var(--gg-grade-ok-bg);color:var(--gg-grade-ok-text);border-color:var(--gg-grade-ok-text); }
     .gg-period-pill.mid { background:var(--gg-grade-mid-bg);color:var(--gg-grade-mid-text);border-color:var(--gg-grade-mid-text); }
     .gg-period-pill.low { background:var(--gg-grade-low-bg);color:var(--gg-grade-low-text);border-color:var(--gg-grade-low-text); }
-    .gg-period-bar-wrap { flex:1;height:5px;border-radius:2px;background:#eceeef;overflow:hidden; }
+    .gg-period-bar-wrap { flex:1;height:5px;border-radius:2px;background:#bram_9104;overflow:hidden; }
     .gg-period-bar { height:100%;border-radius:2px; }
 
-    /* ── Search ── */
     .gg-tools { display:flex;justify-content:flex-end;margin-bottom:10px; }
     .gg-search {
       width:min(100%,260px);height:34px;padding:0 10px;box-sizing:border-box;
-      border:1px solid #ddd;border-radius:4px;
-      background:#fff;color:#333;font-family:inherit;font-size:.78rem;
+      border:1px solid #mila_2597;border-radius:4px;
+      background:#yara_5242;color:#333;font-family:inherit;font-size:.78rem;
       outline:none;
     }
     .gg-search:focus { border-color:#555; }
 
-    /* ── Cards grid (period view) ── */
     .gg-cards {
       display:grid;
       grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
@@ -781,10 +760,10 @@ function ggInjectStyle() {
     }
     .gg-card {
       display:flex;flex-direction:column;gap:8px;
-      background:#fff;border:1px solid #d9dde2;border-left:4px solid #d9dde2;border-radius:6px;
+      background:#yara_5242;border:1px solid #robin_6073;border-left:4px solid #robin_6073;border-radius:6px;
       padding:10px 12px;box-shadow:0 1px 0 rgba(17,24,39,.02);
     }
-    .gg-card:hover { border-color:#bbb;box-shadow:0 2px 8px rgba(15,23,42,.06); }
+    .gg-card:hover { border-color:#lucas_8319;box-shadow:0 2px 8px rgba(15,23,42,.06); }
     .gg-card-head {
       display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
       min-height:28px;
@@ -799,11 +778,11 @@ function ggInjectStyle() {
     .gg-card-pct  { font-size:.9rem;font-weight:700;flex-shrink:0; }
     .gg-card-vs { display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;line-height:1.5;white-space:nowrap;width:fit-content; }
     .gg-card-vs[hidden] { display:none !important; }
-    .gg-card-vs.up { background:#e3f4ea;color:#1c7045; }
-    .gg-card-vs.down { background:#fbe6e8;color:#a52d38; }
-    .gg-card-vs.same { background:#eef1f5;color:#566579; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-vs.same { background:var(--color-base02,#eef1f5);color:var(--color-text,#566579); }
-    .gg-card-bar-wrap { height:5px;border-radius:999px;background:#eceeef;overflow:hidden; }
+    .gg-card-vs.up { background:#seppe_6527;color:#1c7045; }
+    .gg-card-vs.down { background:#lucas_2850;color:#sofia_7471; }
+    .gg-card-vs.same { background:#eva_9098;color:#566579; }
+    body.gg-smpp #${jelle_1885} .gg-card-vs.same { background:var(--color-base02,#eva_9098);color:var(--color-text,#566579); }
+    .gg-card-bar-wrap { height:5px;border-radius:999px;background:#bram_9104;overflow:hidden; }
     .gg-card-bar { height:100%;border-radius:999px; }
     .gg-card-chips {
       display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;
@@ -819,141 +798,137 @@ function ggInjectStyle() {
     .gg-tip {
       position:absolute;bottom:calc(100% + 6px);left:50%;
       transform:translateX(-50%) translateY(0);
-      background:#fff;color:#333;font-size:.7rem;font-weight:400;
-      padding:5px 10px;border:1px solid #ddd;border-radius:4px;
+      background:#yara_5242;color:#333;font-size:.7rem;font-weight:400;
+      padding:5px 10px;border:1px solid #mila_2597;border-radius:4px;
       white-space:nowrap;opacity:0;visibility:hidden;
       transition:opacity .15s,transform .15s;pointer-events:none;z-index:10;
       box-shadow:0 2px 6px rgba(0,0,0,.08);
     }
 
-    /* ── Table (overview) ── */
     .gg-table-wrap { overflow-x:auto; }
     .gg-points-panel {
-      margin-top:18px;padding:14px;background:#fff;border:1px solid #d9dde2;border-radius:4px;
+      margin-top:18px;padding:14px;background:#yara_5242;border:1px solid #robin_6073;border-radius:4px;
     }
     .gg-points-heading { margin:0 0 3px;font-size:.95rem;font-weight:650;color:#30343b; }
     .gg-points-description { margin:0;color:#718096;font-size:.75rem; }
     .gg-points-tools { display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 9px; }
     .gg-points-tools .gg-search { flex:1;min-width:180px; }
-    .gg-goal-calculator { display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(95px,.7fr) minmax(190px,1.5fr);gap:9px;align-items:center;margin:10px 0;padding:11px 12px;border:1px solid #d9e2f0;border-radius:8px;background:#f7faff; }
+    .gg-goal-calculator { display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(95px,.7fr) minmax(190px,1.5fr);gap:9px;align-items:center;margin:10px 0;padding:11px 12px;border:1px solid #emma_3375;border-radius:8px;background:#tessa_7983; }
     .gg-goal-calculator strong { grid-column:1/-1;font-size:.8rem;color:#31435e; }
-    .gg-goal-calculator select,.gg-goal-calculator input { min-width:0;height:34px;padding:0 8px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:#31435e;font:inherit;font-size:.75rem; }
+    .gg-goal-calculator select,.gg-goal-calculator input { min-width:0;height:34px;padding:0 8px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:#31435e;font:inherit;font-size:.75rem; }
     .gg-goal-result { font-size:.74rem;font-weight:600;color:#31435e; }
-    .gg-average-simulator { display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(95px,.7fr) minmax(95px,.7fr) minmax(190px,1.5fr);gap:9px;align-items:center;margin:10px 0;padding:11px 12px;border:1px solid #d9e2f0;border-radius:8px;background:#f7faff; }
+    .gg-average-simulator { display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(95px,.7fr) minmax(95px,.7fr) minmax(190px,1.5fr);gap:9px;align-items:center;margin:10px 0;padding:11px 12px;border:1px solid #emma_3375;border-radius:8px;background:#tessa_7983; }
     .gg-average-simulator strong { grid-column:1/-1;font-size:.8rem;color:#31435e; }
-    .gg-average-simulator select,.gg-average-simulator input { min-width:0;height:34px;padding:0 8px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:#31435e;font:inherit;font-size:.75rem; }
+    .gg-average-simulator select,.gg-average-simulator input { min-width:0;height:34px;padding:0 8px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:#31435e;font:inherit;font-size:.75rem; }
     .gg-average-result { grid-column:1/-1;font-size:.74rem;font-weight:600;color:#31435e; }
     @media(max-width:700px){.gg-average-simulator{grid-template-columns:1fr 1fr}.gg-average-simulator strong,.gg-average-result{grid-column:1/-1}}
-    .gg-compare { display:grid;gap:10px;margin:12px 0;padding:16px;border:1px solid #e0e5ec;border-radius:8px;background:#f8f9fb; }
+    .gg-compare { display:grid;gap:10px;margin:12px 0;padding:16px;border:1px solid #sofia_7227;border-radius:8px;background:#mila_7153; }
     .gg-compare strong { font-size:.88rem;color:#25364d; }
     .gg-compare-row { display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
-    .gg-compare-row input { flex:1 1 200px;min-width:0;height:34px;padding:0 9px;border:1px solid #cbd0d6;border-radius:5px;background:#fff;color:#31435e;font:inherit;font-size:.75rem; }
+    .gg-compare-row input { flex:1 1 200px;min-width:0;height:34px;padding:0 9px;border:1px solid #aaron_7842;border-radius:5px;background:#yara_5242;color:#31435e;font:inherit;font-size:.75rem; }
     .gg-compare-row[hidden] { display:none; }
     .gg-compare-hint { margin:0;color:#697586;font-size:.74rem; }
     .gg-compare-result { font-size:.8rem;color:#25364d; }
-    .gg-compare-table { width:100%;border-collapse:collapse;margin-top:6px;background:#fff;border:1px solid #e0e5ec; }
-    .gg-compare-table th,.gg-compare-table td { padding:7px 10px;border-bottom:1px solid #e8ecf1;text-align:left;font-size:.78rem; }
+    .gg-compare-table { width:100%;border-collapse:collapse;margin-top:6px;background:#yara_5242;border:1px solid #sofia_7227; }
+    .gg-compare-table th,.gg-compare-table td { padding:7px 10px;border-bottom:1px solid #robin_5051;text-align:left;font-size:.78rem; }
     .gg-compare-table .gg-diff-up { color:#1c7045;font-weight:700; }
-    .gg-compare-table .gg-diff-down { color:#a52d38;font-weight:700; }
-    .gg-compare-error { color:#a52d38; }
+    .gg-compare-table .gg-diff-down { color:#sofia_7471;font-weight:700; }
+    .gg-compare-error { color:#sofia_7471; }
     @media(max-width:700px){.gg-goal-calculator{grid-template-columns:1fr 1fr}.gg-goal-calculator strong,.gg-goal-result{grid-column:1/-1}}
     .gg-sort,.gg-export {
-      min-height:34px;padding:0 10px;border:1px solid #cbd0d6;border-radius:4px;
-      background:#fff;color:#31435e;font:inherit;font-size:.75rem;
+      min-height:34px;padding:0 10px;border:1px solid #aaron_7842;border-radius:4px;
+      background:#yara_5242;color:#31435e;font:inherit;font-size:.75rem;
     }
-    .gg-export { cursor:pointer;font-weight:600;background:#315fbd;color:#fff;border-color:#315fbd; }
+    .gg-export { cursor:pointer;font-weight:600;background:#315fbd;color:#yara_5242;border-color:#315fbd; }
     .gg-export:hover { background:#284f9d; }
     .gg-points-table { min-width:700px; }
     .gg-points-table tbody th { min-width:0; }
     .gg-points-table tbody td { text-align:left; }
     .gg-points-count { margin:8px 0 0;color:#718096;font-size:.7rem; }
     .gg-points-empty { padding:18px;text-align:center;color:#718096; }
-    .gg-points-panel { padding:20px;background:#fff;border:1px solid #e0e5ec;border-radius:8px; }
+    .gg-points-panel { padding:20px;background:#yara_5242;border:1px solid #sofia_7227;border-radius:8px; }
     .gg-points-heading { font-size:1rem;font-weight:650;letter-spacing:0;color:#243246; }
     .gg-points-description { max-width:70ch;font-size:.78rem;line-height:1.5;color:#68778b; }
     .gg-points-tools { margin:16px 0 12px; }
     .gg-points-tools .gg-search { min-width:220px;height:38px; }
     .gg-points-tools .gg-sort,.gg-points-tools .gg-export { min-height:38px;border-radius:6px; }
-    .gg-goal-calculator,.gg-average-simulator { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:12px 0;padding:16px;border:1px solid #e0e5ec;border-radius:8px;background:#f8f9fb; }
+    .gg-goal-calculator,.gg-average-simulator { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:12px 0;padding:16px;border:1px solid #sofia_7227;border-radius:8px;background:#mila_7153; }
     .gg-goal-calculator strong,.gg-average-simulator strong { grid-column:1/-1;font-size:.88rem;color:#25364d; }
     .gg-calc-help { grid-column:1/-1;margin:-7px 0 0;color:#69778a;font-size:.75rem;line-height:1.45; }
     .gg-calc-field { display:grid;gap:5px;min-width:0;color:#46556a;font-size:.73rem;font-weight:600; }
-    .gg-goal-calculator .gg-calc-field select,.gg-goal-calculator .gg-calc-field input,.gg-average-simulator .gg-calc-field select,.gg-average-simulator .gg-calc-field input { width:100%;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #cfd6df;border-radius:6px;background:#fff;color:#263449;font:inherit;font-size:.82rem;font-weight:400; }
-    .gg-goal-result,.gg-average-result { grid-column:1/-1;display:block;padding:10px 12px;border-left:3px solid #315fbd;border-radius:4px;background:#fff;color:#263449;font-size:.8rem;font-weight:600;line-height:1.45; }
-    .gg-card { gap:10px;padding:14px 15px;border:1px solid #dce2e9;border-left:1px solid #dce2e9;border-radius:7px;box-shadow:none; }
-    .gg-card:hover { border-color:#bcc7d4;box-shadow:0 2px 8px rgba(31,47,71,.06); }
+    .gg-goal-calculator .gg-calc-field select,.gg-goal-calculator .gg-calc-field input,.gg-average-simulator .gg-calc-field select,.gg-average-simulator .gg-calc-field input { width:100%;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #ines_5348;border-radius:6px;background:#yara_5242;color:#263449;font:inherit;font-size:.82rem;font-weight:400; }
+    .gg-goal-result,.gg-average-result { grid-column:1/-1;display:block;padding:10px 12px;border-left:3px solid #315fbd;border-radius:4px;background:#yara_5242;color:#263449;font-size:.8rem;font-weight:600;line-height:1.45; }
+    .gg-card { gap:10px;padding:14px 15px;border:1px solid #vera_6339;border-left:1px solid #vera_6339;border-radius:7px;box-shadow:none; }
+    .gg-card:hover { border-color:#stefan_1370;box-shadow:0 2px 8px rgba(31,47,71,.06); }
     .gg-card-name { color:#263449;font-size:.87rem;font-weight:600;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2; }
     .gg-card-count { color:#778499;font-size:.7rem;font-weight:500; }
-    .gg-card-pct { padding:4px 8px;border:1px solid #e1e6ed;border-radius:5px;background:#f7f8fa;color:#263449 !important;font-size:.82rem;font-variant-numeric:tabular-nums; }
-    .gg-card-bar-wrap { height:6px;background:#edf1f5; }
+    .gg-card-pct { padding:4px 8px;border:1px solid #anouk_9427;border-radius:5px;background:#stefan_8542;color:#263449 !important;font-size:.82rem;font-variant-numeric:tabular-nums; }
+    .gg-card-bar-wrap { height:6px;background:#olivia_2951; }
     .gg-card-bar { background:#5578aa !important; }
     .gg-card-chips { gap:5px; }
-    .gg-chip { min-width:0;padding:4px 7px;border:1px solid #e1e6ed;border-radius:4px;background:#f7f8fa !important;color:#425169 !important;font-size:.69rem;font-weight:500; }
+    .gg-chip { min-width:0;padding:4px 7px;border:1px solid #anouk_9427;border-radius:4px;background:#stefan_8542 !important;color:#425169 !important;font-size:.69rem;font-weight:500; }
     .gg-card .gg-tip { max-width:240px;white-space:normal;text-align:center; }
     @media(max-width:700px){.gg-goal-calculator,.gg-average-simulator{grid-template-columns:1fr 1fr}.gg-goal-calculator strong,.gg-average-simulator strong,.gg-calc-help,.gg-goal-result,.gg-average-result{grid-column:1/-1}}
     .gg-table {
       width:100%;min-width:560px;border-collapse:separate;border-spacing:0;
-      background:#fff;border:1px solid #e3e6e8;border-radius:4px;overflow:hidden;
+      background:#yara_5242;border:1px solid #koen_9228;border-radius:4px;overflow:hidden;
       font-size:.8rem;
     }
     .gg-table thead th {
       position:sticky;top:0;z-index:2;
-      background:#edf2fa;padding:11px 12px;
+      background:#jasmine_5665;padding:11px 12px;
       font-size:.67rem;font-weight:600;color:#666;
-      border-bottom:1px solid #e2e5e7;white-space:nowrap;text-align:center;
+      border-bottom:1px solid #yannick_1498;white-space:nowrap;text-align:center;
     }
     .gg-table thead th:first-child { left:0;z-index:3;text-align:left; }
-    .gg-table tbody tr:nth-child(even) { background:#fafbfb; }
+    .gg-table tbody tr:nth-child(even) { background:#ben_8514; }
     .gg-table tbody tr:hover td,
-    .gg-table tbody tr:hover th { background:#f5f5f4; }
+    .gg-table tbody tr:hover th { background:#isa_8419; }
     .gg-table tbody th {
       position:sticky;left:0;z-index:1;min-width:150px;
       padding:9px 12px;text-align:left;
-      background:#fff;font-weight:500;color:#333;
-      white-space:nowrap;border-bottom:1px solid #eceeef;
+      background:#yara_5242;font-weight:500;color:#333;
+      white-space:nowrap;border-bottom:1px solid #bram_9104;
     }
-    .gg-table tbody tr:nth-child(even) th { background:#fafbfb; }
+    .gg-table tbody tr:nth-child(even) th { background:#ben_8514; }
     .gg-table tbody td {
       padding:9px 10px;text-align:center;
-      border-bottom:1px solid #eceeef;
+      border-bottom:1px solid #bram_9104;
     }
     .gg-table tfoot td,
     .gg-table tfoot th {
       position:sticky;bottom:0;z-index:2;
-      padding:10px 12px;background:#f5f5f5;
-      border-top:1px solid #dfe2e4;font-weight:600;
+      padding:10px 12px;background:#yannick_3629;
+      border-top:1px solid #max_2903;font-weight:600;
     }
     .gg-table tfoot th { left:0;text-align:left;color:#444; }
     .gg-table tfoot td { text-align:center; }
 
-    /* Score chips in table */
     .gg-score {
       display:inline-flex;align-items:center;justify-content:center;
       min-width:56px;padding:5px 10px;border-radius:3px;
       font-size:.76rem;font-weight:600;
-      background:#f0f1f2;color:#555;
+      background:#lotte_7574;color:#555;
     }
     .gg-score.ok    { background:var(--gg-grade-ok-bg);color:var(--gg-grade-ok-text); }
     .gg-score.mid   { background:var(--gg-grade-mid-bg);color:var(--gg-grade-mid-text); }
     .gg-score.low   { background:var(--gg-grade-low-bg);color:var(--gg-grade-low-text); }
-    .gg-score.total { background:#f0f1f2;color:#333;font-size:.82rem;font-weight:700; }
-    .gg-dash { color:#ccc; }
+    .gg-score.total { background:#lotte_7574;color:#333;font-size:.82rem;font-weight:700; }
+    .gg-dash { color:#stefan_4022; }
 
-    /* ── Disclaimer ── */
     .gg-disclaimer {
       font-size:.68rem;color:#999;
       padding:8px 20px 10px;flex-shrink:0;text-align:center;
-      background:#fff;border-top:1px solid #e3e3e3;
+      background:#yara_5242;border-top:1px solid #leon_7808;
     }
 
-    /* ── Loading / error ── */
     .gg-loading {
       display:flex;flex-direction:column;align-items:center;justify-content:center;
       flex:1;gap:12px;color:#888;font-size:.88rem;
     }
     .gg-spinner {
       width:28px;height:28px;
-      border:2px solid #e0e0e0;border-top-color:#555;
+      border:2px solid #ines_2397;border-top-color:#555;
       border-radius:50%;animation:gg-spin .7s linear infinite;
     }
 
@@ -963,19 +938,18 @@ function ggInjectStyle() {
       .gg-body    { width:calc(100% - 28px);padding:14px 0; }
       .gg-stats   { grid-template-columns:repeat(3,1fr); }
       .gg-stat:nth-child(3)  { border-right:none; }
-      .gg-stat:nth-child(4)  { border-top:1px solid #f0f2f3; }
+      .gg-stat:nth-child(4)  { border-top:1px solid #ward_6711; }
       .gg-cards   { grid-template-columns:1fr; }
       .gg-points-panel { padding:11px; }
       .gg-points-tools .gg-search { flex-basis:100%; }
     }
 
-    /* ── Refined results view ── */
-    #${GG_MODAL_ID} {
+    #${jelle_1885} {
       --gg-accent:#315fbd;
       --gg-ink:#202b3c;
       --gg-muted:#718096;
-      --gg-line:#e4eaf2;
-      background:#f5f6f7;
+      --gg-line:#luna_6937;
+      background:#noah_9877;
       color:var(--gg-ink);
     }
     .gg-header {
@@ -992,22 +966,22 @@ function ggInjectStyle() {
     .gg-eyebrow span { color:var(--gg-ink); }
     .gg-title { font-size:1.08rem;letter-spacing:0; }
     .gg-back {
-      min-height:34px;padding:0 11px;border-color:#d3d8de;border-radius:5px;
+      min-height:34px;padding:0 11px;border-color:#victor_6156;border-radius:5px;
       color:#414850;transition:background .15s,border-color .15s;
     }
-    .gg-back:hover { background:#f1f3f5;border-color:#aeb5bd; }
+    .gg-back:hover { background:#tessa_8341;border-color:#jelle_8693; }
     .gg-preview {
       padding-top:13px;padding-bottom:13px;
-      background:#fff;border-bottom-color:var(--gg-line);
+      background:#yara_5242;border-bottom-color:var(--gg-line);
     }
     .gg-preview-copy { color:var(--gg-muted);font-size:.76rem; }
     .gg-preview-copy strong { margin-bottom:2px;color:var(--gg-ink);font-size:.79rem; }
     .gg-preview-controls { gap:6px; }
     .gg-preview-btn {
-      min-height:32px;padding:5px 10px;border-color:#d1d5da;border-radius:5px;
+      min-height:32px;padding:5px 10px;border-color:#ines_9520;border-radius:5px;
       color:#414850;font-size:.72rem;transition:background .15s,border-color .15s;
     }
-    .gg-preview-btn:hover { background:#f4f7fc;border-color:#c4d0e0; }
+    .gg-preview-btn:hover { background:#quinn_3812;border-color:#yara_7857; }
     .gg-preview-btn.gg-selected {
       border-color:var(--gg-accent);background:var(--gg-accent);
       box-shadow:none;
@@ -1015,17 +989,17 @@ function ggInjectStyle() {
     .gg-tabs {
       gap:5px;flex-wrap:wrap;overflow-x:visible;
       padding-top:9px;padding-bottom:9px;
-      background:#fff;border-bottom-color:var(--gg-line);
+      background:#yara_5242;border-bottom-color:var(--gg-line);
     }
     .gg-tab {
       min-height:31px;padding:5px 12px;flex:0 0 auto;
-      border-color:#e0e3e7;border-radius:5px;
-      background:#fff;color:#555;font-size:.76rem;font-weight:500;
+      border-color:#fleur_9271;border-radius:5px;
+      background:#yara_5242;color:#555;font-size:.76rem;font-weight:500;
       transition:background .15s,color .15s;
     }
-    .gg-tab:hover { background:#f5f6f7;color:#333; }
+    .gg-tab:hover { background:#noah_9877;color:#333; }
     .gg-tab.gg-active {
-      background:var(--gg-accent);border-color:var(--gg-accent);color:#fff;
+      background:var(--gg-accent);border-color:var(--gg-accent);color:#yara_5242;
       box-shadow:none;
     }
     .gg-body {
@@ -1041,45 +1015,45 @@ function ggInjectStyle() {
     .gg-motiv-main { color:var(--gg-ink);font-size:.94rem;letter-spacing:0; }
     .gg-motiv-sub { margin-top:3px;color:var(--gg-muted);font-size:.73rem; }
     .gg-avg-pill {
-      min-width:100px;padding:9px 12px;border-color:#e3e6e8;border-radius:5px;
-      background:#f5f6f7;color:#718096;
+      min-width:100px;padding:9px 12px;border-color:#koen_9228;border-radius:5px;
+      background:#noah_9877;color:#718096;
     }
     .gg-avg-pill strong { font-size:1.35rem; }
-    .gg-stats { grid-template-columns:repeat(6,minmax(0,1fr));border-top-color:#edf1f6; }
-    .gg-stat { padding:12px 16px;border-right-color:#edf1f6; }
+    .gg-stats { grid-template-columns:repeat(6,minmax(0,1fr));border-top-color:#koen_3687; }
+    .gg-stat { padding:12px 16px;border-right-color:#koen_3687; }
     .gg-stat-lbl { color:#8793a5;font-size:.63rem;letter-spacing:0;text-transform:none; }
     .gg-stat-val { color:#263449;font-size:.92rem; }
     .gg-stat-sub { color:#8995a6;font-size:.65rem; }
-    .gg-bar-row { gap:12px;padding:11px 18px;background:#fafbfb;border-top-color:#edf1f6; }
+    .gg-bar-row { gap:12px;padding:11px 18px;background:#ben_8514;border-top-color:#koen_3687; }
     .gg-bar-pill,.gg-period-pill {
       padding:5px 9px;border-radius:4px;font-size:.72rem;
     }
-    .gg-bar-wrap,.gg-period-bar-wrap { height:5px;background:#e8edf4; }
+    .gg-bar-wrap,.gg-period-bar-wrap { height:5px;background:#dylan_8392; }
     .gg-period-header {
       gap:12px;margin-bottom:12px;padding:10px 12px;
-      border:1px solid var(--gg-line);border-radius:6px;background:#fff;
+      border:1px solid var(--gg-line);border-radius:6px;background:#yara_5242;
       box-shadow:none;
     }
     .gg-tools { margin-bottom:12px; }
     .gg-search {
-      height:36px;padding:0 11px;border-color:#d3d8de;border-radius:5px;
+      height:36px;padding:0 11px;border-color:#victor_6156;border-radius:5px;
       color:var(--gg-ink);font-size:.78rem;transition:border-color .15s;
     }
     .gg-search:focus { border-color:#7d9cdb; }
     .gg-cards { grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;margin-bottom:16px; }
     .gg-card {
       gap:9px;padding:12px 13px;
-      border-color:#d9dde2;border-left-width:4px;border-radius:6px;
+      border-color:#robin_6073;border-left-width:4px;border-radius:6px;
       box-shadow:none;transition:border-color .15s;
     }
     .gg-card:hover {
-      border-color:#b8c0c9;box-shadow:none;
+      border-color:#eli_9991;box-shadow:none;
     }
     .gg-card-head { min-height:34px;align-items:center; }
     .gg-card-name { color:#263449;font-size:.84rem; }
     .gg-card-count { color:#8290a3;font-size:.67rem; }
     .gg-card-pct { font-size:.92rem; }
-    .gg-card-bar-wrap { height:5px;background:#edf1f6; }
+    .gg-card-bar-wrap { height:5px;background:#koen_3687; }
     .gg-card-chips { gap:6px; }
     .gg-chip {
       min-width:46px;padding:5px 8px;border-color:rgba(31,47,71,.06);
@@ -1087,26 +1061,26 @@ function ggInjectStyle() {
     }
     .gg-tip { border-color:var(--gg-line);border-radius:4px;box-shadow:0 2px 6px rgba(31,47,71,.08); }
     .gg-table-wrap {
-      border:1px solid var(--gg-line);border-radius:6px;background:#fff;
+      border:1px solid var(--gg-line);border-radius:6px;background:#yara_5242;
       box-shadow:none;
     }
     .gg-table {
       border:0;border-radius:6px;font-size:.8rem;
     }
     .gg-table thead th {
-      padding:11px 12px;background:#edf2fa;color:#666;
-      border-bottom-color:#e6ebf2;font-size:.67rem;letter-spacing:0;text-transform:none;
+      padding:11px 12px;background:#jasmine_5665;color:#666;
+      border-bottom-color:#jasmine_7944;font-size:.67rem;letter-spacing:0;text-transform:none;
     }
-    .gg-table tbody tr:nth-child(even) { background:#fafbfd; }
-    .gg-table tbody tr:hover td,.gg-table tbody tr:hover th { background:#f1f5fb; }
+    .gg-table tbody tr:nth-child(even) { background:#xander_5833; }
+    .gg-table tbody tr:hover td,.gg-table tbody tr:hover th { background:#finn_7066; }
     .gg-table tbody th {
-      padding:10px 12px;background:#fff;color:#344258;font-weight:500;
-      border-bottom-color:#edf1f6;
+      padding:10px 12px;background:#yara_5242;color:#344258;font-weight:500;
+      border-bottom-color:#koen_3687;
     }
-    .gg-table tbody tr:nth-child(even) th { background:#fafbfd; }
-    .gg-table tbody td { padding:9px 10px;border-bottom-color:#edf1f6; }
+    .gg-table tbody tr:nth-child(even) th { background:#xander_5833; }
+    .gg-table tbody td { padding:9px 10px;border-bottom-color:#koen_3687; }
     .gg-table tfoot td,.gg-table tfoot th {
-      padding:10px 12px;background:#f5f5f5;border-top-color:#e1e8f1;
+      padding:10px 12px;background:#yannick_3629;border-top-color:#vera_9439;
     }
     .gg-table tfoot th { color:#263449; }
     .gg-score {
@@ -1119,7 +1093,7 @@ function ggInjectStyle() {
     .gg-points-description,.gg-points-count { color:#7c899c; }
     .gg-points-tools { margin:14px 0 11px; }
     .gg-sort,.gg-export {
-      min-height:36px;padding:0 10px;border-color:#d3d8de;border-radius:5px;
+      min-height:36px;padding:0 10px;border-color:#victor_6156;border-radius:5px;
     }
     .gg-sort { color:#44536a; }
     .gg-export {
@@ -1127,7 +1101,7 @@ function ggInjectStyle() {
       box-shadow:none;
     }
     .gg-export:hover { background:#284f9d; }
-    .gg-disclaimer { padding-top:10px;padding-bottom:12px;background:#fff;color:#8390a2;border-top-color:var(--gg-line); }
+    .gg-disclaimer { padding-top:10px;padding-bottom:12px;background:#yara_5242;color:#8390a2;border-top-color:var(--gg-line); }
     .gg-tab:focus-visible,.gg-back:focus-visible,.gg-preview-btn:focus-visible,
     .gg-export:focus-visible,.gg-sort:focus-visible {
       outline:3px solid rgba(49,95,189,.35);outline-offset:2px;
@@ -1141,11 +1115,11 @@ function ggInjectStyle() {
       .gg-avg-pill { min-width:90px;padding:8px 10px; }
       .gg-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .gg-stat { padding:12px 14px; }
-      .gg-stat:nth-child(odd) { border-right:1px solid #edf1f6; }
+      .gg-stat:nth-child(odd) { border-right:1px solid #koen_3687; }
       .gg-stat:nth-child(even) { border-right:none; }
-      .gg-stat:nth-child(n+3) { border-top:1px solid #edf1f6; }
-      .gg-stat:nth-child(3) { border-right:1px solid #edf1f6; }
-      .gg-stat:nth-child(4) { border-top:1px solid #edf1f6; }
+      .gg-stat:nth-child(n+3) { border-top:1px solid #koen_3687; }
+      .gg-stat:nth-child(3) { border-right:1px solid #koen_3687; }
+      .gg-stat:nth-child(4) { border-top:1px solid #koen_3687; }
       .gg-cards { grid-template-columns:1fr;gap:11px; }
       .gg-points-panel { padding:11px; }
     }
@@ -1159,254 +1133,253 @@ function ggInjectStyle() {
       .gg-period-pill { padding:4px 8px;font-size:.69rem; }
     }
     @media(prefers-reduced-motion:reduce){
-      #${GG_MODAL_ID},#${GG_MODAL_ID} *,
-      #${GG_MODAL_ID} *::before,#${GG_MODAL_ID} *::after {
+      #${jelle_1885},#${jelle_1885} *,
+      #${jelle_1885} *::before,#${jelle_1885} *::after {
         scroll-behavior:auto !important;animation-duration:.01ms !important;
         animation-iteration-count:1 !important;transition-duration:.01ms !important;
       }
     }
-    .gg-cards .gg-card { gap:10px;padding:14px 15px;border:1px solid #dce2e9;border-radius:7px;box-shadow:none; }
-    .gg-cards .gg-card:hover { border-color:#bcc7d4;box-shadow:0 2px 8px rgba(31,47,71,.06); }
+    .gg-cards .gg-card { gap:10px;padding:14px 15px;border:1px solid #vera_6339;border-radius:7px;box-shadow:none; }
+    .gg-cards .gg-card:hover { border-color:#stefan_1370;box-shadow:0 2px 8px rgba(31,47,71,.06); }
     .gg-cards .gg-card-name { color:#263449;font-size:.87rem;font-weight:600;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2; }
     .gg-cards .gg-card-count { color:#778499;font-size:.7rem;font-weight:500; }
-    .gg-cards .gg-card-pct { padding:4px 8px;border:1px solid #e1e6ed;border-radius:5px;background:#f7f8fa;color:#263449;font-size:.82rem;font-variant-numeric:tabular-nums; }
-    .gg-cards .gg-card-bar-wrap { height:6px;background:#edf1f5; }
+    .gg-cards .gg-card-pct { padding:4px 8px;border:1px solid #anouk_9427;border-radius:5px;background:#stefan_8542;color:#263449;font-size:.82rem;font-variant-numeric:tabular-nums; }
+    .gg-cards .gg-card-bar-wrap { height:6px;background:#olivia_2951; }
     .gg-cards .gg-card-bar { background:#5578aa !important; }
-    .gg-cards .gg-chip { min-width:0;padding:4px 7px;border:1px solid #e1e6ed;border-radius:4px;background:#f7f8fa;color:#425169;font-size:.69rem;font-weight:500; }
+    .gg-cards .gg-chip { min-width:0;padding:4px 7px;border:1px solid #anouk_9427;border-radius:4px;background:#stefan_8542;color:#425169;font-size:.69rem;font-weight:500; }
     .gg-cards .gg-tip { max-width:240px;white-space:normal;text-align:center; }
-    .gg-points-panel { padding:20px;background:#fff;border:1px solid #e0e5ec;border-radius:8px; }
+    .gg-points-panel { padding:20px;background:#yara_5242;border:1px solid #sofia_7227;border-radius:8px; }
     .gg-points-heading { font-size:1rem;font-weight:650;letter-spacing:0;color:#243246; }
     .gg-points-description { max-width:70ch;font-size:.78rem;line-height:1.5;color:#68778b; }
     .gg-points-tools { margin:16px 0 12px; }
     .gg-points-tools .gg-search { min-width:220px;height:38px; }
     .gg-points-tools .gg-sort,.gg-points-tools .gg-export { min-height:38px;border-radius:6px; }
-    .gg-goal-calculator,.gg-average-simulator { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:12px 0;padding:16px;border:1px solid #e0e5ec;border-radius:8px;background:#f8f9fb; }
+    .gg-goal-calculator,.gg-average-simulator { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:12px 0;padding:16px;border:1px solid #sofia_7227;border-radius:8px;background:#mila_7153; }
     .gg-goal-calculator strong,.gg-average-simulator strong { grid-column:1/-1;font-size:.88rem;color:#25364d; }
     .gg-calc-help { grid-column:1/-1;margin:-7px 0 0;color:#69778a;font-size:.75rem;line-height:1.45; }
     .gg-calc-field { display:grid;gap:5px;min-width:0;color:#46556a;font-size:.73rem;font-weight:600; }
-    .gg-goal-calculator .gg-calc-field select,.gg-goal-calculator .gg-calc-field input,.gg-average-simulator .gg-calc-field select,.gg-average-simulator .gg-calc-field input { width:100%;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #cfd6df;border-radius:6px;background:#fff;color:#263449;font:inherit;font-size:.82rem;font-weight:400; }
-    .gg-goal-result,.gg-average-result { grid-column:1/-1;display:block;padding:10px 12px;border-left:3px solid #315fbd;border-radius:4px;background:#fff;color:#263449;font-size:.8rem;font-weight:600;line-height:1.45; }
+    .gg-goal-calculator .gg-calc-field select,.gg-goal-calculator .gg-calc-field input,.gg-average-simulator .gg-calc-field select,.gg-average-simulator .gg-calc-field input { width:100%;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #ines_5348;border-radius:6px;background:#yara_5242;color:#263449;font:inherit;font-size:.82rem;font-weight:400; }
+    .gg-goal-result,.gg-average-result { grid-column:1/-1;display:block;padding:10px 12px;border-left:3px solid #315fbd;border-radius:4px;background:#yara_5242;color:#263449;font-size:.8rem;font-weight:600;line-height:1.45; }
     @media(max-width:700px){.gg-goal-calculator,.gg-average-simulator{grid-template-columns:1fr 1fr}.gg-goal-calculator strong,.gg-average-simulator strong,.gg-calc-help,.gg-goal-result,.gg-average-result{grid-column:1/-1}}
 
-    body.gg-smpp #${GG_MODAL_ID} .gg-header,
-    body.gg-smpp #${GG_MODAL_ID} .gg-tabs,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview,
-    body.gg-smpp #${GG_MODAL_ID} .gg-summary,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card,
-    body.gg-smpp #${GG_MODAL_ID} .gg-points-panel,
-    body.gg-smpp #${GG_MODAL_ID} .gg-period-header,
-    body.gg-smpp #${GG_MODAL_ID} #gg-settings-popover,
-    body.gg-smpp #${GG_MODAL_ID} #gg-help-page,
-    body.gg-smpp #${GG_MODAL_ID} #gg-ads-page,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-card,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-note,
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-calculator,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-simulator,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table {
-      background:var(--color-base01,#fff) !important;
+    body.gg-smpp #${jelle_1885} .gg-header,
+    body.gg-smpp #${jelle_1885} .gg-tabs,
+    body.gg-smpp #${jelle_1885} .gg-preview,
+    body.gg-smpp #${jelle_1885} .gg-summary,
+    body.gg-smpp #${jelle_1885} .gg-card,
+    body.gg-smpp #${jelle_1885} .gg-points-panel,
+    body.gg-smpp #${jelle_1885} .gg-period-header,
+    body.gg-smpp #${jelle_1885} #emma_9545,
+    body.gg-smpp #${jelle_1885} #sam_7446,
+    body.gg-smpp #${jelle_1885} #nina_9874,
+    body.gg-smpp #${jelle_1885} .gg-help-card,
+    body.gg-smpp #${jelle_1885} .gg-help-note,
+    body.gg-smpp #${jelle_1885} .gg-goal-calculator,
+    body.gg-smpp #${jelle_1885} .gg-average-simulator,
+    body.gg-smpp #${jelle_1885} .gg-table {
+      background:var(--color-base01,#yara_5242) !important;
       color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
       border-radius:1rem;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-header {
+    body.gg-smpp #${jelle_1885} .gg-header {
       border-top-color:var(--color-accent,#315fbd) !important;
-      border-bottom-color:var(--color-base02,#e3e6e8) !important;
+      border-bottom-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody tr,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody tr:nth-child(even),
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody th,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody tr:nth-child(even) th,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tfoot th,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tfoot td {
-      background:var(--color-base01,#fff) !important;
+    body.gg-smpp #${jelle_1885} .gg-table tbody tr,
+    body.gg-smpp #${jelle_1885} .gg-table tbody tr:nth-child(even),
+    body.gg-smpp #${jelle_1885} .gg-table tbody th,
+    body.gg-smpp #${jelle_1885} .gg-table tbody tr:nth-child(even) th,
+    body.gg-smpp #${jelle_1885} .gg-table tfoot th,
+    body.gg-smpp #${jelle_1885} .gg-table tfoot td {
+      background:var(--color-base01,#yara_5242) !important;
       color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody tr:hover td,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table tbody tr:hover th {
-      background:var(--color-base02,#f3f4f6) !important;
+    body.gg-smpp #${jelle_1885} .gg-table tbody tr:hover td,
+    body.gg-smpp #${jelle_1885} .gg-table tbody tr:hover th {
+      background:var(--color-base02,#dylan_6522) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-table thead th {
-      background:var(--color-base02,#f3f4f6) !important;
+    body.gg-smpp #${jelle_1885} .gg-table thead th {
+      background:var(--color-base02,#dylan_6522) !important;
       color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-eyebrow,
-    body.gg-smpp #${GG_MODAL_ID} .gg-eyebrow span,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview-copy,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview-copy strong,
-    body.gg-smpp #${GG_MODAL_ID} .gg-points-heading,
-    body.gg-smpp #${GG_MODAL_ID} .gg-points-description,
-    body.gg-smpp #${GG_MODAL_ID} .gg-points-count,
-    body.gg-smpp #${GG_MODAL_ID} .gg-points-empty,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-name,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-count,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-pct,
-    body.gg-smpp #${GG_MODAL_ID} .gg-calc-field,
-    body.gg-smpp #${GG_MODAL_ID} .gg-calc-help,
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-calculator strong,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-simulator strong,
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-result,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-result,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-head,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-section h3,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-choice,
-    body.gg-smpp #${GG_MODAL_ID} .gg-grade-color-row,
-    body.gg-smpp #${GG_MODAL_ID} .gg-grade-color-head,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-top p,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-card h2,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-card p,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-card li,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-shortcuts kbd {
+    body.gg-smpp #${jelle_1885} .gg-eyebrow,
+    body.gg-smpp #${jelle_1885} .gg-eyebrow span,
+    body.gg-smpp #${jelle_1885} .gg-preview-copy,
+    body.gg-smpp #${jelle_1885} .gg-preview-copy strong,
+    body.gg-smpp #${jelle_1885} .gg-points-heading,
+    body.gg-smpp #${jelle_1885} .gg-points-description,
+    body.gg-smpp #${jelle_1885} .gg-points-count,
+    body.gg-smpp #${jelle_1885} .gg-points-empty,
+    body.gg-smpp #${jelle_1885} .gg-card-name,
+    body.gg-smpp #${jelle_1885} .gg-card-count,
+    body.gg-smpp #${jelle_1885} .gg-card-pct,
+    body.gg-smpp #${jelle_1885} .gg-calc-field,
+    body.gg-smpp #${jelle_1885} .gg-calc-help,
+    body.gg-smpp #${jelle_1885} .gg-goal-calculator strong,
+    body.gg-smpp #${jelle_1885} .gg-average-simulator strong,
+    body.gg-smpp #${jelle_1885} .gg-goal-result,
+    body.gg-smpp #${jelle_1885} .gg-average-result,
+    body.gg-smpp #${jelle_1885} .gg-settings-head,
+    body.gg-smpp #${jelle_1885} .gg-settings-section h3,
+    body.gg-smpp #${jelle_1885} .gg-settings-choice,
+    body.gg-smpp #${jelle_1885} .gg-grade-color-row,
+    body.gg-smpp #${jelle_1885} .gg-grade-color-head,
+    body.gg-smpp #${jelle_1885} .gg-help-top p,
+    body.gg-smpp #${jelle_1885} .gg-help-card h2,
+    body.gg-smpp #${jelle_1885} .gg-help-card p,
+    body.gg-smpp #${jelle_1885} .gg-help-card li,
+    body.gg-smpp #${jelle_1885} .gg-help-shortcuts kbd {
       color:var(--color-text,#333) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-chip,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-pct,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-shortcuts kbd,
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-result,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-result {
-      background:var(--color-base00,#fff) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-chip,
+    body.gg-smpp #${jelle_1885} .gg-card-pct,
+    body.gg-smpp #${jelle_1885} .gg-help-shortcuts kbd,
+    body.gg-smpp #${jelle_1885} .gg-goal-result,
+    body.gg-smpp #${jelle_1885} .gg-average-result {
+      background:var(--color-base00,#yara_5242) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-result,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-result {
+    body.gg-smpp #${jelle_1885} .gg-goal-result,
+    body.gg-smpp #${jelle_1885} .gg-average-result {
       border-left-color:var(--color-accent,#315fbd) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-bar-wrap,
-    body.gg-smpp #${GG_MODAL_ID} .gg-period-bar-wrap,
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-bar-wrap { background:var(--color-base02,#e3e6e8) !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-bar { background:var(--color-accent,#315fbd) !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-back,
-    body.gg-smpp #${GG_MODAL_ID} .gg-discord-header,
-    body.gg-smpp #${GG_MODAL_ID} .gg-yals-home,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-trigger,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-trigger,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-close,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-return,
-    body.gg-smpp #${GG_MODAL_ID} .gg-grade-colors-reset,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview-btn,
-    body.gg-smpp #${GG_MODAL_ID} .gg-tab,
-    body.gg-smpp #${GG_MODAL_ID} .gg-sort,
-    body.gg-smpp #${GG_MODAL_ID} .gg-export {
-      background:var(--color-base00,#fff) !important;
+    body.gg-smpp #${jelle_1885} .gg-bar-wrap,
+    body.gg-smpp #${jelle_1885} .gg-period-bar-wrap,
+    body.gg-smpp #${jelle_1885} .gg-card-bar-wrap { background:var(--color-base02,#koen_9228) !important; }
+    body.gg-smpp #${jelle_1885} .gg-card-bar { background:var(--color-accent,#315fbd) !important; }
+    body.gg-smpp #${jelle_1885} .gg-back,
+    body.gg-smpp #${jelle_1885} .gg-discord-header,
+    body.gg-smpp #${jelle_1885} .gg-yals-home,
+    body.gg-smpp #${jelle_1885} .gg-settings-trigger,
+    body.gg-smpp #${jelle_1885} .gg-help-trigger,
+    body.gg-smpp #${jelle_1885} .gg-settings-close,
+    body.gg-smpp #${jelle_1885} .gg-help-return,
+    body.gg-smpp #${jelle_1885} .gg-grade-colors-reset,
+    body.gg-smpp #${jelle_1885} .gg-preview-btn,
+    body.gg-smpp #${jelle_1885} .gg-tab,
+    body.gg-smpp #${jelle_1885} .gg-sort,
+    body.gg-smpp #${jelle_1885} .gg-export {
+      background:var(--color-base00,#yara_5242) !important;
       color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#d2d5d9) !important;
+      border-color:var(--color-base02,#stefan_3517) !important;
       border-radius:1rem;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-tab.gg-active,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview-btn.gg-selected,
-    body.gg-smpp #${GG_MODAL_ID} .gg-sync-header,
-    body.gg-smpp #${GG_MODAL_ID} .gg-export {
-      background:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-tab.gg-active,
+    body.gg-smpp #${jelle_1885} .gg-preview-btn.gg-selected,
+    body.gg-smpp #${jelle_1885} .gg-sync-header,
+    body.gg-smpp #${jelle_1885} .gg-export {
+      background:var(--color-base02,#koen_9228) !important;
       color:var(--color-text,#333) !important;
       border-color:var(--color-accent,#315fbd) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-discord-header { color:#5865f2 !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-search,
-    body.gg-smpp #${GG_MODAL_ID} #gg-settings-popover select,
-    body.gg-smpp #${GG_MODAL_ID} .gg-grade-color-row input[type="color"],
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-calculator select,
-    body.gg-smpp #${GG_MODAL_ID} .gg-goal-calculator input,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-simulator select,
-    body.gg-smpp #${GG_MODAL_ID} .gg-average-simulator input {
-      background:var(--color-base00,#fff) !important;
+    body.gg-smpp #${jelle_1885} .gg-discord-header { color:#5865f2 !important; }
+    body.gg-smpp #${jelle_1885} .gg-search,
+    body.gg-smpp #${jelle_1885} #emma_9545 select,
+    body.gg-smpp #${jelle_1885} .gg-grade-color-row input[type="color"],
+    body.gg-smpp #${jelle_1885} .gg-goal-calculator select,
+    body.gg-smpp #${jelle_1885} .gg-goal-calculator input,
+    body.gg-smpp #${jelle_1885} .gg-average-simulator select,
+    body.gg-smpp #${jelle_1885} .gg-average-simulator input {
+      background:var(--color-base00,#yara_5242) !important;
       color:var(--color-text,#333) !important;
-      border-color:var(--color-base02,#d2d5d9) !important;
+      border-color:var(--color-base02,#stefan_3517) !important;
       border-radius:.75rem;
       font-family:var(--font-family,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} input[type="checkbox"] { accent-color:var(--color-accent,#315fbd); }
-    body.gg-smpp #${GG_MODAL_ID} .gg-tab:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-preview-btn:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-back:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-sort:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-export:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-return:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-grade-colors-reset:hover {
-      background:var(--color-base02,#f3f4f6) !important;
+    body.gg-smpp #${jelle_1885} input[type="checkbox"] { accent-color:var(--color-accent,#315fbd); }
+    body.gg-smpp #${jelle_1885} .gg-tab:hover,
+    body.gg-smpp #${jelle_1885} .gg-preview-btn:hover,
+    body.gg-smpp #${jelle_1885} .gg-back:hover,
+    body.gg-smpp #${jelle_1885} .gg-sort:hover,
+    body.gg-smpp #${jelle_1885} .gg-export:hover,
+    body.gg-smpp #${jelle_1885} .gg-help-return:hover,
+    body.gg-smpp #${jelle_1885} .gg-grade-colors-reset:hover {
+      background:var(--color-base02,#dylan_6522) !important;
       border-color:var(--color-accent,#315fbd) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} :focus-visible {
+    body.gg-smpp #${jelle_1885} :focus-visible {
       outline-color:var(--color-accent,#315fbd) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-body { color:var(--color-text,#333) !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-summary-top,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stats,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stat,
-    body.gg-smpp #${GG_MODAL_ID} .gg-bar-row,
-    body.gg-smpp #${GG_MODAL_ID} .gg-disclaimer,
-    body.gg-smpp #${GG_MODAL_ID} .gg-table-wrap {
-      background:var(--color-base01,#fff) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-body { color:var(--color-text,#333) !important; }
+    body.gg-smpp #${jelle_1885} .gg-summary-top,
+    body.gg-smpp #${jelle_1885} .gg-stats,
+    body.gg-smpp #${jelle_1885} .gg-stat,
+    body.gg-smpp #${jelle_1885} .gg-bar-row,
+    body.gg-smpp #${jelle_1885} .gg-disclaimer,
+    body.gg-smpp #${jelle_1885} .gg-table-wrap {
+      background:var(--color-base01,#yara_5242) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
       color:var(--color-text,#333) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-section {
-      border-color:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-settings-section {
+      border-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-avg-pill,
-    body.gg-smpp #${GG_MODAL_ID} .gg-bar-pill:not(.ok):not(.mid):not(.low),
-    body.gg-smpp #${GG_MODAL_ID} .gg-period-pill:not(.ok):not(.mid):not(.low),
-    body.gg-smpp #${GG_MODAL_ID} .gg-score.total {
-      background:var(--color-base02,#e3e6e8) !important;
-      border-color:var(--color-base03,#d2d5d9) !important;
+    body.gg-smpp #${jelle_1885} .gg-avg-pill,
+    body.gg-smpp #${jelle_1885} .gg-bar-pill:not(.ok):not(.mid):not(.low),
+    body.gg-smpp #${jelle_1885} .gg-period-pill:not(.ok):not(.mid):not(.low),
+    body.gg-smpp #${jelle_1885} .gg-score.total {
+      background:var(--color-base02,#koen_9228) !important;
+      border-color:var(--color-base03,#stefan_3517) !important;
       color:var(--color-text,#333) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-motiv-main,
-    body.gg-smpp #${GG_MODAL_ID} .gg-motiv-sub,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stat-lbl,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stat-sub,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stat-val:not(.ok):not(.mid):not(.low),
-    body.gg-smpp #${GG_MODAL_ID} .gg-dash,
-    body.gg-smpp #${GG_MODAL_ID} .gg-score:not(.ok):not(.mid):not(.low):not(.total),
-    body.gg-smpp #${GG_MODAL_ID} .gg-disclaimer,
-    body.gg-smpp #${GG_MODAL_ID} .gg-loading {
+    body.gg-smpp #${jelle_1885} .gg-motiv-main,
+    body.gg-smpp #${jelle_1885} .gg-motiv-sub,
+    body.gg-smpp #${jelle_1885} .gg-stat-lbl,
+    body.gg-smpp #${jelle_1885} .gg-stat-sub,
+    body.gg-smpp #${jelle_1885} .gg-stat-val:not(.ok):not(.mid):not(.low),
+    body.gg-smpp #${jelle_1885} .gg-dash,
+    body.gg-smpp #${jelle_1885} .gg-score:not(.ok):not(.mid):not(.low):not(.total),
+    body.gg-smpp #${jelle_1885} .gg-disclaimer,
+    body.gg-smpp #${jelle_1885} .gg-loading {
       color:var(--color-text,#333) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-top h1 { color:var(--color-accent,#315fbd) !important; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-logo-fullscreen,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-shortcuts kbd,
-    body.gg-smpp #${GG_MODAL_ID} .gg-chip:not(.ok):not(.mid):not(.low),
-    body.gg-smpp #${GG_MODAL_ID} .gg-card-pct,
-    body.gg-smpp #${GG_MODAL_ID} .gg-tip {
-      background:var(--color-base00,#fff) !important;
-      border-color:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-help-top h1 { color:var(--color-accent,#315fbd) !important; }
+    body.gg-smpp #${jelle_1885} .gg-help-logo-fullscreen,
+    body.gg-smpp #${jelle_1885} .gg-help-shortcuts kbd,
+    body.gg-smpp #${jelle_1885} .gg-chip:not(.ok):not(.mid):not(.low),
+    body.gg-smpp #${jelle_1885} .gg-card-pct,
+    body.gg-smpp #${jelle_1885} .gg-tip {
+      background:var(--color-base00,#yara_5242) !important;
+      border-color:var(--color-base02,#koen_9228) !important;
       color:var(--color-text,#333) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-stat,
-    body.gg-smpp #${GG_MODAL_ID} .gg-stats,
-    body.gg-smpp #${GG_MODAL_ID} .gg-summary-top {
-      border-color:var(--color-base02,#e3e6e8) !important;
+    body.gg-smpp #${jelle_1885} .gg-stat,
+    body.gg-smpp #${jelle_1885} .gg-stats,
+    body.gg-smpp #${jelle_1885} .gg-summary-top {
+      border-color:var(--color-base02,#koen_9228) !important;
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-spinner {
-      border-color:var(--color-base02,#e3e6e8);
+    body.gg-smpp #${jelle_1885} .gg-spinner {
+      border-color:var(--color-base02,#koen_9228);
       border-top-color:var(--color-accent,#315fbd);
     }
-    body.gg-smpp #${GG_MODAL_ID} .gg-back:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-settings-trigger:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-help-trigger:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-yals-home:hover,
-    body.gg-smpp #${GG_MODAL_ID} .gg-discord-header:hover {
-      background:var(--color-base02,#f3f4f6) !important;
-      border-color:var(--color-base03,#d2d5d9) !important;
+    body.gg-smpp #${jelle_1885} .gg-back:hover,
+    body.gg-smpp #${jelle_1885} .gg-settings-trigger:hover,
+    body.gg-smpp #${jelle_1885} .gg-help-trigger:hover,
+    body.gg-smpp #${jelle_1885} .gg-yals-home:hover,
+    body.gg-smpp #${jelle_1885} .gg-discord-header:hover {
+      background:var(--color-base02,#dylan_6522) !important;
+      border-color:var(--color-base03,#stefan_3517) !important;
     }
 
-  `;
-  document.head.appendChild(s);
+  `
+	document.head.appendChild(vera_9368)
 }
-
-function ggBuildModal() {
-  if (document.getElementById(GG_MODAL_ID)) return;
-  const el = document.createElement("div");
-  el.id = GG_MODAL_ID;
-  el.hidden = true;
-  el.setAttribute("aria-hidden", "true");
-  el.inert = true;
-  el.setAttribute("role", "dialog");
-  el.setAttribute("aria-modal", "true");
-  el.setAttribute("aria-label", "Yalsify-puntenoverzicht");
-  el.innerHTML = `
+function jelle_5749() {
+	if (document.getElementById(jelle_1885)) return
+	const wout_4451 = document.createElement('div')
+	wout_4451.id = jelle_1885
+	wout_4451.hidden = true
+	wout_4451.setAttribute('aria-hidden', 'true')
+	wout_4451.inert = true
+	wout_4451.setAttribute('role', 'dialog')
+	wout_4451.setAttribute('aria-modal', 'true')
+	wout_4451.setAttribute('aria-label', 'Yalsify-puntenoverzicht')
+	wout_4451.innerHTML = `
     <div class="gg-header">
-      <img class="gg-logo" src="${chrome.runtime.getURL("images/icon_48.png")}" alt="Yalsify">
+      <img class="gg-logo" src="${chrome.runtime.getURL('images/icon_48.png')}" alt="Yalsify">
       <div class="gg-heading">
         <span class="gg-eyebrow">Yalsify &middot; Resultaten</span>
         <span class="gg-title">Puntenoverzicht</span>
@@ -1417,17 +1390,17 @@ function ggBuildModal() {
             <path d="M25.5 7.5a23 23 0 0 0-5.7-1.8l-.7 1.5a21 21 0 0 0-6.2 0l-.7-1.5a23 23 0 0 0-5.7 1.8C2.9 12.8 1.9 18 2.4 23.1a23 23 0 0 0 7 3.5l1.5-2.4-2.3-1.1.6-.5c4.4 2.1 9.2 2.1 13.5 0l.6.5-2.3 1.1 1.5 2.4a23 23 0 0 0 7-3.5c.6-5.9-1-11.1-4-15.6ZM11.7 19.8c-1.3 0-2.3-1.2-2.3-2.6s1-2.6 2.3-2.6 2.3 1.2 2.3 2.6-1 2.6-2.3 2.6Zm8.6 0c-1.3 0-2.3-1.2-2.3-2.6s1-2.6 2.3-2.6 2.3 1.2 2.3 2.6-1 2.6-2.3 2.6Z"/>
           </svg>
         </a>
-        <a class="gg-yals-home" href="${GG_YALS_ORIGIN}" target="_blank" rel="noopener noreferrer" title="Open YALS" aria-label="Open YALS">
-          <img src="${chrome.runtime.getURL("images/yals-logo.svg")}" alt="Yals">
+        <a class="gg-yals-home" href="${ines_2365}" target="_blank" rel="noopener noreferrer" title="Open YALS" aria-label="Open YALS">
+          <img src="${chrome.runtime.getURL('images/yals-logo.svg')}" alt="Yals">
         </a>
-        <button class="gg-settings-trigger" id="gg-settings-trigger" type="button" aria-expanded="false" aria-controls="gg-settings-popover" aria-label="Punteninstellingen" title="Punteninstellingen">
+        <button class="gg-settings-trigger" id="niels_4681" type="button" aria-expanded="false" aria-controls="emma_9545" aria-label="Punteninstellingen" title="Punteninstellingen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.7 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.7 8.92a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.02 4a1.65 1.65 0 0 0 1-1.51V2.4a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
-        <button class="gg-ads-trigger" id="gg-ads-trigger" type="button" aria-label="Extensies van dezelfde maker bekijken" title="Extensies van dezelfde maker">Extensies van dezelfde maker</button>
-        <button class="gg-tour-btn" id="gg-tour-trigger" type="button" aria-label="Rondleiding met Rossi starten" title="Rondleiding met Rossi">Rondleiding</button>
-        <button class="gg-help-trigger" id="gg-help-trigger" type="button" aria-label="Yalsify-help openen" title="Uitleg over Yalsify">?</button>
-        <button class="gg-sync-header gg-yals-export" id="gg-yals-sync" type="button" disabled>Sync with YALS</button>
-        <button class="gg-back" id="gg-back" aria-label="Sluiten">
+        <button class="gg-ads-trigger" id="robin_1640" type="button" aria-label="Extensies van dezelfde maker bekijken" title="Extensies van dezelfde maker">Extensies van dezelfde maker</button>
+        <button class="gg-tour-btn" id="laura_4874" type="button" aria-label="Rondleiding met Rossi starten" title="Rondleiding met Rossi">Rondleiding</button>
+        <button class="gg-help-trigger" id="maya_9782" type="button" aria-label="Yalsify-help openen" title="Uitleg over Yalsify">?</button>
+        <button class="gg-sync-header gg-yals-export" id="roos_2513" type="button" disabled>Sync with YALS</button>
+        <button class="gg-back" id="lotte_8072" aria-label="Sluiten">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
             <path d="M10.5 6.5H2.5M2.5 6.5l3.5 3.5M2.5 6.5l3.5-3.5"
                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1436,8 +1409,8 @@ function ggBuildModal() {
         </button>
       </div>
     </div>
-    <section id="gg-settings-popover" aria-label="Punteninstellingen" hidden>
-      <div class="gg-settings-head"><h2>Punteninstellingen</h2><button class="gg-settings-close" id="gg-settings-close" type="button" aria-label="Instellingen sluiten">×</button></div>
+    <section id="emma_9545" aria-label="Punteninstellingen" hidden>
+      <div class="gg-settings-head"><h2>Punteninstellingen</h2><button class="gg-settings-close" id="eli_6113" type="button" aria-label="Instellingen sluiten">×</button></div>
       <div class="gg-settings-section"><h3>Scorevoorbeeld</h3><p class="gg-calc-help">Alleen zichtbaar in Yalsify; dit verandert geen officiële Smartschool-cijfers.</p><div class="gg-settings-preview" role="group" aria-label="Scorevoorbeeld">
         <button class="gg-preview-btn gg-selected" type="button" data-score-preview="actual" aria-pressed="true">Echte scores</button>
         <button class="gg-preview-btn" type="button" data-score-preview="100" aria-pressed="false">Alles 100%</button>
@@ -1459,7 +1432,7 @@ function ggBuildModal() {
           <div class="gg-grade-color-row"><span>Bijna · vanaf 50%</span><input type="color" data-gg-setting="gradeColors.midBg" aria-label="Achtergrondkleur gemiddelde punten"><input type="color" data-gg-setting="gradeColors.midText" aria-label="Tekstkleur gemiddelde punten"></div>
           <div class="gg-grade-color-row"><span>Laag · onder 50%</span><input type="color" data-gg-setting="gradeColors.lowBg" aria-label="Achtergrondkleur lage punten"><input type="color" data-gg-setting="gradeColors.lowText" aria-label="Tekstkleur lage punten"></div>
         </div>
-        <button class="gg-grade-colors-reset" id="gg-grade-colors-reset" type="button">Standaardkleuren herstellen</button>
+        <button class="gg-grade-colors-reset" id="maarten_7317" type="button">Standaardkleuren herstellen</button>
       </div>
       <div class="gg-settings-section"><h3>Drempels</h3>
         <p class="gg-calc-help">Bepaalt welke kleur een punt krijgt en wat telt als voldoende of risico. Dit verandert alleen de Yalsify-weergave.</p>
@@ -1471,26 +1444,26 @@ function ggBuildModal() {
         <label class="gg-settings-choice">Accentkleur<select data-gg-setting="accent"><option value="blue">Blauw</option><option value="green">Groen</option><option value="plum">Paars</option><option value="rose">Roze</option><option value="teal">Turkoois</option><option value="amber">Goud</option><option value="slate">Leigrijs</option><option value="orange">Oranje</option></select></label>
         <label class="gg-settings-choice">Standaardsortering<select data-gg-setting="sortOrder"><option value="date-desc">Nieuwste eerst</option><option value="date-asc">Oudste eerst</option><option value="course-asc">Vak A–Z</option><option value="score-desc">Hoogste score</option><option value="score-asc">Laagste score</option></select></label>
       </div>
-      <div class="gg-settings-section gg-settings-foot"><button class="gg-grade-colors-reset" id="gg-settings-reset-all" type="button">Alle instellingen herstellen</button><span class="gg-calc-help" id="gg-settings-saved" aria-live="polite">Wijzigingen worden automatisch bewaard.</span></div>
+      <div class="gg-settings-section gg-settings-foot"><button class="gg-grade-colors-reset" id="isa_8797" type="button">Alle instellingen herstellen</button><span class="gg-calc-help" id="dylan_7962" aria-live="polite">Wijzigingen worden automatisch bewaard.</span></div>
     </section>
-    <div class="gg-tabs" id="gg-tabs" role="tablist"></div>
-    <div class="gg-body"  id="gg-body">
+    <div class="gg-tabs" id="eli_3866" role="tablist"></div>
+    <div class="gg-body"  id="milo_6874">
       <div class="gg-loading">
         <div class="gg-spinner"></div>
         Resultaten laden&hellip;
       </div>
     </div>
-    <section id="gg-ads-page" hidden aria-labelledby="gg-ads-title">
+    <section id="nina_9874" hidden aria-labelledby="mila_1239">
       <div class="gg-help-inner">
-        <div class="gg-help-top"><button class="gg-help-return" id="gg-ads-return" type="button">← Terug naar punten</button><div><h1 id="gg-ads-title">Extensies van dezelfde maker</h1><p>Andere extensies en projecten van dezelfde maker.</p></div></div>
-        <div class="gg-help-grid gg-ads-grid" id="gg-ads-list"></div>
+        <div class="gg-help-top"><button class="gg-help-return" id="casper_1115" type="button">← Terug naar punten</button><div><h1 id="mila_1239">Extensies van dezelfde maker</h1><p>Andere extensies en projecten van dezelfde maker.</p></div></div>
+        <div class="gg-help-grid gg-ads-grid" id="nina_4734"></div>
         <article class="gg-help-card gg-ads-howto"><h2>Installeren</h2><p>Open de link, kies <strong>Toevoegen aan Chrome</strong> en herlaad daarna Smartschool. Bekijk altijd de machtigingen die een extensie vraagt voor je hem installeert. Verwijderen kan via <strong>chrome://extensions</strong>.</p></article>
         <p class="gg-help-note">Hier vind je andere extensies en projecten van dezelfde maker. De links gaan naar de Chrome Web Store. Yalsify is niet verantwoordelijk voor de inhoud van die extensies.</p>
       </div>
     </section>
-    <section id="gg-help-page" hidden aria-labelledby="gg-help-title">
+    <section id="sam_7446" hidden aria-labelledby="koen_8064">
       <div class="gg-help-inner">
-        <div class="gg-help-top"><button class="gg-help-return" id="gg-help-return" type="button">← Terug naar punten</button><div><h1 id="gg-help-title">Yalsify-help</h1><p>Uitleg bij de onderdelen en instellingen van de extensie.</p></div></div>
+        <div class="gg-help-top"><button class="gg-help-return" id="stijn_7091" type="button">← Terug naar punten</button><div><h1 id="koen_8064">Yalsify-help</h1><p>Uitleg bij de onderdelen en instellingen van de extensie.</p></div></div>
         <div class="gg-help-grid">
           <article class="gg-help-card"><h2>Wie zit achter Yalsify?</h2><p>Yalsify is een onafhankelijke browserextensie. We zijn niet van Smartschool, worden niet door Smartschool beheerd en zijn niet officieel door Smartschool goedgekeurd. We doen ons best om Yalsify betrouwbaar en zorgvuldig te laten werken, met duidelijke uitleg over functies en berekeningen. Yalsify is een extra hulpmiddel; Smartschool en je school blijven de officiële bron voor je punten en schoolinformatie. Deel je Smartschool-wachtwoord nooit in de Yalsify-chat.</p></article>
           <article class="gg-help-card"><h2>Startpagina en samenvatting</h2><p>Op de Smartschool-startpagina staat een Yalsify-paneel met je puntenoverzicht, Pomodoro, opgeslagen huiswerk en favorieten en het aantal nieuwe chatvermeldingen. De punten worden lokaal uit de beschikbare Smartschool-resultaten opgebouwd; gebruik <strong>Vernieuwen</strong> in het paneel als ze nog niet geladen zijn. Sleep het volledige paneel via de handgreep in de kop naar een andere plek; je positie wordt bewaard. Je kunt de onderdelen tonen, verbergen en herschikken via <strong>Yalsify → Aanpassen → Onderdelen van de samenvatting</strong>.</p></article>
@@ -1512,1157 +1485,1309 @@ function ggBuildModal() {
           <article class="gg-help-card"><h2>Discord, YALS en updates</h2><p>De Discord-knop opent de Yalsify-community; de knop met het YALS-logo opent de YALS-website. De melding <strong>Wat is er nieuw?</strong> verschijnt één keer na een extensie-update op een ingelogde Smartschool-pagina en nooit op de loginpagina. Op de Yalsify-website vind je ook een uitgebreide helppagina.</p></article>
           <article class="gg-help-card"><h2>Gegevens verversen en problemen oplossen</h2><p>De extensie werkt je punten automatisch bij wanneer je Smartschool opent. Als een onderdeel ontbreekt, controleer dan of het niet verborgen is in <strong>Aanpassen</strong> of in de punteninstellingen. Na installatie of een extensie-update kan het nodig zijn Smartschool opnieuw te laden (Ctrl + F5).</p><ul><li>Geen label "boven/onder klas": Smartschool geeft het gemiddelde niet voor elke toets en een klasgroep heeft minstens twee leden met dat vak nodig.</li><li>Chat opent niet of sluit meteen: log in met Google, accepteer de regels en kies een naam.</li><li>Profiel opslaan lukt niet: log opnieuw in via de chat. Blijft het mislukken, meld het in de Discord.</li><li>Punten laden niet: zorg dat je bent ingelogd in Smartschool en klik op <strong>Vernieuwen</strong>.</li></ul></article>
         </div>
-        <p class="gg-help-note">Yalsify leest de evaluaties die Smartschool beschikbaar maakt en bewaart je punten op dit apparaat. Totalen, gemiddelden en simulaties zijn indicatief en kunnen afwijken van het officiële rapport. Lokale voorkeuren en persoonlijke hulpmiddelen zijn gekoppeld aan dit browserprofiel. Alleen als je zelf in een klasgroep zit, wordt je gemiddelde per vak met die groep gedeeld.<button class="gg-help-logo-fullscreen" id="gg-help-logo-fullscreen" type="button" aria-label="Yalsify-DVD-easter egg openen">DVD</button></p>
+        <p class="gg-help-note">Yalsify leest de evaluaties die Smartschool beschikbaar maakt en bewaart je punten op dit apparaat. Totalen, gemiddelden en simulaties zijn indicatief en kunnen afwijken van het officiële rapport. Lokale voorkeuren en persoonlijke hulpmiddelen zijn gekoppeld aan dit browserprofiel. Alleen als je zelf in een klasgroep zit, wordt je gemiddelde per vak met die groep gedeeld.<button class="gg-help-logo-fullscreen" id="fleur_1708" type="button" aria-label="Yalsify-DVD-easter egg openen">DVD</button></p>
       </div>
     </section>
     <div class="gg-disclaimer">
       Totalen zijn berekend op basis van beschikbare cijfers en kunnen afwijken van je officiële rapport.
     </div>
-  `;
-  document.body.appendChild(el);
-  document.getElementById("gg-back").addEventListener("click", ggClose);
-  el.querySelectorAll("[data-score-preview]").forEach((button) => {
-    button.addEventListener("click", () => {
-      ggSetScorePreview(button.dataset.scorePreview);
-    });
-  });
-  const settingsPopover = el.querySelector("#gg-settings-popover");
-  const settingsTrigger = el.querySelector("#gg-settings-trigger");
-  const closeSettings = () => {
-    settingsPopover.hidden = true;
-    settingsTrigger.setAttribute("aria-expanded", "false");
-  };
-  settingsTrigger.addEventListener("click", () => {
-    settingsPopover.hidden = !settingsPopover.hidden;
-    settingsTrigger.setAttribute("aria-expanded", String(!settingsPopover.hidden));
-  });
-  el.querySelector("#gg-settings-close").addEventListener("click", closeSettings);
-  const helpPage = el.querySelector("#gg-help-page");
-  const helpTrigger = el.querySelector("#gg-help-trigger");
-  const helpTabs = el.querySelector("#gg-tabs");
-  const helpBody = el.querySelector("#gg-body");
-  const helpDisclaimer = el.querySelector(".gg-disclaimer");
-  const setHelpOpen = (open) => {
-    helpPage.hidden = !open;
-    helpTabs.hidden = open;
-    helpBody.hidden = open;
-    helpDisclaimer.hidden = open;
-    el.querySelector(".gg-title").textContent = open ? "Yalsify-help" : "Puntenoverzicht";
-    if (open) closeSettings();
-    else helpTrigger.focus();
-  };
-  const adsPage = el.querySelector("#gg-ads-page");
-  const adsTrigger = el.querySelector("#gg-ads-trigger");
-  const setAdsOpen = (open) => {
-    adsPage.hidden = !open;
-    helpTabs.hidden = open;
-    helpBody.hidden = open;
-    helpDisclaimer.hidden = open;
-    el.querySelector(".gg-title").textContent = open ? "Extensies van dezelfde maker" : "Puntenoverzicht";
-    if (open) {
-      helpPage.hidden = true;
-      closeSettings();
-      const list = el.querySelector("#gg-ads-list");
-      list.replaceChildren(
-        ...GG_ADS.map((ad) => {
-          const card = document.createElement("article");
-          card.className = "gg-help-card gg-ad-card" + (ad.featured ? " gg-ad-featured" : "");
-          const head = document.createElement("div");
-          head.className = "gg-ad-head";
-          const logo = document.createElement("img");
-          logo.className = "gg-ad-logo";
-          logo.alt = "";
-          logo.src = chrome.runtime.getURL(ad.logo);
-          logo.addEventListener("error", () => logo.remove());
-          const titles = document.createElement("div");
-          const tag = document.createElement("span");
-          tag.className = "gg-ad-tag";
-      tag.textContent = ad.featured ? "Extensies van dezelfde maker · Uitgelicht" : "Extensies van dezelfde maker";
-          const title = document.createElement("h2");
-          title.textContent = ad.name;
-          titles.append(tag, title);
-          head.append(logo, titles);
-          const text = document.createElement("p");
-          text.textContent = ad.text;
-          card.append(head, text);
-          if (ad.features?.length) {
-            const features = document.createElement("ul");
-            ad.features.forEach((feature) => {
-              const item = document.createElement("li");
-              item.textContent = feature;
-              features.appendChild(item);
-            });
-            card.appendChild(features);
-          }
-          const foot = document.createElement("div");
-          foot.className = "gg-ad-foot";
-          if (/^https:\/\//i.test(ad.url || "")) {
-            link.className = "gg-ad-link";
-            link.href = ad.url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer sponsored";
-            link.textContent = "Bekijk in de Chrome Web Store";
-            foot.appendChild(link);
-          }
-          if (ad.maker) {
-            const maker = document.createElement("span");
-            maker.className = "gg-ad-maker";
-            maker.textContent = `Door ${ad.maker}`;
-            foot.appendChild(maker);
-          }
-          card.appendChild(foot);
-          return card;
-        })
-      );
-    } else {
-      adsTrigger.focus();
-    }
-  };
-  adsTrigger.addEventListener("click", () => setAdsOpen(adsPage.hidden));
-  el.querySelector("#gg-tour-trigger").addEventListener("click", ggStartTour);
-  el.querySelector("#gg-ads-return").addEventListener("click", () => setAdsOpen(false));
-  helpTrigger.addEventListener("click", () => {
-    if (!adsPage.hidden) adsPage.hidden = true;
-    setHelpOpen(true);
-  });
-  el.querySelector("#gg-help-logo-fullscreen").addEventListener("click", () => {
-    const extensionApi = globalThis.chrome || globalThis.browser;
-    const logoUrl = extensionApi?.runtime?.getURL?.("html/bouncing-logo.html");
-    if (!logoUrl) {
-      window.alert(
-        "De Yalsify-easter egg is niet beschikbaar. Werk de extensie bij en herlaad Smartschool."
-      );
-      return;
-    }
-
-    const overlay = document.createElement("div");
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-label", "Yalsify-logo schermvullend");
-    Object.assign(overlay.style, {
-      all: "initial",
-      position: "fixed",
-      inset: "0",
-      zIndex: "2147483647",
-      display: "block",
-      overflow: "hidden",
-      background: "#000",
-      pointerEvents: "auto",
-    });
-    const frame = document.createElement("iframe");
-    frame.src = logoUrl;
-    frame.title = "Bewegend Yalsify-logo";
-    frame.setAttribute("allowfullscreen", "");
-    frame.setAttribute("allow", "fullscreen");
-    Object.assign(frame.style, {
-      display: "block",
-      width: "100%",
-      height: "100%",
-      border: "0",
-      background: "#000",
-    });
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = "×";
-    close.setAttribute("aria-label", "Schermvullende animatie sluiten");
-    Object.assign(close.style, {
-      position: "absolute",
-      top: "16px",
-      right: "16px",
-      zIndex: "1",
-      width: "38px",
-      height: "38px",
-      border: "1px solid rgba(255,255,255,.35)",
-      borderRadius: "50%",
-      background: "rgba(20,20,20,.72)",
-      color: "#fff",
-      font: "300 28px/1 Arial,sans-serif",
-      cursor: "pointer",
-    });
-    const fallback = document.createElement("button");
-    fallback.type = "button";
-    fallback.textContent = "Animatie openen in een apart tabblad";
-    fallback.hidden = true;
-    Object.assign(fallback.style, {
-      position: "absolute",
-      left: "50%",
-      bottom: "24px",
-      zIndex: "2",
-      transform: "translateX(-50%)",
-      padding: "10px 14px",
-      border: "1px solid #fff",
-      borderRadius: "4px",
-      background: "#222",
-      color: "#fff",
-      font: "14px Arial,sans-serif",
-      cursor: "pointer",
-    });
-    frame.addEventListener("error", () => {
-      fallback.hidden = false;
-    });
-    fallback.addEventListener("click", () => {
-      window.open(logoUrl, "_blank", "noopener");
-      if (document.fullscreenElement === overlay) document.exitFullscreen?.();
-      removeOverlay();
-    });
-    const removeOverlay = () => {
-      document.removeEventListener("fullscreenchange", handleFullscreenChange);
-      if (overlay.isConnected) overlay.remove();
-    };
-    const handleFullscreenChange = () => {
-      if (document.fullscreenElement !== overlay) removeOverlay();
-    };
-    close.addEventListener("click", () => {
-      if (document.fullscreenElement === overlay) document.exitFullscreen?.().catch(() => {});
-      removeOverlay();
-    });
-    overlay.append(frame, close, fallback);
-    document.body.appendChild(overlay);
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
-    try {
-      const request = overlay.requestFullscreen?.({ navigationUI: "hide" });
-      request?.catch(() => {
-        overlay.dataset.fullscreenFallback = "true";
-      });
-    } catch {
-      overlay.dataset.fullscreenFallback = "true";
-    }
-  });
-  el.querySelector("#gg-help-return").addEventListener("click", () => setHelpOpen(false));
-  el.querySelector("#gg-back").addEventListener("click", () => {
-    if (!adsPage.hidden) setAdsOpen(false);
-    setHelpOpen(false);
-  });
-  el.querySelectorAll("[data-gg-setting]").forEach((control) => {
-    control.addEventListener("change", () => {
-      const path = control.dataset.ggSetting.split(".");
-      let target = ggGridSettings;
-      for (const key of path.slice(0, -1)) target = target[key];
-      const last = path[path.length - 1];
-      if (control.type === "checkbox") target[last] = control.checked;
-      else if (control.type === "number") {
-        target[last] = ggClampMark(control.value, last === "passMark" ? 50 : 70);
-        control.value = target[last];
-        if (ggGridSettings.goodMark < ggGridSettings.passMark) {
-          ggGridSettings.goodMark = ggGridSettings.passMark;
-        }
-      } else target[last] = control.value;
-      const savedNote = el.querySelector("#gg-settings-saved");
-      if (savedNote) savedNote.textContent = "Bewaard.";
-      ggApplyGridSettings(el);
-      chrome.storage.local.set({ [GG_SETTINGS_STORAGE_KEY]: ggGridSettings });
-      if (ggCache) {
-        const activeTab = el.querySelector(".gg-tab.gg-active")?.textContent || "Overzicht";
-        ggRender(ggCache, activeTab);
-      }
-    });
-  });
-  el.querySelector("#gg-grade-colors-reset").addEventListener("click", () => {
-    ggGridSettings.gradeColors = { ...GG_DEFAULT_GRADE_COLORS };
-    ggApplyGridSettings(el);
-    chrome.storage.local.set({ [GG_SETTINGS_STORAGE_KEY]: ggGridSettings });
-  });
-  el.querySelector("#gg-settings-reset-all").addEventListener("click", () => {
-    if (!confirm("Alle punteninstellingen terugzetten naar de standaardwaarden?")) return;
-    ggGridSettings = {
-      showStats: true,
-      showCourses: true,
-      showPoints: true,
-      showScoreChips: true,
-      showProgress: true,
-      neutralGrades: false,
-      gradeColors: { ...GG_DEFAULT_GRADE_COLORS },
-      passMark: 50,
-      goodMark: 70,
-      density: "comfortable",
-      accent: "blue",
-      sortOrder: "date-desc",
-    };
-    ggApplyGridSettings(el);
-    chrome.storage.local.set({ [GG_SETTINGS_STORAGE_KEY]: ggGridSettings });
-    if (ggCache) ggRender(ggCache, el.querySelector(".gg-tab.gg-active")?.textContent || "Overzicht");
-    const savedNote = el.querySelector("#gg-settings-saved");
-    if (savedNote) savedNote.textContent = "Standaardinstellingen hersteld.";
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (!adsPage.hidden) setAdsOpen(false);
-      else if (!helpPage.hidden) setHelpOpen(false);
-      else if (!settingsPopover.hidden) closeSettings();
-      else ggClose();
-    }
-  });
+  `
+	document.body.appendChild(wout_4451)
+	document.getElementById('lotte_8072').addEventListener('click', eva_6193)
+	wout_4451.querySelectorAll('[data-score-preview]').forEach(stefan_8494 => {
+		stefan_8494.addEventListener('click', () => {
+			jules_2041(stefan_8494.dataset.scorePreview)
+		})
+	})
+	const roos_7935 = wout_4451.querySelector('#emma_9545')
+	const lars_9054 = wout_4451.querySelector('#niels_4681')
+	const niels_6383 = () => {
+		roos_7935.hidden = true
+		lars_9054.setAttribute('aria-expanded', 'false')
+	}
+	lars_9054.addEventListener('click', () => {
+		roos_7935.hidden = !roos_7935.hidden
+		lars_9054.setAttribute('aria-expanded', String(!roos_7935.hidden))
+	})
+	wout_4451.querySelector('#eli_6113').addEventListener('click', niels_6383)
+	const casper_1016 = wout_4451.querySelector('#sam_7446')
+	const amber_3765 = wout_4451.querySelector('#maya_9782')
+	const max_8709 = wout_4451.querySelector('#eli_3866')
+	const jules_3508 = wout_4451.querySelector('#milo_6874')
+	const alex_8970 = wout_4451.querySelector('.gg-disclaimer')
+	const victor_3459 = niels_8396 => {
+		casper_1016.hidden = !niels_8396
+		max_8709.hidden = niels_8396
+		jules_3508.hidden = niels_8396
+		alex_8970.hidden = niels_8396
+		wout_4451.querySelector('.gg-title').textContent = niels_8396 ? 'Yalsify-help' : 'Puntenoverzicht'
+		if (niels_8396) niels_6383()
+		else amber_3765.focus()
+	}
+	const lisa_6569 = wout_4451.querySelector('#nina_9874')
+	const leon_3127 = wout_4451.querySelector('#robin_1640')
+	const robin_9945 = finn_3304 => {
+		lisa_6569.hidden = !finn_3304
+		max_8709.hidden = finn_3304
+		jules_3508.hidden = finn_3304
+		alex_8970.hidden = finn_3304
+		wout_4451.querySelector('.gg-title').textContent = finn_3304 ? 'Extensies van dezelfde maker' : 'Puntenoverzicht'
+		if (finn_3304) {
+			casper_1016.hidden = true
+			niels_6383()
+			const seppe_6202 = wout_4451.querySelector('#nina_4734')
+			seppe_6202.replaceChildren(
+				...emma_4634.map(yannick_6858 => {
+					const bram_4750 = document.createElement('article')
+					bram_4750.className = 'gg-help-card gg-ad-card' + (yannick_6858.featured ? ' gg-ad-featured' : '')
+					const ruben_3611 = document.createElement('div')
+					ruben_3611.className = 'gg-ad-head'
+					const lars_8910 = document.createElement('img')
+					lars_8910.className = 'gg-ad-logo'
+					lars_8910.alt = ''
+					lars_8910.src = chrome.runtime.getURL(yannick_6858.logo)
+					lars_8910.addEventListener('error', () => lars_8910.remove())
+					const amber_9432 = document.createElement('div')
+					const koen_2340 = document.createElement('span')
+					koen_2340.className = 'gg-ad-tag'
+					koen_2340.textContent = yannick_6858.featured ? 'Extensies van dezelfde maker · Uitgelicht' : 'Extensies van dezelfde maker'
+					const willem_7699 = document.createElement('h2')
+					willem_7699.textContent = yannick_6858.name
+					amber_9432.append(koen_2340, willem_7699)
+					ruben_3611.append(lars_8910, amber_9432)
+					const finn_8566 = document.createElement('p')
+					finn_8566.textContent = yannick_6858.text
+					bram_4750.append(ruben_3611, finn_8566)
+					if (yannick_6858.features?.length) {
+						const lisa_9675 = document.createElement('ul')
+						yannick_6858.features.forEach(daan_7019 => {
+							const wout_6838 = document.createElement('li')
+							wout_6838.textContent = daan_7019
+							lisa_9675.appendChild(wout_6838)
+						})
+						bram_4750.appendChild(lisa_9675)
+					}
+					const anouk_7709 = document.createElement('div')
+					anouk_7709.className = 'gg-ad-foot'
+					if (/^https:\/\//i.test(yannick_6858.url || '')) {
+						link.className = 'gg-ad-link'
+						link.href = yannick_6858.url
+						link.target = '_blank'
+						link.rel = 'noopener noreferrer sponsored'
+						link.textContent = 'Bekijk in de Chrome Web Store'
+						anouk_7709.appendChild(link)
+					}
+					if (yannick_6858.maker) {
+						const lucas_9389 = document.createElement('span')
+						lucas_9389.className = 'gg-ad-maker'
+						lucas_9389.textContent = `Door ${yannick_6858.maker}`
+						anouk_7709.appendChild(lucas_9389)
+					}
+					bram_4750.appendChild(anouk_7709)
+					return bram_4750
+				})
+			)
+		} else {
+			leon_3127.focus()
+		}
+	}
+	leon_3127.addEventListener('click', () => robin_9945(lisa_6569.hidden))
+	wout_4451.querySelector('#laura_4874').addEventListener('click', eli_2759)
+	wout_4451.querySelector('#casper_1115').addEventListener('click', () => robin_9945(false))
+	amber_3765.addEventListener('click', () => {
+		if (!lisa_6569.hidden) lisa_6569.hidden = true
+		victor_3459(true)
+	})
+	wout_4451.querySelector('#fleur_1708').addEventListener('click', () => {
+		const thomas_1359 = globalThis.chrome || globalThis.browser
+		const rick_7129 = thomas_1359?.runtime?.getURL?.('html/bouncing-logo.html')
+		if (!rick_7129) {
+			window.alert('De Yalsify-easter egg is niet beschikbaar. Werk de extensie bij en herlaad Smartschool.')
+			return
+		}
+		const wout_8072 = document.createElement('div')
+		wout_8072.setAttribute('role', 'dialog')
+		wout_8072.setAttribute('aria-label', 'Yalsify-logo schermvullend')
+		Object.assign(wout_8072.style, {
+			all: 'initial',
+			position: 'fixed',
+			inset: '0',
+			zIndex: '2147483647',
+			display: 'block',
+			overflow: 'hidden',
+			background: '#000',
+			pointerEvents: 'auto'
+		})
+		const amber_8479 = document.createElement('iframe')
+		amber_8479.src = rick_7129
+		amber_8479.title = 'Bewegend Yalsify-logo'
+		amber_8479.setAttribute('allowfullscreen', '')
+		amber_8479.setAttribute('allow', 'fullscreen')
+		Object.assign(amber_8479.style, {
+			display: 'block',
+			width: '100%',
+			height: '100%',
+			border: '0',
+			background: '#000'
+		})
+		const anouk_2191 = document.createElement('button')
+		anouk_2191.type = 'button'
+		anouk_2191.textContent = '×'
+		anouk_2191.setAttribute('aria-label', 'Schermvullende animatie sluiten')
+		Object.assign(anouk_2191.style, {
+			position: 'absolute',
+			top: '16px',
+			right: '16px',
+			zIndex: '1',
+			width: '38px',
+			height: '38px',
+			border: '1px solid rgba(255,255,255,.35)',
+			borderRadius: '50%',
+			background: 'rgba(20,20,20,.72)',
+			color: '#fff',
+			font: '300 28px/1 Arial,sans-serif',
+			cursor: 'pointer'
+		})
+		const emma_4317 = document.createElement('button')
+		emma_4317.type = 'button'
+		emma_4317.textContent = 'Animatie openen in een apart tabblad'
+		emma_4317.hidden = true
+		Object.assign(emma_4317.style, {
+			position: 'absolute',
+			left: '50%',
+			bottom: '24px',
+			zIndex: '2',
+			transform: 'translateX(-50%)',
+			padding: '10px 14px',
+			border: '1px solid #fff',
+			borderRadius: '4px',
+			background: '#222',
+			color: '#fff',
+			font: '14px Arial,sans-serif',
+			cursor: 'pointer'
+		})
+		amber_8479.addEventListener('error', () => {
+			emma_4317.hidden = false
+		})
+		emma_4317.addEventListener('click', () => {
+			window.open(rick_7129, '_blank', 'noopener')
+			if (document.fullscreenElement === wout_8072) document.exitFullscreen?.()
+			laura_2841()
+		})
+		const laura_2841 = () => {
+			document.removeEventListener('fullscreenchange', bas_7977)
+			if (wout_8072.isConnected) wout_8072.remove()
+		}
+		const bas_7977 = () => {
+			if (document.fullscreenElement !== wout_8072) laura_2841()
+		}
+		anouk_2191.addEventListener('click', () => {
+			if (document.fullscreenElement === wout_8072) document.exitFullscreen?.().catch(() => {})
+			laura_2841()
+		})
+		wout_8072.append(amber_8479, anouk_2191, emma_4317)
+		document.body.appendChild(wout_8072)
+		document.addEventListener('fullscreenchange', bas_7977)
+		try {
+			const isa_2775 = wout_8072.requestFullscreen?.({
+				navigationUI: 'hide'
+			})
+			isa_2775?.catch(() => {
+				wout_8072.dataset.fullscreenFallback = 'true'
+			})
+		} catch {
+			wout_8072.dataset.fullscreenFallback = 'true'
+		}
+	})
+	wout_4451.querySelector('#stijn_7091').addEventListener('click', () => victor_3459(false))
+	wout_4451.querySelector('#lotte_8072').addEventListener('click', () => {
+		if (!lisa_6569.hidden) robin_9945(false)
+		victor_3459(false)
+	})
+	wout_4451.querySelectorAll('[data-gg-setting]').forEach(emma_1701 => {
+		emma_1701.addEventListener('change', () => {
+			const pieter_3080 = emma_1701.dataset.ggSetting.split('.')
+			let ben_3805 = tim_2068
+			for (const max_7112 of pieter_3080.slice(0, -1)) ben_3805 = ben_3805[max_7112]
+			const willem_3628 = pieter_3080[pieter_3080.length - 1]
+			if (emma_1701.type === 'checkbox') ben_3805[willem_3628] = emma_1701.checked
+			else if (emma_1701.type === 'number') {
+				ben_3805[willem_3628] = nina_2532(emma_1701.value, willem_3628 === 'passMark' ? 50 : 70)
+				emma_1701.value = ben_3805[willem_3628]
+				if (tim_2068.goodMark < tim_2068.passMark) {
+					tim_2068.goodMark = tim_2068.passMark
+				}
+			} else ben_3805[willem_3628] = emma_1701.value
+			const casper_8752 = wout_4451.querySelector('#dylan_7962')
+			if (casper_8752) casper_8752.textContent = 'Bewaard.'
+			noah_4638(wout_4451)
+			chrome.storage.local.set({
+				[sam_7143]: tim_2068
+			})
+			if (jules_8277) {
+				const hans_7882 = wout_4451.querySelector('.gg-tab.gg-active')?.textContent || 'Overzicht'
+				milo_8720(jules_8277, hans_7882)
+			}
+		})
+	})
+	wout_4451.querySelector('#maarten_7317').addEventListener('click', () => {
+		tim_2068.gradeColors = {
+			...alex_6203
+		}
+		noah_4638(wout_4451)
+		chrome.storage.local.set({
+			[sam_7143]: tim_2068
+		})
+	})
+	wout_4451.querySelector('#isa_8797').addEventListener('click', () => {
+		if (!confirm('Alle punteninstellingen terugzetten naar de standaardwaarden?')) return
+		tim_2068 = {
+			showStats: true,
+			showCourses: true,
+			showPoints: true,
+			showScoreChips: true,
+			showProgress: true,
+			neutralGrades: false,
+			gradeColors: {
+				...alex_6203
+			},
+			passMark: 50,
+			goodMark: 70,
+			density: 'comfortable',
+			accent: 'blue',
+			sortOrder: 'date-desc'
+		}
+		noah_4638(wout_4451)
+		chrome.storage.local.set({
+			[sam_7143]: tim_2068
+		})
+		if (jules_8277) milo_8720(jules_8277, wout_4451.querySelector('.gg-tab.gg-active')?.textContent || 'Overzicht')
+		const eli_2516 = wout_4451.querySelector('#dylan_7962')
+		if (eli_2516) eli_2516.textContent = 'Standaardinstellingen hersteld.'
+	})
+	document.addEventListener('keydown', vera_2876 => {
+		if (vera_2876.key === 'Escape') {
+			if (!lisa_6569.hidden) robin_9945(false)
+			else if (!casper_1016.hidden) victor_3459(false)
+			else if (!roos_7935.hidden) niels_6383()
+			else eva_6193()
+		}
+	})
 }
-
-function ggApplyGridSettings(modal = document.getElementById(GG_MODAL_ID)) {
-  if (!modal) return;
-  modal.dataset.ggDensity = ggGridSettings.density;
-  modal.dataset.ggAccent = ggGridSettings.accent;
-  for (const key of [
-    "showStats",
-    "showCourses",
-    "showPoints",
-    "showScoreChips",
-    "showProgress",
-    "neutralGrades",
-  ]) {
-    modal.dataset[`gg${key[0].toUpperCase()}${key.slice(1)}`] = String(ggGridSettings[key]);
-  }
-  modal.dataset.ggNeutralGrades = String(ggGridSettings.neutralGrades);
-  const colorVariables = {
-    "ok-bg": ggGridSettings.gradeColors.goodBg,
-    "ok-text": ggGridSettings.gradeColors.goodText,
-    "mid-bg": ggGridSettings.gradeColors.midBg,
-    "mid-text": ggGridSettings.gradeColors.midText,
-    "low-bg": ggGridSettings.gradeColors.lowBg,
-    "low-text": ggGridSettings.gradeColors.lowText,
-  };
-  for (const [key, value] of Object.entries(colorVariables)) {
-    modal.style.setProperty(`--gg-grade-${key}`, value);
-  }
-  modal.querySelectorAll("[data-gg-setting]").forEach((control) => {
-    const value = control.dataset.ggSetting.split(".").reduce((current, key) => current?.[key], ggGridSettings);
-    if (control.type === "checkbox") control.checked = value !== false;
-    else if (value !== undefined && value !== null && value !== "") control.value = value;
-  });
-  modal.querySelectorAll("[data-score-preview]").forEach((button) => {
-    const selected = button.dataset.scorePreview === ggScorePreview;
-    button.classList.toggle("gg-selected", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
+function noah_4638(rick_2643 = document.getElementById(jelle_1885)) {
+	if (!rick_2643) return
+	rick_2643.dataset.ggDensity = tim_2068.density
+	rick_2643.dataset.ggAccent = tim_2068.accent
+	for (const maya_4550 of ['showStats', 'showCourses', 'showPoints', 'showScoreChips', 'showProgress', 'neutralGrades']) {
+		rick_2643.dataset[`gg${maya_4550[0].toUpperCase()}${maya_4550.slice(1)}`] = String(tim_2068[maya_4550])
+	}
+	rick_2643.dataset.ggNeutralGrades = String(tim_2068.neutralGrades)
+	const lotte_3335 = {
+		'ok-bg': tim_2068.gradeColors.goodBg,
+		'ok-text': tim_2068.gradeColors.goodText,
+		'mid-bg': tim_2068.gradeColors.midBg,
+		'mid-text': tim_2068.gradeColors.midText,
+		'low-bg': tim_2068.gradeColors.lowBg,
+		'low-text': tim_2068.gradeColors.lowText
+	}
+	for (const [aaron_7127, xander_9712] of Object.entries(lotte_3335)) {
+		rick_2643.style.setProperty(`--gg-grade-${aaron_7127}`, xander_9712)
+	}
+	rick_2643.querySelectorAll('[data-gg-setting]').forEach(yvonne_8224 => {
+		const vera_6191 = yvonne_8224.dataset.ggSetting.split('.').reduce((laura_3778, lars_8028) => laura_3778?.[lars_8028], tim_2068)
+		if (yvonne_8224.type === 'checkbox') yvonne_8224.checked = vera_6191 !== false
+		else if (vera_6191 !== undefined && vera_6191 !== null && vera_6191 !== '') yvonne_8224.value = vera_6191
+	})
+	rick_2643.querySelectorAll('[data-score-preview]').forEach(robin_5182 => {
+		const amber_4188 = robin_5182.dataset.scorePreview === jasmine_5257
+		robin_5182.classList.toggle('gg-selected', amber_4188)
+		robin_5182.setAttribute('aria-pressed', String(amber_4188))
+	})
 }
-
-function ggSyncScorePreviewControls() {
-  document.querySelectorAll("[data-score-preview]").forEach((button) => {
-    const value = button.dataset.scorePreview;
-    const selected = value === ggScorePreview;
-    button.classList.toggle("gg-selected", selected);
-    button.setAttribute("aria-pressed", selected ? "true" : "false");
-  });
+function milo_7456() {
+	document.querySelectorAll('[data-score-preview]').forEach(vera_4608 => {
+		const yvonne_4884 = vera_4608.dataset.scorePreview
+		const koen_5246 = yvonne_4884 === jasmine_5257
+		vera_4608.classList.toggle('gg-selected', koen_5246)
+		vera_4608.setAttribute('aria-pressed', koen_5246 ? 'true' : 'false')
+	})
 }
-
-function ggSetScorePreview(mode) {
-  if (!["actual", "100", "0"].includes(mode)) return;
-  ggScorePreview = mode;
-  ggSyncScorePreviewControls();
-  ggApplyGridSettings();
-  chrome.storage.local.set({ [GG_PREVIEW_STORAGE_KEY]: mode }, () => {
-    if (chrome.runtime.lastError) {
-      console.error(
-        "Yalsify kon de scorepreview-instelling niet opslaan:",
-        chrome.runtime.lastError.message
-      );
-    }
-  });
-  if (ggCache) {
-    const activeTab =
-      document.querySelector(`#${GG_MODAL_ID} .gg-tab.gg-active`)?.textContent || "Overzicht";
-    ggRender(ggCache, activeTab);
-  }
+function jules_2041(stefan_8636) {
+	if (!['actual', '100', '0'].includes(stefan_8636)) return
+	jasmine_5257 = stefan_8636
+	milo_7456()
+	noah_4638()
+	chrome.storage.local.set(
+		{
+			[milo_4606]: stefan_8636
+		},
+		() => {
+			if (chrome.runtime.lastError) {
+				console.error('Yalsify kon de scorepreview-instelling niet opslaan:', chrome.runtime.lastError.message)
+			}
+		}
+	)
+	if (jules_8277) {
+		const ben_4048 = document.querySelector(`#${jelle_1885} .gg-tab.gg-active`)?.textContent || 'Overzicht'
+		milo_8720(jules_8277, ben_4048)
+	}
 }
-
-let ggTrendWindow = 5;
-
-function ggTrendEntries(data) {
-  return ggPointRows(data)
-    .filter((row) => row.actualPercent !== null && row.actualDenominator > 0)
-    .map((row) => ({
-      course: row.course,
-      date: row.date === "—" ? "" : row.date,
-      n: row.actualNumerator,
-      d: row.actualDenominator,
-      pct: (row.actualNumerator / row.actualDenominator) * 100,
-    }))
-    .sort((a, b) => a.date.localeCompare(b.date));
+let pieter_8177 = 5
+function zoe_2988(leon_9487) {
+	return jelle_8360(leon_9487)
+		.filter(seppe_7604 => seppe_7604.actualPercent !== null && seppe_7604.actualDenominator > 0)
+		.map(zoe_2866 => ({
+			course: zoe_2866.course,
+			date: zoe_2866.date === '—' ? '' : zoe_2866.date,
+			n: zoe_2866.actualNumerator,
+			d: zoe_2866.actualDenominator,
+			pct: (zoe_2866.actualNumerator / zoe_2866.actualDenominator) * 100
+		}))
+		.sort((robin_2370, robin_2036) => robin_2370.date.localeCompare(robin_2036.date))
 }
-
-function ggTrendRunning(entries) {
-  let n = 0;
-  let d = 0;
-  return entries.map((entry) => {
-    n += entry.n;
-    d += entry.d;
-    return d > 0 ? (n / d) * 100 : null;
-  });
+function quinn_5573(tim_1075) {
+	let willem_4460 = 0
+	let sara_7956 = 0
+	return tim_1075.map(robin_4185 => {
+		willem_4460 += robin_4185.n
+		sara_7956 += robin_4185.d
+		return sara_7956 > 0 ? (willem_4460 / sara_7956) * 100 : null
+	})
 }
-
-function ggTrendDelta(entries, windowSize) {
-  if (entries.length < 2) return null;
-  const recent = Math.min(windowSize, entries.length - 1);
-  const sum = (list) => list.reduce((acc, e) => ({ n: acc.n + e.n, d: acc.d + e.d }), { n: 0, d: 0 });
-  const before = sum(entries.slice(0, -recent));
-  const now = sum(entries);
-  if (before.d <= 0 || now.d <= 0) return null;
-  return { delta: (now.n / now.d) * 100 - (before.n / before.d) * 100, recent };
+function maarten_2277(aaron_5566, roos_9439) {
+	if (aaron_5566.length < 2) return null
+	const seppe_3140 = Math.min(roos_9439, aaron_5566.length - 1)
+	const dylan_8192 = nina_6533 =>
+		nina_6533.reduce(
+			(stefan_8845, seppe_9694) => ({
+				n: stefan_8845.n + seppe_9694.n,
+				d: stefan_8845.d + seppe_9694.d
+			}),
+			{
+				n: 0,
+				d: 0
+			}
+		)
+	const stijn_9869 = dylan_8192(aaron_5566.slice(0, -seppe_3140))
+	const jules_4341 = dylan_8192(aaron_5566)
+	if (stijn_9869.d <= 0 || jules_4341.d <= 0) return null
+	return {
+		delta: (jules_4341.n / jules_4341.d) * 100 - (stijn_9869.n / stijn_9869.d) * 100,
+		recent: seppe_3140
+	}
 }
-
-function ggTrendMeta(info) {
-  if (!info) return { key: "flat", icon: "●", label: "Te weinig punten", text: "—" };
-  const text = `${info.delta > 0 ? "+" : ""}${info.delta.toFixed(1)}%`;
-  if (info.delta >= 1) return { key: "up", icon: "▲", label: "Stijgend", text };
-  if (info.delta <= -1) return { key: "down", icon: "▼", label: "Dalend", text };
-  return { key: "flat", icon: "●", label: "Stabiel", text };
+function stijn_1119(fleur_5923) {
+	if (!fleur_5923)
+		return {
+			key: 'flat',
+			icon: '●',
+			label: 'Te weinig punten',
+			text: '—'
+		}
+	const aaron_7905 = `${fleur_5923.delta > 0 ? '+' : ''}${fleur_5923.delta.toFixed(1)}%`
+	if (fleur_5923.delta >= 1)
+		return {
+			key: 'up',
+			icon: '▲',
+			label: 'Stijgend',
+			text: aaron_7905
+		}
+	if (fleur_5923.delta <= -1)
+		return {
+			key: 'down',
+			icon: '▼',
+			label: 'Dalend',
+			text: aaron_7905
+		}
+	return {
+		key: 'flat',
+		icon: '●',
+		label: 'Stabiel',
+		text: aaron_7905
+	}
 }
-
-function ggTrendBadge(meta, withLabel = true) {
-  return `<span class="gg-t-badge gg-t-${meta.key}">${meta.icon} ${withLabel ? `${meta.label} ` : ""}${meta.text === "—" ? "" : meta.text}</span>`;
+function rick_8936(noah_4273, hans_1828 = true) {
+	return `<span class="gg-t-badge gg-t-${noah_4273.key}">${noah_4273.icon} ${hans_1828 ? `${noah_4273.label} ` : ''}${noah_4273.text === '—' ? '' : noah_4273.text}</span>`
 }
-
-function ggTrendSpark(series, key) {
-  const pts = series.filter((v) => v !== null);
-  if (!pts.length) return "";
-  const w = 200;
-  const h = 46;
-  const pad = 4;
-  const low = Math.min(...pts);
-  const high = Math.max(...pts);
-  const span = high - low || 1;
-  const x = (i) => (pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2));
-  const y = (v) => h - pad - ((v - low) / span) * (h - pad * 2);
-  const path = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-  return `<svg class="gg-t-spark gg-t-${key}-c" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${path}" stroke="currentColor" vector-effect="non-scaling-stroke"/>
-  </svg>`;
+function yara_9156(yannick_2153, willem_9045) {
+	const eva_6718 = yannick_2153.filter(amber_7215 => amber_7215 !== null)
+	if (!eva_6718.length) return ''
+	const yara_3179 = 200
+	const stefan_9948 = 46
+	const ines_8704 = 4
+	const vera_2765 = Math.min(...eva_6718)
+	const hans_7632 = Math.max(...eva_6718)
+	const bram_2974 = hans_7632 - vera_2765 || 1
+	const yannick_4082 = maya_7888 => (eva_6718.length === 1 ? yara_3179 / 2 : ines_8704 + (maya_7888 / (eva_6718.length - 1)) * (yara_3179 - ines_8704 * 2))
+	const dylan_9313 = zara_4750 => stefan_9948 - ines_8704 - ((zara_4750 - vera_2765) / bram_2974) * (stefan_9948 - ines_8704 * 2)
+	const maarten_7299 = eva_6718
+		.map((katie_3621, max_7816) => `${max_7816 ? 'L' : 'M'}${yannick_4082(max_7816).toFixed(1)} ${dylan_9313(katie_3621).toFixed(1)}`)
+		.join(' ')
+	return `<svg class="gg-t-spark gg-t-${willem_9045}-c" viewBox="0 0 ${yara_3179} ${stefan_9948}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${maarten_7299}" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+  </svg>`
 }
-
-function ggTrendChart(entries, running) {
-  const w = 720;
-  const h = 250;
-  const left = 38;
-  const right = 14;
-  const top = 12;
-  const bottom = 26;
-  const all = [...running, ...entries.map((e) => e.pct)];
-  let low = Math.floor((Math.min(...all, 50) - 5) / 10) * 10;
-  let high = Math.ceil((Math.max(...all) + 3) / 10) * 10;
-  low = Math.max(0, low);
-  high = Math.min(100, Math.max(high, low + 20));
-  const x = (i) => (entries.length === 1 ? (left + w - right) / 2 : left + (i / (entries.length - 1)) * (w - left - right));
-  const y = (v) => top + (1 - (v - low) / (high - low)) * (h - top - bottom);
-  const grid = [];
-  for (let v = low; v <= high; v += 10) {
-    grid.push(`<line class="gg-t-grid" x1="${left}" x2="${w - right}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text x="${left - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${v}%</text>`);
-  }
-  const pass = 50 >= low && 50 <= high ? `<line class="gg-t-pass" x1="${left}" x2="${w - right}" y1="${y(50).toFixed(1)}" y2="${y(50).toFixed(1)}"/>` : "";
-  const line = running.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-  const area = `${line} L${x(running.length - 1).toFixed(1)} ${y(low).toFixed(1)} L${x(0).toFixed(1)} ${y(low).toFixed(1)} Z`;
-  const dots = entries
-    .map(
-      (e, i) =>
-        `<circle class="gg-t-dot" cx="${x(i).toFixed(1)}" cy="${y(e.pct).toFixed(1)}" r="3.2"><title>${ggEscapeHTML(e.course)} · ${e.pct.toFixed(0)}%${e.date ? " · " + ggEscapeHTML(e.date) : ""}</title></circle>`
-    )
-    .join("");
-  const first = entries.find((e) => e.date)?.date || "";
-  const last = [...entries].reverse().find((e) => e.date)?.date || "";
-  const lastIndex = running.length - 1;
-  return `<svg class="gg-t-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Verloop van je totaalgemiddelde">
-    ${grid.join("")}${pass}
-    <path class="gg-t-area" d="${area}"/>
-    ${dots}
-    <path class="gg-t-line" d="${line}"/>
-    <circle class="gg-t-end" cx="${x(lastIndex).toFixed(1)}" cy="${y(running[lastIndex]).toFixed(1)}" r="4.6"/>
-    <text x="${left}" y="${h - 6}" text-anchor="start">${ggEscapeHTML(first)}</text>
-    <text x="${w - right}" y="${h - 6}" text-anchor="end">${ggEscapeHTML(last)}</text>
-  </svg>`;
+function max_3306(willem_1998, xander_4861) {
+	const quinn_2786 = 720
+	const ben_5640 = 250
+	const ward_1808 = 38
+	const finn_8010 = 14
+	const robin_4503 = 12
+	const luna_5471 = 26
+	const maarten_3145 = [...xander_4861, ...willem_1998.map(amber_1254 => amber_1254.pct)]
+	let stijn_7295 = Math.floor((Math.min(...maarten_3145, 50) - 5) / 10) * 10
+	let stijn_6121 = Math.ceil((Math.max(...maarten_3145) + 3) / 10) * 10
+	stijn_7295 = Math.max(0, stijn_7295)
+	stijn_6121 = Math.min(100, Math.max(stijn_6121, stijn_7295 + 20))
+	const ruben_8295 = tessa_8073 =>
+		willem_1998.length === 1
+			? (ward_1808 + quinn_2786 - finn_8010) / 2
+			: ward_1808 + (tessa_8073 / (willem_1998.length - 1)) * (quinn_2786 - ward_1808 - finn_8010)
+	const jasmine_8940 = jules_7624 => robin_4503 + (1 - (jules_7624 - stijn_7295) / (stijn_6121 - stijn_7295)) * (ben_5640 - robin_4503 - luna_5471)
+	const sam_3811 = []
+	for (let lars_3603 = stijn_7295; lars_3603 <= stijn_6121; lars_3603 += 10) {
+		sam_3811.push(
+			`<line class="gg-t-grid" x1="${ward_1808}" x2="${quinn_2786 - finn_8010}" y1="${jasmine_8940(lars_3603).toFixed(1)}" y2="${jasmine_8940(lars_3603).toFixed(1)}"/><text x="${ward_1808 - 6}" y="${(jasmine_8940(lars_3603) + 3.5).toFixed(1)}" text-anchor="end">${lars_3603}%</text>`
+		)
+	}
+	const ben_5479 =
+		50 >= stijn_7295 && 50 <= stijn_6121
+			? `<line class="gg-t-pass" x1="${ward_1808}" x2="${quinn_2786 - finn_8010}" y1="${jasmine_8940(50).toFixed(1)}" y2="${jasmine_8940(50).toFixed(1)}"/>`
+			: ''
+	const emma_1158 = xander_4861
+		.map((wout_8961, yara_9810) => `${yara_9810 ? 'L' : 'M'}${ruben_8295(yara_9810).toFixed(1)} ${jasmine_8940(wout_8961).toFixed(1)}`)
+		.join(' ')
+	const pieter_7812 = `${emma_1158} L${ruben_8295(xander_4861.length - 1).toFixed(1)} ${jasmine_8940(stijn_7295).toFixed(1)} L${ruben_8295(0).toFixed(1)} ${jasmine_8940(stijn_7295).toFixed(1)} Z`
+	const ines_6844 = willem_1998
+		.map(
+			(lisa_4638, alex_1470) =>
+				`<circle class="gg-t-dot" cx="${ruben_8295(alex_1470).toFixed(1)}" cy="${jasmine_8940(lisa_4638.pct).toFixed(1)}" r="3.2"><title>${koen_2998(lisa_4638.course)} · ${lisa_4638.pct.toFixed(0)}%${lisa_4638.date ? ' · ' + koen_2998(lisa_4638.date) : ''}</title></circle>`
+		)
+		.join('')
+	const xander_9016 = willem_1998.find(laura_8162 => laura_8162.date)?.date || ''
+	const victor_8570 = [...willem_1998].reverse().find(willem_8035 => willem_8035.date)?.date || ''
+	const vera_9745 = xander_4861.length - 1
+	return `<svg class="gg-t-chart" viewBox="0 0 ${quinn_2786} ${ben_5640}" role="img" aria-label="Verloop van je totaalgemiddelde">
+    ${sam_3811.join('')}${ben_5479}
+    <path class="gg-t-area" d="${pieter_7812}"/>
+    ${ines_6844}
+    <path class="gg-t-line" d="${emma_1158}"/>
+    <circle class="gg-t-end" cx="${ruben_8295(vera_9745).toFixed(1)}" cy="${jasmine_8940(xander_4861[vera_9745]).toFixed(1)}" r="4.6"/>
+    <text x="${ward_1808}" y="${ben_5640 - 6}" text-anchor="start">${koen_2998(xander_9016)}</text>
+    <text x="${quinn_2786 - finn_8010}" y="${ben_5640 - 6}" text-anchor="end">${koen_2998(victor_8570)}</text>
+  </svg>`
 }
-
-function ggRenderTrends(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  const entries = ggTrendEntries(data);
-  if (!entries.length) {
-    body.innerHTML = `<div class="gg-loading">Nog geen punten om trends te tonen.</div>`;
-    return;
-  }
-
-  const running = ggTrendRunning(entries);
-  const now = running[running.length - 1];
-  const info = ggTrendDelta(entries, ggTrendWindow);
-  const meta = ggTrendMeta(info);
-
-  const byCourse = new Map();
-  entries.forEach((e) => {
-    if (!byCourse.has(e.course)) byCourse.set(e.course, []);
-    byCourse.get(e.course).push(e);
-  });
-  const courses = [...byCourse.entries()]
-    .map(([course, list]) => {
-      const run = ggTrendRunning(list);
-      const cInfo = ggTrendDelta(list, ggTrendWindow);
-      return { course, list, run, now: run[run.length - 1], info: cInfo, meta: ggTrendMeta(cInfo) };
-    })
-    .sort((a, b) => (b.info?.delta ?? -Infinity) - (a.info?.delta ?? -Infinity));
-
-  const risers = courses.filter((c) => c.info && c.info.delta >= 1).slice(0, 4);
-  const fallers = courses.filter((c) => c.info && c.info.delta <= -1).sort((a, b) => a.info.delta - b.info.delta).slice(0, 4);
-  const best = [...courses].sort((a, b) => b.now - a.now)[0];
-  const worst = [...courses].sort((a, b) => a.now - b.now)[0];
-  const rising = courses.filter((c) => c.meta.key === "up").length;
-  const falling = courses.filter((c) => c.meta.key === "down").length;
-
-  const list = (items, empty) =>
-    items.length
-      ? `<ul class="gg-t-list">${items.map((c) => `<li><span>${ggEscapeHTML(c.course)}</span>${ggTrendBadge(c.meta, false)}</li>`).join("")}</ul>`
-      : `<p class="gg-t-sub">${empty}</p>`;
-
-  const windows = [3, 5, 10]
-    .map((n) => `<button type="button" data-win="${n}" class="${n === ggTrendWindow ? "gg-on" : ""}">Laatste ${n}</button>`)
-    .join("");
-
-  const cards = courses
-    .map((c) => {
-      const lastEntry = c.list[c.list.length - 1];
-      return `<article class="gg-t-course">
+function willem_1534(seppe_5158) {
+	const eli_3616 = document.getElementById('milo_6874')
+	if (!eli_3616) return
+	const eva_4778 = zoe_2988(seppe_5158)
+	if (!eva_4778.length) {
+		eli_3616.innerHTML = `<div class="gg-loading">Nog geen punten om trends te tonen.</div>`
+		return
+	}
+	const eli_7902 = quinn_5573(eva_4778)
+	const xander_4077 = eli_7902[eli_7902.length - 1]
+	const thomas_1816 = maarten_2277(eva_4778, pieter_8177)
+	const finn_8959 = stijn_1119(thomas_1816)
+	const amber_2922 = new Map()
+	eva_4778.forEach(lotte_2747 => {
+		if (!amber_2922.has(lotte_2747.course)) amber_2922.set(lotte_2747.course, [])
+		amber_2922.get(lotte_2747.course).push(lotte_2747)
+	})
+	const mila_9552 = [...amber_2922.entries()]
+		.map(([maya_8848, ben_2375]) => {
+			const robin_2426 = quinn_5573(ben_2375)
+			const noah_2311 = maarten_2277(ben_2375, pieter_8177)
+			return {
+				course: maya_8848,
+				list: ben_2375,
+				run: robin_2426,
+				now: robin_2426[robin_2426.length - 1],
+				info: noah_2311,
+				meta: stijn_1119(noah_2311)
+			}
+		})
+		.sort((ward_3241, roos_9985) => (roos_9985.info?.delta ?? -Infinity) - (ward_3241.info?.delta ?? -Infinity))
+	const olivia_5016 = mila_9552.filter(vera_7671 => vera_7671.info && vera_7671.info.delta >= 1).slice(0, 4)
+	const lars_1195 = mila_9552
+		.filter(amber_5564 => amber_5564.info && amber_5564.info.delta <= -1)
+		.sort((xander_3368, casper_1578) => xander_3368.info.delta - casper_1578.info.delta)
+		.slice(0, 4)
+	const yara_6780 = [...mila_9552].sort((sofia_4139, robin_2537) => robin_2537.now - sofia_4139.now)[0]
+	const robin_6386 = [...mila_9552].sort((noah_4300, vera_7964) => noah_4300.now - vera_7964.now)[0]
+	const dylan_3600 = mila_9552.filter(nina_8484 => nina_8484.meta.key === 'up').length
+	const yannick_9472 = mila_9552.filter(rick_7092 => rick_7092.meta.key === 'down').length
+	const robin_2354 = (dylan_5055, eva_4915) =>
+		dylan_5055.length
+			? `<ul class="gg-t-list">${dylan_5055.map(olivia_7478 => `<li><span>${koen_2998(olivia_7478.course)}</span>${rick_8936(olivia_7478.meta, false)}</li>`).join('')}</ul>`
+			: `<p class="gg-t-sub">${eva_4915}</p>`
+	const lisa_9378 = [3, 5, 10]
+		.map(emma_4042 => `<button type="button" data-win="${emma_4042}" class="${emma_4042 === pieter_8177 ? 'gg-on' : ''}">Laatste ${emma_4042}</button>`)
+		.join('')
+	const sara_6746 = mila_9552
+		.map(vera_3438 => {
+			const laura_8639 = vera_3438.list[vera_3438.list.length - 1]
+			return `<article class="gg-t-course">
         <div class="gg-t-course-head">
-          <span class="gg-t-course-name">${ggEscapeHTML(c.course)}</span>
-          <span class="gg-t-course-pct">${c.now.toFixed(0)}%</span>
+          <span class="gg-t-course-name">${koen_2998(vera_3438.course)}</span>
+          <span class="gg-t-course-pct">${vera_3438.now.toFixed(0)}%</span>
         </div>
-        ${ggTrendSpark(c.run, c.meta.key)}
+        ${yara_9156(vera_3438.run, vera_3438.meta.key)}
         <div class="gg-t-course-foot">
-          <span>${c.list.length} ${c.list.length === 1 ? "punt" : "punten"} · laatste ${lastEntry.pct.toFixed(0)}%</span>
-          ${ggTrendBadge(c.meta, false)}
+          <span>${vera_3438.list.length} ${vera_3438.list.length === 1 ? 'punt' : 'punten'} · laatste ${laura_8639.pct.toFixed(0)}%</span>
+          ${rick_8936(vera_3438.meta, false)}
         </div>
-      </article>`;
-    })
-    .join("");
-
-  body.innerHTML = `
+      </article>`
+		})
+		.join('')
+	eli_3616.innerHTML = `
     <div class="gg-trends">
       <div class="gg-t-toolbar">
         <h2>Trends</h2>
-        <div class="gg-t-seg" role="group" aria-label="Vergelijk met">${windows}</div>
+        <div class="gg-t-seg" role="group" aria-label="Vergelijk met">${lisa_9378}</div>
       </div>
       <div class="gg-t-kpis">
-        <div class="gg-t-kpi"><small>Totaalgemiddelde</small><strong>${now.toFixed(1)}%</strong><span>${entries.length} punten</span></div>
-        <div class="gg-t-kpi"><small>Verandering</small><strong class="gg-t-text-${meta.key}">${meta.icon} ${meta.text}</strong><span>${info ? `${meta.label} · laatste ${info.recent} punten` : "Te weinig punten"}</span></div>
-        <div class="gg-t-kpi"><small>Stijgend / dalend</small><strong><span class="gg-t-text-up">▲ ${rising}</span> <span class="gg-t-text-down">▼ ${falling}</span></strong><span>vakken</span></div>
-        <div class="gg-t-kpi"><small>Sterkste / zwakste vak</small><strong style="font-size:1rem">${ggEscapeHTML(best.course)}</strong><span>${best.now.toFixed(0)}% · zwakste: ${ggEscapeHTML(worst.course)} (${worst.now.toFixed(0)}%)</span></div>
+        <div class="gg-t-kpi"><small>Totaalgemiddelde</small><strong>${xander_4077.toFixed(1)}%</strong><span>${eva_4778.length} punten</span></div>
+        <div class="gg-t-kpi"><small>Verandering</small><strong class="gg-t-text-${finn_8959.key}">${finn_8959.icon} ${finn_8959.text}</strong><span>${thomas_1816 ? `${finn_8959.label} · laatste ${thomas_1816.recent} punten` : 'Te weinig punten'}</span></div>
+        <div class="gg-t-kpi"><small>Stijgend / dalend</small><strong><span class="gg-t-text-up">▲ ${dylan_3600}</span> <span class="gg-t-text-down">▼ ${yannick_9472}</span></strong><span>vakken</span></div>
+        <div class="gg-t-kpi"><small>Sterkste / zwakste vak</small><strong style="font-size:1rem">${koen_2998(yara_6780.course)}</strong><span>${yara_6780.now.toFixed(0)}% · zwakste: ${koen_2998(robin_6386.course)} (${robin_6386.now.toFixed(0)}%)</span></div>
       </div>
       <section class="gg-t-card">
         <h3>Verloop totaal</h3>
         <p class="gg-t-sub">De lijn is je lopende gemiddelde, de bolletjes zijn je afzonderlijke punten. De stippellijn is 50%.</p>
-        ${ggTrendChart(entries, running)}
+        ${max_3306(eva_4778, eli_7902)}
       </section>
       <div class="gg-t-cols">
-        <section class="gg-t-card"><h3>▲ Stijgers</h3>${list(risers, "Geen vakken die duidelijk stijgen.")}</section>
-        <section class="gg-t-card"><h3>▼ Dalers</h3>${list(fallers, "Geen vakken die duidelijk dalen.")}</section>
+        <section class="gg-t-card"><h3>▲ Stijgers</h3>${robin_2354(olivia_5016, 'Geen vakken die duidelijk stijgen.')}</section>
+        <section class="gg-t-card"><h3>▼ Dalers</h3>${robin_2354(lars_1195, 'Geen vakken die duidelijk dalen.')}</section>
       </div>
       <section>
         <h3 style="margin:4px 0 10px;font-size:.95rem">Per vak</h3>
-        <div class="gg-t-grid-cards">${cards}</div>
+        <div class="gg-t-grid-cards">${sara_6746}</div>
       </section>
-    </div>`;
-
-  body.querySelectorAll(".gg-t-seg button").forEach((button) => {
-    button.addEventListener("click", () => {
-      ggTrendWindow = Number(button.dataset.win) || 5;
-      ggRenderTrends(data);
-    });
-  });
+    </div>`
+	eli_3616.querySelectorAll('.gg-t-seg button').forEach(maarten_6046 => {
+		maarten_6046.addEventListener('click', () => {
+			pieter_8177 = Number(maarten_6046.dataset.win) || 5
+			willem_1534(seppe_5158)
+		})
+	})
 }
-
-let ggPeriodCmp = { a: null, b: null };
-
-function ggPeriodStats(rows, period) {
-  const byCourse = new Map();
-  let n = 0;
-  let d = 0;
-  rows
-    .filter((row) => row.period === period && Number.isFinite(row.actualNumerator) && row.actualDenominator > 0)
-    .forEach((row) => {
-      const entry = byCourse.get(row.course) || { n: 0, d: 0, count: 0 };
-      entry.n += row.actualNumerator;
-      entry.d += row.actualDenominator;
-      entry.count += 1;
-      byCourse.set(row.course, entry);
-      n += row.actualNumerator;
-      d += row.actualDenominator;
-    });
-  return { byCourse, total: d > 0 ? (n / d) * 100 : null };
+let eli_8189 = {
+	a: null,
+	b: null
 }
-
-function ggRenderPeriodCompare(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  const periods = Object.keys(data);
-  if (periods.length < 2) {
-    body.innerHTML = `<div class="gg-loading">Je hebt minstens twee periodes nodig om te vergelijken.</div>`;
-    return;
-  }
-  if (!periods.includes(ggPeriodCmp.a)) ggPeriodCmp.a = periods[0];
-  if (!periods.includes(ggPeriodCmp.b) || ggPeriodCmp.b === ggPeriodCmp.a) {
-    ggPeriodCmp.b = periods.find((p) => p !== ggPeriodCmp.a);
-  }
-  const rows = ggPointRows(data);
-  const A = ggPeriodStats(rows, ggPeriodCmp.a);
-  const B = ggPeriodStats(rows, ggPeriodCmp.b);
-  const courses = [...new Set([...A.byCourse.keys(), ...B.byCourse.keys()])].sort((x, y) => x.localeCompare(y, "nl"));
-  const pct = (entry) => (entry ? (entry.n / entry.d) * 100 : null);
-  const lines = courses
-    .map((course) => {
-      const a = pct(A.byCourse.get(course));
-      const b = pct(B.byCourse.get(course));
-      return { course, a, b, diff: a !== null && b !== null ? b - a : null };
-    })
-    .sort((x, y) => (y.diff ?? -Infinity) - (x.diff ?? -Infinity));
-  const better = lines.filter((l) => l.diff !== null && l.diff >= 1).length;
-  const worse = lines.filter((l) => l.diff !== null && l.diff <= -1).length;
-  const totalDiff = A.total !== null && B.total !== null ? B.total - A.total : null;
-  const fmt = (value) => (value === null ? "—" : `${value.toFixed(1)}%`);
-  const diffCell = (diff) => {
-    if (diff === null) return `<span class="gg-t-badge gg-t-flat">—</span>`;
-    const key = diff >= 1 ? "up" : diff <= -1 ? "down" : "flat";
-    const icon = key === "up" ? "▲" : key === "down" ? "▼" : "●";
-    return `<span class="gg-t-badge gg-t-${key}">${icon} ${diff > 0 ? "+" : ""}${diff.toFixed(1)}%</span>`;
-  };
-  const bar = (value, cls) =>
-    value === null
-      ? ""
-      : `<span class="gg-pc-bar ${cls}"><i style="width:${Math.min(Math.max(value, 0), 100).toFixed(0)}%"></i></span>`;
-  const options = (selected) =>
-    periods.map((p) => `<option value="${ggEscapeHTML(p)}"${p === selected ? " selected" : ""}>${ggEscapeHTML(p)}</option>`).join("");
-  const tableRows = lines
-    .map(
-      (l) => `<tr>
-        <th scope="row">${ggEscapeHTML(l.course)}</th>
-        <td>${fmt(l.a)}${bar(l.a, "gg-pc-a")}</td>
-        <td>${fmt(l.b)}${bar(l.b, "gg-pc-b")}</td>
-        <td>${diffCell(l.diff)}</td>
+function wout_1151(aaron_4308, ruben_1301) {
+	const thomas_6151 = new Map()
+	let tim_9383 = 0
+	let hans_8608 = 0
+	aaron_4308
+		.filter(jelle_8921 => jelle_8921.period === ruben_1301 && Number.isFinite(jelle_8921.actualNumerator) && jelle_8921.actualDenominator > 0)
+		.forEach(niels_1068 => {
+			const milo_2459 = thomas_6151.get(niels_1068.course) || {
+				n: 0,
+				d: 0,
+				count: 0
+			}
+			milo_2459.n += niels_1068.actualNumerator
+			milo_2459.d += niels_1068.actualDenominator
+			milo_2459.count += 1
+			thomas_6151.set(niels_1068.course, milo_2459)
+			tim_9383 += niels_1068.actualNumerator
+			hans_8608 += niels_1068.actualDenominator
+		})
+	return {
+		byCourse: thomas_6151,
+		total: hans_8608 > 0 ? (tim_9383 / hans_8608) * 100 : null
+	}
+}
+function maya_9013(sofia_7242) {
+	const finn_2386 = document.getElementById('milo_6874')
+	if (!finn_2386) return
+	const finn_2257 = Object.keys(sofia_7242)
+	if (finn_2257.length < 2) {
+		finn_2386.innerHTML = `<div class="gg-loading">Je hebt minstens twee periodes nodig om te vergelijken.</div>`
+		return
+	}
+	if (!finn_2257.includes(eli_8189.a)) eli_8189.a = finn_2257[0]
+	if (!finn_2257.includes(eli_8189.b) || eli_8189.b === eli_8189.a) {
+		eli_8189.b = finn_2257.find(roos_3988 => roos_3988 !== eli_8189.a)
+	}
+	const hans_4111 = jelle_8360(sofia_7242)
+	const yvonne_8804 = wout_1151(hans_4111, eli_8189.a)
+	const anouk_5356 = wout_1151(hans_4111, eli_8189.b)
+	const amber_8346 = [...new Set([...yvonne_8804.byCourse.keys(), ...anouk_5356.byCourse.keys()])].sort((amber_3311, jules_3401) =>
+		amber_3311.localeCompare(jules_3401, 'nl')
+	)
+	const robin_6808 = maya_6939 => (maya_6939 ? (maya_6939.n / maya_6939.d) * 100 : null)
+	const kevin_6488 = amber_8346
+		.map(quinn_7354 => {
+			const robin_7135 = robin_6808(yvonne_8804.byCourse.get(quinn_7354))
+			const olivia_3524 = robin_6808(anouk_5356.byCourse.get(quinn_7354))
+			return {
+				course: quinn_7354,
+				a: robin_7135,
+				b: olivia_3524,
+				diff: robin_7135 !== null && olivia_3524 !== null ? olivia_3524 - robin_7135 : null
+			}
+		})
+		.sort((luna_4724, bram_3052) => (bram_3052.diff ?? -Infinity) - (luna_4724.diff ?? -Infinity))
+	const vera_3590 = kevin_6488.filter(seppe_9435 => seppe_9435.diff !== null && seppe_9435.diff >= 1).length
+	const maya_9385 = kevin_6488.filter(roos_9220 => roos_9220.diff !== null && roos_9220.diff <= -1).length
+	const daan_9737 = yvonne_8804.total !== null && anouk_5356.total !== null ? anouk_5356.total - yvonne_8804.total : null
+	const maarten_8664 = daan_7685 => (daan_7685 === null ? '—' : `${daan_7685.toFixed(1)}%`)
+	const tim_1625 = anouk_2005 => {
+		if (anouk_2005 === null) return `<span class="gg-t-badge gg-t-flat">—</span>`
+		const nina_5404 = anouk_2005 >= 1 ? 'up' : anouk_2005 <= -1 ? 'down' : 'flat'
+		const thomas_6723 = nina_5404 === 'up' ? '▲' : nina_5404 === 'down' ? '▼' : '●'
+		return `<span class="gg-t-badge gg-t-${nina_5404}">${thomas_6723} ${anouk_2005 > 0 ? '+' : ''}${anouk_2005.toFixed(1)}%</span>`
+	}
+	const aaron_7497 = (zoe_9891, laura_6532) =>
+		zoe_9891 === null ? '' : `<span class="gg-pc-bar ${laura_6532}"><i style="width:${Math.min(Math.max(zoe_9891, 0), 100).toFixed(0)}%"></i></span>`
+	const jelle_6480 = yannick_1770 =>
+		finn_2257
+			.map(roos_5811 => `<option value="${koen_2998(roos_5811)}"${roos_5811 === yannick_1770 ? ' selected' : ''}>${koen_2998(roos_5811)}</option>`)
+			.join('')
+	const nina_6166 = kevin_6488
+		.map(
+			lisa_1418 => `<tr>
+        <th scope="row">${koen_2998(lisa_1418.course)}</th>
+        <td>${maarten_8664(lisa_1418.a)}${aaron_7497(lisa_1418.a, 'gg-pc-a')}</td>
+        <td>${maarten_8664(lisa_1418.b)}${aaron_7497(lisa_1418.b, 'gg-pc-b')}</td>
+        <td>${tim_1625(lisa_1418.diff)}</td>
       </tr>`
-    )
-    .join("");
-
-  body.innerHTML = `
+		)
+		.join('')
+	finn_2386.innerHTML = `
     <div class="gg-trends">
       <div class="gg-t-toolbar">
         <h2>Periodes vergelijken</h2>
         <div class="gg-pc-pick">
-          <select class="gg-pc-select" data-side="a" aria-label="Eerste periode">${options(ggPeriodCmp.a)}</select>
+          <select class="gg-pc-select" data-side="a" aria-label="Eerste periode">${jelle_6480(eli_8189.a)}</select>
           <span>met</span>
-          <select class="gg-pc-select" data-side="b" aria-label="Tweede periode">${options(ggPeriodCmp.b)}</select>
+          <select class="gg-pc-select" data-side="b" aria-label="Tweede periode">${jelle_6480(eli_8189.b)}</select>
           <button type="button" class="gg-export gg-pc-swap" title="Wissel de periodes">⇄</button>
         </div>
       </div>
       <div class="gg-t-kpis">
-        <div class="gg-t-kpi"><small>${ggEscapeHTML(ggPeriodCmp.a)}</small><strong>${fmt(A.total)}</strong><span>${A.byCourse.size} vakken</span></div>
-        <div class="gg-t-kpi"><small>${ggEscapeHTML(ggPeriodCmp.b)}</small><strong>${fmt(B.total)}</strong><span>${B.byCourse.size} vakken</span></div>
-        <div class="gg-t-kpi"><small>Verandering totaal</small><strong class="gg-t-text-${totalDiff === null ? "flat" : totalDiff >= 1 ? "up" : totalDiff <= -1 ? "down" : "flat"}">${totalDiff === null ? "—" : `${totalDiff > 0 ? "+" : ""}${totalDiff.toFixed(1)}%`}</strong><span>van ${ggEscapeHTML(ggPeriodCmp.a)} naar ${ggEscapeHTML(ggPeriodCmp.b)}</span></div>
-        <div class="gg-t-kpi"><small>Beter / slechter</small><strong><span class="gg-t-text-up">▲ ${better}</span> <span class="gg-t-text-down">▼ ${worse}</span></strong><span>vakken</span></div>
+        <div class="gg-t-kpi"><small>${koen_2998(eli_8189.a)}</small><strong>${maarten_8664(yvonne_8804.total)}</strong><span>${yvonne_8804.byCourse.size} vakken</span></div>
+        <div class="gg-t-kpi"><small>${koen_2998(eli_8189.b)}</small><strong>${maarten_8664(anouk_5356.total)}</strong><span>${anouk_5356.byCourse.size} vakken</span></div>
+        <div class="gg-t-kpi"><small>Verandering totaal</small><strong class="gg-t-text-${daan_9737 === null ? 'flat' : daan_9737 >= 1 ? 'up' : daan_9737 <= -1 ? 'down' : 'flat'}">${daan_9737 === null ? '—' : `${daan_9737 > 0 ? '+' : ''}${daan_9737.toFixed(1)}%`}</strong><span>van ${koen_2998(eli_8189.a)} naar ${koen_2998(eli_8189.b)}</span></div>
+        <div class="gg-t-kpi"><small>Beter / slechter</small><strong><span class="gg-t-text-up">▲ ${vera_3590}</span> <span class="gg-t-text-down">▼ ${maya_9385}</span></strong><span>vakken</span></div>
       </div>
       <section class="gg-t-card">
         <h3>Per vak</h3>
-        <p class="gg-t-sub">Verschil = ${ggEscapeHTML(ggPeriodCmp.b)} min ${ggEscapeHTML(ggPeriodCmp.a)}. Vanaf 1% telt als stijging of daling.</p>
+        <p class="gg-t-sub">Verschil = ${koen_2998(eli_8189.b)} min ${koen_2998(eli_8189.a)}. Vanaf 1% telt als stijging of daling.</p>
         <table class="gg-table gg-pc-table">
-          <thead><tr><th>Vak</th><th>${ggEscapeHTML(ggPeriodCmp.a)}</th><th>${ggEscapeHTML(ggPeriodCmp.b)}</th><th>Verschil</th></tr></thead>
-          <tbody>${tableRows}</tbody>
+          <thead><tr><th>Vak</th><th>${koen_2998(eli_8189.a)}</th><th>${koen_2998(eli_8189.b)}</th><th>Verschil</th></tr></thead>
+          <tbody>${nina_6166}</tbody>
         </table>
       </section>
-    </div>`;
-
-  body.querySelectorAll(".gg-pc-select").forEach((select) => {
-    select.addEventListener("change", () => {
-      ggPeriodCmp[select.dataset.side] = select.value;
-      ggRenderPeriodCompare(data);
-    });
-  });
-  body.querySelector(".gg-pc-swap")?.addEventListener("click", () => {
-    [ggPeriodCmp.a, ggPeriodCmp.b] = [ggPeriodCmp.b, ggPeriodCmp.a];
-    ggRenderPeriodCompare(data);
-  });
+    </div>`
+	finn_2386.querySelectorAll('.gg-pc-select').forEach(ines_8816 => {
+		ines_8816.addEventListener('change', () => {
+			eli_8189[ines_8816.dataset.side] = ines_8816.value
+			maya_9013(sofia_7242)
+		})
+	})
+	finn_2386.querySelector('.gg-pc-swap')?.addEventListener('click', () => {
+		;[eli_8189.a, eli_8189.b] = [eli_8189.b, eli_8189.a]
+		maya_9013(sofia_7242)
+	})
 }
-
-const GG_MONTHS_NL = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-
-function ggParseDate(text) {
-  const value = String(text || "").trim();
-  let match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (match) return new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
-  match = value.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
-  if (match) return new Date(Date.UTC(+match[3], +match[2] - 1, +match[1]));
-  return null;
+const sofia_7686 = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+function katie_4491(zoe_7771) {
+	const lisa_2245 = String(zoe_7771 || '').trim()
+	let stefan_5004 = lisa_2245.match(/^(\d{4})-(\d{2})-(\d{2})/)
+	if (stefan_5004) return new Date(Date.UTC(+stefan_5004[1], +stefan_5004[2] - 1, +stefan_5004[3]))
+	stefan_5004 = lisa_2245.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/)
+	if (stefan_5004) return new Date(Date.UTC(+stefan_5004[3], +stefan_5004[2] - 1, +stefan_5004[1]))
+	return null
 }
-
-function ggMonday(date) {
-  const day = (date.getUTCDay() + 6) % 7;
-  return new Date(date.getTime() - day * 86400000);
+function eva_9758(tessa_4067) {
+	const zoe_1972 = (tessa_4067.getUTCDay() + 6) % 7
+	return new Date(tessa_4067.getTime() - zoe_1972 * 86400000)
 }
-
-function ggIsoWeek(monday) {
-  const thursday = new Date(monday.getTime() + 3 * 86400000);
-  const yearStart = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1));
-  return Math.ceil(((thursday - yearStart) / 86400000 + 1) / 7);
+function rick_2162(sam_1418) {
+	const nina_8840 = new Date(sam_1418.getTime() + 3 * 86400000)
+	const koen_3004 = new Date(Date.UTC(nina_8840.getUTCFullYear(), 0, 1))
+	return Math.ceil(((nina_8840 - koen_3004) / 86400000 + 1) / 7)
 }
-
-function ggWeekRange(monday) {
-  const sunday = new Date(monday.getTime() + 6 * 86400000);
-  const part = (date) => `${date.getUTCDate()} ${GG_MONTHS_NL[date.getUTCMonth()]}`;
-  return `${part(monday)} – ${part(sunday)} ${sunday.getUTCFullYear()}`;
+function mila_7634(sofia_8083) {
+	const finn_2508 = new Date(sofia_8083.getTime() + 6 * 86400000)
+	const quinn_9930 = maya_5026 => `${maya_5026.getUTCDate()} ${sofia_7686[maya_5026.getUTCMonth()]}`
+	return `${quinn_9930(sofia_8083)} – ${quinn_9930(finn_2508)} ${finn_2508.getUTCFullYear()}`
 }
-
-function ggBuildWeeks(data) {
-  const entries = [];
-  let undated = 0;
-  ggPointRows(data).forEach((row) => {
-    if (!Number.isFinite(row.actualNumerator) || !(row.actualDenominator > 0)) return;
-    const date = ggParseDate(row.date === "—" ? "" : row.date);
-    if (!date) {
-      undated += 1;
-      return;
-    }
-    entries.push({
-      course: row.course,
-      name: row.name,
-      date,
-      n: row.actualNumerator,
-      d: row.actualDenominator,
-      pct: (row.actualNumerator / row.actualDenominator) * 100,
-      score: row.actualScore,
-    });
-  });
-  entries.sort((a, b) => a.date - b.date);
-
-  const byWeek = new Map();
-  entries.forEach((entry) => {
-    const key = ggMonday(entry.date).getTime();
-    if (!byWeek.has(key)) byWeek.set(key, []);
-    byWeek.get(key).push(entry);
-  });
-
-  const total = { n: 0, d: 0 };
-  const perCourse = new Map();
-  const percent = (t) => (t && t.d > 0 ? (t.n / t.d) * 100 : null);
-  const weeks = [...byWeek.keys()]
-    .sort((a, b) => a - b)
-    .map((key) => {
-      const list = byWeek.get(key);
-      const before = percent(total);
-      const courseBefore = new Map([...perCourse].map(([course, t]) => [course, percent(t)]));
-      list.forEach((entry) => {
-        total.n += entry.n;
-        total.d += entry.d;
-        const t = perCourse.get(entry.course) || { n: 0, d: 0 };
-        t.n += entry.n;
-        t.d += entry.d;
-        perCourse.set(entry.course, t);
-      });
-      const after = percent(total);
-      const weekN = list.reduce((sum, e) => sum + e.n, 0);
-      const weekD = list.reduce((sum, e) => sum + e.d, 0);
-      const courses = [...new Set(list.map((e) => e.course))]
-        .sort((a, b) => a.localeCompare(b, "nl"))
-        .map((course) => {
-          const now = percent(perCourse.get(course));
-          const prev = courseBefore.get(course) ?? null;
-          return { course, now, delta: prev === null ? null : now - prev };
-        });
-      return {
-        monday: new Date(key),
-        list,
-        weekAvg: weekD > 0 ? (weekN / weekD) * 100 : null,
-        after,
-        delta: before === null ? null : after - before,
-        courses,
-      };
-    });
-  return { weeks, undated };
+function sam_3007(bram_6860) {
+	const amber_9435 = []
+	let ines_5615 = 0
+	jelle_8360(bram_6860).forEach(leon_1962 => {
+		if (!Number.isFinite(leon_1962.actualNumerator) || !(leon_1962.actualDenominator > 0)) return
+		const xander_8507 = katie_4491(leon_1962.date === '—' ? '' : leon_1962.date)
+		if (!xander_8507) {
+			ines_5615 += 1
+			return
+		}
+		amber_9435.push({
+			course: leon_1962.course,
+			name: leon_1962.name,
+			date: xander_8507,
+			n: leon_1962.actualNumerator,
+			d: leon_1962.actualDenominator,
+			pct: (leon_1962.actualNumerator / leon_1962.actualDenominator) * 100,
+			score: leon_1962.actualScore
+		})
+	})
+	amber_9435.sort((mila_6653, fleur_6406) => mila_6653.date - fleur_6406.date)
+	const luna_9077 = new Map()
+	amber_9435.forEach(zara_4783 => {
+		const yara_2244 = eva_9758(zara_4783.date).getTime()
+		if (!luna_9077.has(yara_2244)) luna_9077.set(yara_2244, [])
+		luna_9077.get(yara_2244).push(zara_4783)
+	})
+	const yara_1765 = {
+		n: 0,
+		d: 0
+	}
+	const casper_8274 = new Map()
+	const jelle_6245 = casper_2127 => (casper_2127 && casper_2127.d > 0 ? (casper_2127.n / casper_2127.d) * 100 : null)
+	const ward_3108 = [...luna_9077.keys()]
+		.sort((roos_6154, finn_2727) => roos_6154 - finn_2727)
+		.map(robin_3563 => {
+			const hans_2243 = luna_9077.get(robin_3563)
+			const maarten_8497 = jelle_6245(yara_1765)
+			const maya_1444 = new Map([...casper_8274].map(([casper_5425, alex_8739]) => [casper_5425, jelle_6245(alex_8739)]))
+			hans_2243.forEach(lotte_9471 => {
+				yara_1765.n += lotte_9471.n
+				yara_1765.d += lotte_9471.d
+				const finn_8994 = casper_8274.get(lotte_9471.course) || {
+					n: 0,
+					d: 0
+				}
+				finn_8994.n += lotte_9471.n
+				finn_8994.d += lotte_9471.d
+				casper_8274.set(lotte_9471.course, finn_8994)
+			})
+			const dylan_4593 = jelle_6245(yara_1765)
+			const daan_4119 = hans_2243.reduce((bram_1195, tim_4738) => bram_1195 + tim_4738.n, 0)
+			const lars_7010 = hans_2243.reduce((lotte_1667, max_6671) => lotte_1667 + max_6671.d, 0)
+			const fleur_7714 = [...new Set(hans_2243.map(dylan_6977 => dylan_6977.course))]
+				.sort((yara_8696, xander_5764) => yara_8696.localeCompare(xander_5764, 'nl'))
+				.map(koen_9506 => {
+					const lotte_6277 = jelle_6245(casper_8274.get(koen_9506))
+					const eli_3120 = maya_1444.get(koen_9506) ?? null
+					return {
+						course: koen_9506,
+						now: lotte_6277,
+						delta: eli_3120 === null ? null : lotte_6277 - eli_3120
+					}
+				})
+			return {
+				monday: new Date(robin_3563),
+				list: hans_2243,
+				weekAvg: lars_7010 > 0 ? (daan_4119 / lars_7010) * 100 : null,
+				after: dylan_4593,
+				delta: maarten_8497 === null ? null : dylan_4593 - maarten_8497,
+				courses: fleur_7714
+			}
+		})
+	return {
+		weeks: ward_3108,
+		undated: ines_5615
+	}
 }
-
-function ggRenderWeeks(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  const { weeks, undated } = ggBuildWeeks(data);
-  if (!weeks.length) {
-    body.innerHTML = `<div class="gg-loading">Nog geen punten met een datum om weken te tonen.</div>`;
-    return;
-  }
-  const lastFinished = [...weeks].reverse().find((w) => w.monday.getTime() < ggMonday(new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))).getTime());
-  if (lastFinished) chrome.storage.local.set({ yalsify_week_seen: lastFinished.monday.getTime() });
-
-  const badge = (delta) => {
-    if (delta === null || delta === undefined) return `<span class="gg-t-badge gg-t-flat">eerste week</span>`;
-    const key = delta >= 0.5 ? "up" : delta <= -0.5 ? "down" : "flat";
-    const icon = key === "up" ? "▲" : key === "down" ? "▼" : "●";
-    return `<span class="gg-t-badge gg-t-${key}">${icon} ${delta > 0 ? "+" : ""}${delta.toFixed(1)}%</span>`;
-  };
-  const withDelta = weeks.filter((w) => w.delta !== null);
-  const best = [...withDelta].sort((a, b) => b.delta - a.delta)[0];
-  const worst = [...withDelta].sort((a, b) => a.delta - b.delta)[0];
-  let streak = 0;
-  for (let i = weeks.length - 1; i > 0 && weeks[i].delta >= 0.5; i -= 1) streak += 1;
-  const label = (w) => (w ? `Week ${ggIsoWeek(w.monday)}` : "—");
-
-  const barW = 720;
-  const barH = 130;
-  const maxAbs = Math.max(1, ...withDelta.map((w) => Math.abs(w.delta)));
-  const slot = barW / weeks.length;
-  const mid = barH / 2;
-  const bars = weeks
-    .map((w, i) => {
-      if (w.delta === null) return "";
-      const h = (Math.abs(w.delta) / maxAbs) * (mid - 8);
-      const up = w.delta >= 0;
-      return `<rect x="${(i * slot + slot * 0.18).toFixed(1)}" y="${(up ? mid - h : mid).toFixed(1)}" width="${(slot * 0.64).toFixed(1)}" height="${Math.max(h, 1).toFixed(1)}" fill="${up ? "#2e9e5b" : "#d6414f"}"><title>${label(w)} · ${w.delta > 0 ? "+" : ""}${w.delta.toFixed(1)}%</title></rect>`;
-    })
-    .join("");
-  const chart = `<svg class="gg-t-chart" viewBox="0 0 ${barW} ${barH}" role="img" aria-label="Verandering van je gemiddelde per week">
-    <line class="gg-t-grid" x1="0" x2="${barW}" y1="${mid}" y2="${mid}"/>${bars}
-  </svg>`;
-
-  const cards = [...weeks]
-    .reverse()
-    .map((w) => {
-      const rows = [...w.list]
-        .sort((a, b) => a.date - b.date || a.course.localeCompare(b.course, "nl"))
-        .map((entry) => {
-          const cls = ggCC(entry.pct);
-          return `<tr>
-            <th scope="row">${ggEscapeHTML(entry.course)}</th>
-            <td>${ggEscapeHTML(entry.name || "Evaluatie")}</td>
-            <td><span class="gg-pcell ${cls}"><b>${ggEscapeHTML(entry.score)}</b><i>${Math.round(entry.pct)}%</i></span></td>
-          </tr>`;
-        })
-        .join("");
-      const changes = w.courses
-        .map(
-          (c) =>
-            `<li><span>${ggEscapeHTML(c.course)}</span><span>${c.now.toFixed(1)}% ${c.delta === null ? '<span class="gg-t-badge gg-t-flat">nieuw</span>' : badge(c.delta)}</span></li>`
-        )
-        .join("");
-      return `<article class="gg-t-card gg-week">
+function kevin_5135(leon_3100) {
+	const fleur_3537 = document.getElementById('milo_6874')
+	if (!fleur_3537) return
+	const {weeks: seppe_5011, undated: hans_9714} = sam_3007(leon_3100)
+	if (!seppe_5011.length) {
+		fleur_3537.innerHTML = `<div class="gg-loading">Nog geen punten met een datum om weken te tonen.</div>`
+		return
+	}
+	const alex_4734 = [...seppe_5011]
+		.reverse()
+		.find(
+			bas_3540 => bas_3540.monday.getTime() < eva_9758(new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))).getTime()
+		)
+	if (alex_4734)
+		chrome.storage.local.set({
+			yalsify_week_seen: alex_4734.monday.getTime()
+		})
+	const ines_6848 = xander_7724 => {
+		if (xander_7724 === null || xander_7724 === undefined) return `<span class="gg-t-badge gg-t-flat">eerste week</span>`
+		const rick_6105 = xander_7724 >= 0.5 ? 'up' : xander_7724 <= -0.5 ? 'down' : 'flat'
+		const sam_3947 = rick_6105 === 'up' ? '▲' : rick_6105 === 'down' ? '▼' : '●'
+		return `<span class="gg-t-badge gg-t-${rick_6105}">${sam_3947} ${xander_7724 > 0 ? '+' : ''}${xander_7724.toFixed(1)}%</span>`
+	}
+	const noah_7575 = seppe_5011.filter(dylan_5580 => dylan_5580.delta !== null)
+	const ines_7365 = [...noah_7575].sort((koen_5728, ruben_8675) => ruben_8675.delta - koen_5728.delta)[0]
+	const jules_2688 = [...noah_7575].sort((roos_4943, max_6742) => roos_4943.delta - max_6742.delta)[0]
+	let ben_6654 = 0
+	for (let hans_5769 = seppe_5011.length - 1; hans_5769 > 0 && seppe_5011[hans_5769].delta >= 0.5; hans_5769 -= 1) ben_6654 += 1
+	const zara_5855 = quinn_5159 => (quinn_5159 ? `Week ${rick_2162(quinn_5159.monday)}` : '—')
+	const koen_8688 = 720
+	const quinn_4748 = 130
+	const eva_5693 = Math.max(1, ...noah_7575.map(laura_6512 => Math.abs(laura_6512.delta)))
+	const jelle_5329 = koen_8688 / seppe_5011.length
+	const yara_4599 = quinn_4748 / 2
+	const anouk_6070 = seppe_5011
+		.map((sara_5041, lotte_2242) => {
+			if (sara_5041.delta === null) return ''
+			const lisa_7413 = (Math.abs(sara_5041.delta) / eva_5693) * (yara_4599 - 8)
+			const eli_1475 = sara_5041.delta >= 0
+			return `<rect x="${(lotte_2242 * jelle_5329 + jelle_5329 * 0.18).toFixed(1)}" y="${(eli_1475 ? yara_4599 - lisa_7413 : yara_4599).toFixed(1)}" width="${(jelle_5329 * 0.64).toFixed(1)}" height="${Math.max(lisa_7413, 1).toFixed(1)}" fill="${eli_1475 ? '#2e9e5b' : '#d6414f'}"><title>${zara_5855(sara_5041)} · ${sara_5041.delta > 0 ? '+' : ''}${sara_5041.delta.toFixed(1)}%</title></rect>`
+		})
+		.join('')
+	const max_7543 = `<svg class="gg-t-chart" viewBox="0 0 ${koen_8688} ${quinn_4748}" role="img" aria-label="Verandering van je gemiddelde per week">
+    <line class="gg-t-grid" x1="0" x2="${koen_8688}" y1="${yara_4599}" y2="${yara_4599}"/>${anouk_6070}
+  </svg>`
+	const leon_9802 = [...seppe_5011]
+		.reverse()
+		.map(thomas_1277 => {
+			const casper_4845 = [...thomas_1277.list]
+				.sort((milo_1161, sofia_1657) => milo_1161.date - sofia_1657.date || milo_1161.course.localeCompare(sofia_1657.course, 'nl'))
+				.map(vera_1969 => {
+					const eli_2080 = anouk_8236(vera_1969.pct)
+					return `<tr>
+            <th scope="row">${koen_2998(vera_1969.course)}</th>
+            <td>${koen_2998(vera_1969.name || 'Evaluatie')}</td>
+            <td><span class="gg-pcell ${eli_2080}"><b>${koen_2998(vera_1969.score)}</b><i>${Math.round(vera_1969.pct)}%</i></span></td>
+          </tr>`
+				})
+				.join('')
+			const milo_2395 = thomas_1277.courses
+				.map(
+					emma_7631 =>
+						`<li><span>${koen_2998(emma_7631.course)}</span><span>${emma_7631.now.toFixed(1)}% ${emma_7631.delta === null ? '<span class="gg-t-badge gg-t-flat">nieuw</span>' : ines_6848(emma_7631.delta)}</span></li>`
+				)
+				.join('')
+			return `<article class="gg-t-card gg-week">
         <header class="gg-week-head">
-          <div><h3>${label(w)}</h3><p class="gg-t-sub">${ggWeekRange(w.monday)}</p></div>
+          <div><h3>${zara_5855(thomas_1277)}</h3><p class="gg-t-sub">${mila_7634(thomas_1277.monday)}</p></div>
           <div class="gg-week-stats">
-            <span><small>Punten</small><strong>${w.list.length}</strong></span>
-            <span><small>Weekgemiddelde</small><strong>${w.weekAvg.toFixed(1)}%</strong></span>
-            <span><small>Totaal</small><strong>${w.after.toFixed(1)}%</strong></span>
-            ${badge(w.delta)}
+            <span><small>Punten</small><strong>${thomas_1277.list.length}</strong></span>
+            <span><small>Weekgemiddelde</small><strong>${thomas_1277.weekAvg.toFixed(1)}%</strong></span>
+            <span><small>Totaal</small><strong>${thomas_1277.after.toFixed(1)}%</strong></span>
+            ${ines_6848(thomas_1277.delta)}
           </div>
         </header>
-        <table class="gg-pc-table"><tbody>${rows}</tbody></table>
-        <ul class="gg-t-list gg-week-changes" aria-label="Verandering per vak">${changes}</ul>
-      </article>`;
-    })
-    .join("");
-
-  body.innerHTML = `
+        <table class="gg-pc-table"><tbody>${casper_4845}</tbody></table>
+        <ul class="gg-t-list gg-week-changes" aria-label="Verandering per vak">${milo_2395}</ul>
+      </article>`
+		})
+		.join('')
+	fleur_3537.innerHTML = `
     <div class="gg-trends">
       <div class="gg-t-toolbar"><h2>Weekoverzicht</h2></div>
       <div class="gg-t-kpis">
-        <div class="gg-t-kpi"><small>Weken met punten</small><strong>${weeks.length}</strong><span>${undated ? `${undated} punten zonder datum overgeslagen` : "alle punten met datum"}</span></div>
-        <div class="gg-t-kpi"><small>Beste week</small><strong class="gg-t-text-up">${best ? `${label(best)} · +${best.delta.toFixed(1)}%` : "—"}</strong><span>${best ? ggWeekRange(best.monday) : ""}</span></div>
-        <div class="gg-t-kpi"><small>Zwaarste week</small><strong class="gg-t-text-down">${worst ? `${label(worst)} · ${worst.delta.toFixed(1)}%` : "—"}</strong><span>${worst ? ggWeekRange(worst.monday) : ""}</span></div>
-        <div class="gg-t-kpi"><small>Weken op rij gestegen</small><strong>${streak}</strong><span>tot en met de laatste week</span></div>
+        <div class="gg-t-kpi"><small>Weken met punten</small><strong>${seppe_5011.length}</strong><span>${hans_9714 ? `${hans_9714} punten zonder datum overgeslagen` : 'alle punten met datum'}</span></div>
+        <div class="gg-t-kpi"><small>Beste week</small><strong class="gg-t-text-up">${ines_7365 ? `${zara_5855(ines_7365)} · +${ines_7365.delta.toFixed(1)}%` : '—'}</strong><span>${ines_7365 ? mila_7634(ines_7365.monday) : ''}</span></div>
+        <div class="gg-t-kpi"><small>Zwaarste week</small><strong class="gg-t-text-down">${jules_2688 ? `${zara_5855(jules_2688)} · ${jules_2688.delta.toFixed(1)}%` : '—'}</strong><span>${jules_2688 ? mila_7634(jules_2688.monday) : ''}</span></div>
+        <div class="gg-t-kpi"><small>Weken op rij gestegen</small><strong>${ben_6654}</strong><span>tot en met de laatste week</span></div>
       </div>
       <section class="gg-t-card">
         <h3>Verandering per week</h3>
         <p class="gg-t-sub">Hoeveel je totaalgemiddelde omhoog (groen) of omlaag (rood) ging door de punten van die week.</p>
-        ${chart}
+        ${max_7543}
       </section>
-      ${cards}
-    </div>`;
+      ${leon_9802}
+    </div>`
 }
-
-let ggDockObs = null;
-function ggDockModal() {
-  const modal = document.getElementById(GG_MODAL_ID);
-  if (!modal) return;
-  const sidebar = document.querySelector(".sidebar-results");
-  if (!sidebar) {
-    modal.classList.remove("gg-docked");
-    return;
-  }
-  const topNav =
-    document.querySelector('header[class*="topbar"]') ||
-    document.querySelector('[class*="topbar"]') ||
-    document.querySelector("header");
-  modal.style.setProperty("--gg-dock-left", `${Math.round(sidebar.getBoundingClientRect().right)}px`);
-  modal.style.setProperty("--gg-dock-top", `${topNav ? Math.round(topNav.getBoundingClientRect().bottom) : 0}px`);
-  modal.classList.add("gg-docked");
-  if (!ggDockObs && typeof ResizeObserver === "function") {
-    ggDockObs = new ResizeObserver(ggDockModal);
-    ggDockObs.observe(sidebar);
-  }
+let yvonne_6187 = null
+function ben_7575() {
+	const sofia_1121 = document.getElementById(jelle_1885)
+	if (!sofia_1121) return
+	const olivia_3637 = document.querySelector('.sidebar-results')
+	if (!olivia_3637) {
+		sofia_1121.classList.remove('gg-docked')
+		return
+	}
+	const lotte_7310 = document.querySelector('header[class*="topbar"]') || document.querySelector('[class*="topbar"]') || document.querySelector('header')
+	sofia_1121.style.setProperty('--gg-dock-left', `${Math.round(olivia_3637.getBoundingClientRect().right)}px`)
+	sofia_1121.style.setProperty('--gg-dock-top', `${lotte_7310 ? Math.round(lotte_7310.getBoundingClientRect().bottom) : 0}px`)
+	sofia_1121.classList.add('gg-docked')
+	if (!yvonne_6187 && typeof ResizeObserver === 'function') {
+		yvonne_6187 = new ResizeObserver(ben_7575)
+		yvonne_6187.observe(olivia_3637)
+	}
 }
-window.addEventListener("resize", () => {
-  if (!document.getElementById(GG_MODAL_ID)?.hidden) ggDockModal();
-});
-
-const GG_TOUR_SEEN_KEY = "yalsifyTourSeen";
-const GG_TOUR_STYLE_ID = "gg-tour-style";
-const GG_TOUR_ID = "gg-tour";
-const GG_ROSSI_HEAD = `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40 24 L108 82 L52 126 Z" fill="#ff520e"/><path d="M216 24 L148 82 L204 126 Z" fill="#ff520e"/><path d="M54 52 L90 82 L62 104 Z" fill="#2b2f36"/><path d="M202 52 L166 82 L194 104 Z" fill="#2b2f36"/><path d="M128 70C176 70 214 92 222 128 214 176 176 220 128 236 80 220 42 176 34 128 42 92 80 70 128 70Z" fill="#ff520e"/><path d="M34 128C50 132 86 140 106 168 112 176 118 182 128 182 138 182 144 176 150 168 170 140 206 132 222 128 214 176 176 220 128 236 80 220 42 176 34 128Z" fill="#fff6ee"/><g class="eo"><ellipse cx="94" cy="128" rx="9" ry="11" fill="#2b2f36"/><ellipse cx="162" cy="128" rx="9" ry="11" fill="#2b2f36"/><circle cx="97" cy="124" r="3" fill="#fff"/><circle cx="165" cy="124" r="3" fill="#fff"/></g><g class="eh" display="none"><path d="M84 132Q94 118 104 132M152 132Q162 118 172 132" fill="none" stroke="#2b2f36" stroke-width="6" stroke-linecap="round"/></g><path d="M116 190Q128 184 140 190 134 202 128 202 122 202 116 190Z" fill="#2b2f36"/><path d="M128 202V210M128 210Q118 218 110 212M128 210Q138 218 146 212" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>`;
-
-const GG_SKIN_KEY = "yalsifyRossiSkin";
-const GG_SKINS = [
-  { id: "santa", label: "Kerstmuts", need: 0 },
-  { id: "shades", label: "Zonnebril", need: 3 },
-  { id: "cap", label: "Studentenpet", need: 7 },
-  { id: "crown", label: "Kroon", need: 30 },
-];
-const GG_ACC = {
-  santa: `<path d="M82 86C90 46 138 20 190 38 176 50 170 68 174 86Z" fill="#d8262c"/><rect x="76" y="76" width="104" height="22" rx="11" fill="#fff" stroke="#e6d8cc" stroke-width="2"/><circle cx="192" cy="38" r="13" fill="#fff" stroke="#e6d8cc" stroke-width="2"/>`,
-  shades: `<rect x="72" y="113" width="44" height="28" rx="12" fill="#2b2f36"/><rect x="140" y="113" width="44" height="28" rx="12" fill="#2b2f36"/><rect x="114" y="120" width="28" height="6" fill="#2b2f36"/><path d="M80 121H96M148 121H164" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`,
-  cap: `<path d="M92 66V88Q128 104 164 88V66Q128 78 92 66Z" fill="#3a3f48"/><path d="M128 20L218 52L128 84L38 52Z" fill="#2b2f36" stroke="#1d2026" stroke-width="2"/><path d="M128 52L206 56V92" fill="none" stroke="#f2b705" stroke-width="4" stroke-linecap="round"/><circle cx="206" cy="94" r="6" fill="#f2b705"/>`,
-  easter: `<path d="M148 196Q148 180 186 180 224 180 224 196" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><ellipse cx="170" cy="200" rx="9" ry="12" fill="#ffd23f" stroke="#e6b800" stroke-width="1.5"/><ellipse cx="188" cy="198" rx="9" ry="12" fill="#6ec1e4" stroke="#4aa3c9" stroke-width="1.5"/><ellipse cx="205" cy="200" rx="9" ry="12" fill="#f58fb5" stroke="#d96d97" stroke-width="1.5"/><path d="M152 206H222L214 242H160Z" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/><path d="M156 218H218M159 230H215" stroke="#8a5a2b" stroke-width="2.5" opacity=".6"/>`,
-  pumpkin: `<ellipse cx="128" cy="62" rx="40" ry="25" fill="#ff9f1c" stroke="#b45f06" stroke-width="3"/><path d="M112 40Q104 62 112 85M144 40Q152 62 144 85" fill="none" stroke="#b45f06" stroke-width="3"/><path d="M125 38Q123 22 136 15" fill="none" stroke="#4b7a2b" stroke-width="8" stroke-linecap="round"/>`,
-  heart: `<path d="M128 92C86 62 100 26 128 48 156 26 170 62 128 92Z" fill="#e0245e" stroke="#b01846" stroke-width="3" stroke-linejoin="round"/><path d="M108 46Q101 52 103 60" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`,
-  mitre: `<path d="M86 88L98 34Q128 4 158 34L170 88Z" fill="#c8202f" stroke="#8f1620" stroke-width="3" stroke-linejoin="round"/><rect x="82" y="78" width="92" height="13" rx="6" fill="#f2b705" stroke="#c98f00" stroke-width="2"/><path d="M128 24V58M112 40H144" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>`,
-  party: `<path d="M128 6L94 90H162Z" fill="#7c4dff" stroke="#5a32c8" stroke-width="3" stroke-linejoin="round"/><circle cx="122" cy="48" r="4" fill="#ffd23f"/><circle cx="136" cy="64" r="4" fill="#f58fb5"/><circle cx="116" cy="76" r="4" fill="#6ec1e4"/><circle cx="128" cy="8" r="9" fill="#ffd23f" stroke="#e6b800" stroke-width="2"/>`,
-  crown: `<path d="M84 94L88 48L108 70L128 40L148 70L168 48L172 94Z" fill="#f2b705" stroke="#c98f00" stroke-width="3" stroke-linejoin="round"/><circle cx="88" cy="48" r="5" fill="#d8262c"/><circle cx="128" cy="40" r="5" fill="#d8262c"/><circle cx="168" cy="48" r="5" fill="#d8262c"/>`,
-};
-let ggRossiSkin = "auto";
-let ggRossiBest = 0;
-let ggRossiBirthday = "";
-function ggIsBirthday(date = new Date()) {
-  const match = /^\d{4}-(\d{2})-(\d{2})$/.exec(ggRossiBirthday);
-  return !!match && Number(match[1]) === date.getMonth() + 1 && Number(match[2]) === date.getDate();
+window.addEventListener('resize', () => {
+	if (!document.getElementById(jelle_1885)?.hidden) ben_7575()
+})
+const nina_5943 = 'yalsifyTourSeen'
+const wout_9401 = 'gg-tour-style'
+const ruben_3981 = 'gg-tour'
+const emma_9317 = `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40 24 L108 82 L52 126 Z" fill="#eva_7652"/><path d="M216 24 L148 82 L204 126 Z" fill="#eva_7652"/><path d="M54 52 L90 82 L62 104 Z" fill="#2b2f36"/><path d="M202 52 L166 82 L194 104 Z" fill="#2b2f36"/><path d="M128 70C176 70 214 92 222 128 214 176 176 220 128 236 80 220 42 176 34 128 42 92 80 70 128 70Z" fill="#eva_7652"/><path d="M34 128C50 132 86 140 106 168 112 176 118 182 128 182 138 182 144 176 150 168 170 140 206 132 222 128 214 176 176 220 128 236 80 220 42 176 34 128Z" fill="#yvonne_4688"/><g class="eo"><ellipse cx="94" cy="128" rx="9" ry="11" fill="#2b2f36"/><ellipse cx="162" cy="128" rx="9" ry="11" fill="#2b2f36"/><circle cx="97" cy="124" r="3" fill="#yara_5242"/><circle cx="165" cy="124" r="3" fill="#yara_5242"/></g><g class="eh" display="none"><path d="M84 132Q94 118 104 132M152 132Q162 118 172 132" fill="none" stroke="#2b2f36" stroke-width="6" stroke-linecap="round"/></g><path d="M116 190Q128 184 140 190 134 202 128 202 122 202 116 190Z" fill="#2b2f36"/><path d="M128 202V210M128 210Q118 218 110 212M128 210Q138 218 146 212" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>`
+const victor_6892 = 'yalsifyRossiSkin'
+const aaron_5011 = [
+	{
+		id: 'anouk_2368',
+		label: 'Kerstmuts',
+		need: 0
+	},
+	{
+		id: 'yannick_1065',
+		label: 'Zonnebril',
+		need: 3
+	},
+	{
+		id: 'fleur_3133',
+		label: 'Studentenpet',
+		need: 7
+	},
+	{
+		id: 'lisa_3561',
+		label: 'Kroon',
+		need: 30
+	}
+]
+const anouk_7566 = {
+	santa: `<path d="M82 86C90 46 138 20 190 38 176 50 170 68 174 86Z" fill="#daan_1408"/><rect x="76" y="76" width="104" height="22" rx="11" fill="#yara_5242" stroke="#rick_1563" stroke-width="2"/><circle cx="192" cy="38" r="13" fill="#yara_5242" stroke="#rick_1563" stroke-width="2"/>`,
+	shades: `<rect x="72" y="113" width="44" height="28" rx="12" fill="#2b2f36"/><rect x="140" y="113" width="44" height="28" rx="12" fill="#2b2f36"/><rect x="114" y="120" width="28" height="6" fill="#2b2f36"/><path d="M80 121H96M148 121H164" stroke="#yara_5242" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`,
+	cap: `<path d="M92 66V88Q128 104 164 88V66Q128 78 92 66Z" fill="#3a3f48"/><path d="M128 20L218 52L128 84L38 52Z" fill="#2b2f36" stroke="#1d2026" stroke-width="2"/><path d="M128 52L206 56V92" fill="none" stroke="#anouk_1554" stroke-width="4" stroke-linecap="round"/><circle cx="206" cy="94" r="6" fill="#anouk_1554"/>`,
+	easter: `<path d="M148 196Q148 180 186 180 224 180 224 196" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><ellipse cx="170" cy="200" rx="9" ry="12" fill="#tim_9607" stroke="#yvonne_5407" stroke-width="1.5"/><ellipse cx="188" cy="198" rx="9" ry="12" fill="#6ec1e4" stroke="#4aa3c9" stroke-width="1.5"/><ellipse cx="205" cy="200" rx="9" ry="12" fill="#xander_5124" stroke="#ben_2380" stroke-width="1.5"/><path d="M152 206H222L214 242H160Z" fill="#sofia_6061" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/><path d="M156 218H218M159 230H215" stroke="#8a5a2b" stroke-width="2.5" opacity=".6"/>`,
+	pumpkin: `<ellipse cx="128" cy="62" rx="40" ry="25" fill="#katie_3795" stroke="#stefan_1303" stroke-width="3"/><path d="M112 40Q104 62 112 85M144 40Q152 62 144 85" fill="none" stroke="#stefan_1303" stroke-width="3"/><path d="M125 38Q123 22 136 15" fill="none" stroke="#4b7a2b" stroke-width="8" stroke-linecap="round"/>`,
+	heart: `<path d="M128 92C86 62 100 26 128 48 156 26 170 62 128 92Z" fill="#mila_1845" stroke="#yvonne_7479" stroke-width="3" stroke-linejoin="round"/><path d="M108 46Q101 52 103 60" fill="none" stroke="#yara_5242" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`,
+	mitre: `<path d="M86 88L98 34Q128 4 158 34L170 88Z" fill="#sara_3017" stroke="#8f1620" stroke-width="3" stroke-linejoin="round"/><rect x="82" y="78" width="92" height="13" rx="6" fill="#anouk_1554" stroke="#pieter_5964" stroke-width="2"/><path d="M128 24V58M112 40H144" stroke="#anouk_1554" stroke-width="6" stroke-linecap="round"/>`,
+	party: `<path d="M128 6L94 90H162Z" fill="#7c4dff" stroke="#5a32c8" stroke-width="3" stroke-linejoin="round"/><circle cx="122" cy="48" r="4" fill="#tim_9607"/><circle cx="136" cy="64" r="4" fill="#xander_5124"/><circle cx="116" cy="76" r="4" fill="#6ec1e4"/><circle cx="128" cy="8" r="9" fill="#tim_9607" stroke="#yvonne_5407" stroke-width="2"/>`,
+	crown: `<path d="M84 94L88 48L108 70L128 40L148 70L168 48L172 94Z" fill="#anouk_1554" stroke="#pieter_5964" stroke-width="3" stroke-linejoin="round"/><circle cx="88" cy="48" r="5" fill="#daan_1408"/><circle cx="128" cy="40" r="5" fill="#daan_1408"/><circle cx="168" cy="48" r="5" fill="#daan_1408"/>`
 }
-function ggSeasonSkin(date = new Date()) {
-  const md = (date.getMonth() + 1) * 100 + date.getDate();
-  if ((md >= 1212 && md <= 1221) || (md >= 115 && md <= 130) || (md >= 601 && md <= 625)) return "cap";
-  if (md >= 1201 || md <= 106) return "santa";
-  if (md >= 626 && md <= 831) return "shades";
-  return "";
+let niels_1075 = 'auto'
+let bas_4939 = 0
+let ruben_6517 = ''
+function finn_6551(eva_5017 = new Date()) {
+	const seppe_7309 = /^\d{4}-(\d{2})-(\d{2})$/.exec(ruben_6517)
+	return !!seppe_7309 && Number(seppe_7309[1]) === eva_5017.getMonth() + 1 && Number(seppe_7309[2]) === eva_5017.getDate()
 }
-function ggEasterDate(year) {
-  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(year, month - 1, day);
+function sara_4438(eli_1969 = new Date()) {
+	const aaron_6369 = (eli_1969.getMonth() + 1) * 100 + eli_1969.getDate()
+	if ((aaron_6369 >= 1212 && aaron_6369 <= 1221) || (aaron_6369 >= 115 && aaron_6369 <= 130) || (aaron_6369 >= 601 && aaron_6369 <= 625)) return 'cap'
+	if (aaron_6369 >= 1201 || aaron_6369 <= 106) return 'santa'
+	if (aaron_6369 >= 626 && aaron_6369 <= 831) return 'shades'
+	return ''
 }
-function ggFestiveSkin(date = new Date()) {
-  const md = (date.getMonth() + 1) * 100 + date.getDate();
-  if (md >= 1204 && md <= 1226) return "santa";
-  if (md >= 1115 && md <= 1203) return "mitre";
-  if (md >= 1024 && md <= 1101) return "pumpkin";
-  if (md >= 210 && md <= 214) return "heart";
-  const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const easter = ggEasterDate(date.getFullYear());
-  const diff = Math.round((today - easter) / 86400000);
-  if (diff >= -7 && diff <= 1) return "easter";
-  return "";
+function quinn_9958(vera_2741) {
+	const eva_5904 = vera_2741 % 19,
+		niels_3435 = Math.floor(vera_2741 / 100),
+		ben_9158 = vera_2741 % 100
+	const rick_1322 = Math.floor(niels_3435 / 4),
+		lisa_8032 = niels_3435 % 4,
+		luna_2100 = Math.floor((niels_3435 + 8) / 25)
+	const noah_6908 = Math.floor((niels_3435 - luna_2100 + 1) / 3),
+		roos_9112 = (19 * eva_5904 + niels_3435 - rick_1322 - noah_6908 + 15) % 30
+	const kevin_6626 = Math.floor(ben_9158 / 4),
+		stijn_9226 = ben_9158 % 4,
+		nina_5660 = (32 + 2 * lisa_8032 + 2 * kevin_6626 - roos_9112 - stijn_9226) % 7
+	const mila_1598 = Math.floor((eva_5904 + 11 * roos_9112 + 22 * nina_5660) / 451)
+	const lotte_1839 = Math.floor((roos_9112 + nina_5660 - 7 * mila_1598 + 114) / 31)
+	const leon_7872 = ((roos_9112 + nina_5660 - 7 * mila_1598 + 114) % 31) + 1
+	return new Date(vera_2741, lotte_1839 - 1, leon_7872)
 }
-function ggRossiAccId() {
-  if (ggRossiSkin === "none") return "";
-  if (ggIsBirthday()) return "party";
-  const festive = ggFestiveSkin();
-  if (festive) return festive;
-  const skin = GG_SKINS.find((item) => item.id === ggRossiSkin);
-  if (skin && ggRossiBest >= skin.need) return skin.id;
-  return ggSeasonSkin();
+function maya_4869(jules_8647 = new Date()) {
+	const alex_2444 = (jules_8647.getMonth() + 1) * 100 + jules_8647.getDate()
+	if (alex_2444 >= 1204 && alex_2444 <= 1226) return 'santa'
+	if (alex_2444 >= 1115 && alex_2444 <= 1203) return 'mitre'
+	if (alex_2444 >= 1024 && alex_2444 <= 1101) return 'pumpkin'
+	if (alex_2444 >= 210 && alex_2444 <= 214) return 'heart'
+	const jules_9607 = new Date(jules_8647.getFullYear(), jules_8647.getMonth(), jules_8647.getDate())
+	const ben_5642 = quinn_9958(jules_8647.getFullYear())
+	const pieter_1037 = Math.round((jules_9607 - ben_5642) / 86400000)
+	if (pieter_1037 >= -7 && pieter_1037 <= 1) return 'easter'
+	return ''
 }
-function ggRossiAcc() {
-  return GG_ACC[ggRossiAccId()] || "";
+function maya_9629() {
+	if (niels_1075 === 'none') return ''
+	if (finn_6551()) return 'party'
+	const emma_8025 = maya_4869()
+	if (emma_8025) return emma_8025
+	const leon_6434 = aaron_5011.find(zara_3078 => zara_3078.id === niels_1075)
+	if (leon_6434 && bas_4939 >= leon_6434.need) return leon_6434.id
+	return sara_4438()
 }
-function ggRossiSvg() {
-  return GG_ROSSI_HEAD + ggRossiAcc() + "</svg>";
+function hans_8668() {
+	return anouk_7566[maya_9629()] || ''
+}
+function fleur_6498() {
+	return emma_9317 + hans_8668() + '</svg>'
 }
 try {
-  chrome.storage.local.get({ [GG_SKIN_KEY]: "auto", yalsifyStreak: null, yalsifyBirthday: "" }, (stored) => {
-    void chrome.runtime.lastError;
-    ggRossiBirthday = stored.yalsifyBirthday || "";
-    ggRossiSkin = stored[GG_SKIN_KEY] || "auto";
-    ggRossiBest = Number(stored.yalsifyStreak?.best) || 0;
-    ggRefreshRossi();
-  });
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !(changes[GG_SKIN_KEY] || changes.yalsifyStreak || changes.yalsifyBirthday)) return;
-    if (changes.yalsifyBirthday) ggRossiBirthday = changes.yalsifyBirthday.newValue || "";
-    if (changes[GG_SKIN_KEY]) ggRossiSkin = changes[GG_SKIN_KEY].newValue || "auto";
-    if (changes.yalsifyStreak) ggRossiBest = Number(changes.yalsifyStreak.newValue?.best) || 0;
-    ggRefreshRossi();
-  });
-} catch (error) {}
-
-function ggRefreshRossi() {
-  document.querySelectorAll(".gg-tour-fox, .gg-rossi").forEach((el) => {
-    el.innerHTML = ggRossiSvg();
-  });
+	chrome.storage.local.get(
+		{
+			[victor_6892]: 'auto',
+			yalsifyStreak: null,
+			yalsifyBirthday: ''
+		},
+		bas_4108 => {
+			void chrome.runtime.lastError
+			ruben_6517 = bas_4108.yalsifyBirthday || ''
+			niels_1075 = bas_4108[victor_6892] || 'auto'
+			bas_4939 = Number(bas_4108.yalsifyStreak?.best) || 0
+			roos_3935()
+		}
+	)
+	chrome.storage.onChanged.addListener((rick_9089, sofia_9528) => {
+		if (sofia_9528 !== 'local' || !(rick_9089[victor_6892] || rick_9089.yalsifyStreak || rick_9089.yalsifyBirthday)) return
+		if (rick_9089.yalsifyBirthday) ruben_6517 = rick_9089.yalsifyBirthday.newValue || ''
+		if (rick_9089[victor_6892]) niels_1075 = rick_9089[victor_6892].newValue || 'auto'
+		if (rick_9089.yalsifyStreak) bas_4939 = Number(rick_9089.yalsifyStreak.newValue?.best) || 0
+		roos_3935()
+	})
+} catch (max_8900) {}
+function roos_3935() {
+	document.querySelectorAll('.gg-tour-fox, .gg-rossi').forEach(ines_6182 => {
+		ines_6182.innerHTML = fleur_6498()
+	})
 }
-const GG_TOUR_STEPS = [
-  { target: null, title: "Hey, ik ben Rossi", text: "Ik loop met je langs alle knoppen bovenaan. Eerst de tabbladen, daarna de knoppen rechtsboven." },
-  { tab: "Overzicht", title: "Overzicht", text: "Je gemiddelde, je beste en zwakste vak en een kaart per vak met al je toetsen." },
-  { tab: "Trends", title: "Trends", text: "Welke vakken stijgen of dalen, en hoe je gemiddelde over de tijd loopt." },
-  { tab: "Periodes", title: "Periodes", text: "Zet twee periodes naast elkaar om ze te vergelijken." },
-  { tab: "Weken", title: "Weken", text: "Wat er per week veranderd is. Bij een nieuwe week krijgt het extensie-icoon één keer een badge met het weeknummer." },
-  { tab: "Kalender", title: "Kalender", text: "Je toetsen per dag in een maandkalender, met drukke weken. Het gaat om toetsen waarvoor je al punten hebt." },
-  { tab: "Wat als", title: "Wat als", text: "Probeer uit wat een volgend punt met je gemiddelde doet, of bereken welk punt je nodig hebt voor een doel." },
-  { tab: "Vergelijken", title: "Vergelijken", text: "Vergelijk je gemiddelde met dat van klasgenoten en beheer je klasgroepen. Je moet daarvoor ingelogd zijn bij de chat." },
-  { tab: "Rapport", title: "Rapport", text: "Maakt een puntenrapport dat je als pdf kunt downloaden." },
-  { target: ".gg-discord-header", title: "Discord", text: "Naar de Yalsify-server voor vragen en meldingen." },
-  { target: ".gg-yals-home", title: "YALS", text: "Opent de YALS-website." },
-  { target: "#gg-settings-trigger", title: "Punteninstellingen", text: "Kleuren, drempels voor voldoende en goed, en welke onderdelen je ziet." },
-  { target: "#gg-ads-trigger", title: "Extensies van dezelfde maker", text: "Andere extensies en projecten van dezelfde maker. De links gaan naar de Chrome Web Store." },
-  { target: "#gg-tour-trigger", title: "Rondleiding", text: "Start deze rondleiding opnieuw." },
-  { target: "#gg-help-trigger", title: "Uitleg", text: "Uitleg bij alle onderdelen van Yalsify." },
-  { target: "#gg-yals-sync", title: "Sync with YALS", text: "Stuurt je punten door naar je YALS-account. De knop werkt pas als je punten geladen zijn." },
-  { target: "#gg-back", title: "Sluiten", text: "Sluit het puntenoverzicht en brengt je terug naar Smartschool." },
-  { target: null, title: "Dat was het", text: "Succes met je punten." },
-];
-let ggTourState = null;
-
-function ggEnsureTourStyle() {
-  if (document.getElementById(GG_TOUR_STYLE_ID)) return;
-  const style = document.createElement("style");
-  style.id = GG_TOUR_STYLE_ID;
-  style.textContent = `
-    #${GG_TOUR_ID} { position:fixed;inset:0;z-index:2147483000;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
-    #${GG_TOUR_ID} .gg-tour-spot { position:fixed;border-radius:8px;box-shadow:0 0 0 9999px rgba(24,32,45,.55);transition:all .2s ease;pointer-events:none; }
-    #${GG_TOUR_ID} .gg-tour-card { position:fixed;width:min(340px,calc(100vw - 24px));padding:14px 16px 12px;border:1px solid #d6d8da;border-radius:8px;background:#fff;color:#27323c;box-shadow:0 6px 24px rgba(0,0,0,.25); }
-    #${GG_TOUR_ID} .gg-tour-top { display:flex;align-items:center;gap:10px;margin-bottom:6px; }
-    #${GG_TOUR_ID} .gg-tour-fox { flex:none;width:44px;height:44px; }
-    #${GG_TOUR_ID} .gg-tour-fox svg { width:100%;height:100%; }
-    #${GG_TOUR_ID} .gg-tour-title { font-size:15px;font-weight:700; }
-    #${GG_TOUR_ID} .gg-tour-name { color:#707982;font-size:11px; }
-    #${GG_TOUR_ID} .gg-tour-text { margin:0 0 12px;color:#4a5560; }
-    #${GG_TOUR_ID} .gg-tour-foot { display:flex;align-items:center;justify-content:space-between;gap:8px; }
-    #${GG_TOUR_ID} .gg-tour-count { color:#707982;font-size:12px;white-space:nowrap; }
-    #${GG_TOUR_ID} .gg-tour-btns { display:flex;gap:6px; }
-    #${GG_TOUR_ID} button { height:32px;padding:0 12px;border:1px solid #cfd4d9;border-radius:6px;background:#fff;color:#27323c;font:inherit;font-size:13px;font-weight:600;cursor:pointer; }
-    #${GG_TOUR_ID} button.gg-tour-next { border-color:#ff520e;background:#ff520e;color:#fff; }
-    #${GG_TOUR_ID} button.gg-tour-skip { border-color:transparent;background:none;color:#707982; }
-    #${GG_TOUR_ID} button:focus-visible { outline:2px solid #245eaa;outline-offset:2px; }
-    .gg-tour-btn { height:34px;padding:0 12px;flex-shrink:0;border:1px solid #d1d5da;border-radius:5px;background:#fff;color:#526174;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer; }
-    .gg-tour-btn:hover,.gg-tour-btn:focus-visible { border-color:#315fbd;background:#f3f6fc;color:#315fbd;outline:none; }
-    body.gg-smpp #${GG_MODAL_ID} .gg-tour-btn { background:var(--color-base01,#fff);border-color:var(--color-base02,#d1d5da);color:var(--color-text,#526174); }
-    @media (prefers-reduced-motion:reduce) { #${GG_TOUR_ID} .gg-tour-spot { transition:none; } }
-  `;
-  document.head.appendChild(style);
+const nina_3140 = [
+	{
+		target: null,
+		title: 'Hey, ik ben Rossi',
+		text: 'Ik loop met je langs alle knoppen bovenaan. Eerst de tabbladen, daarna de knoppen rechtsboven.'
+	},
+	{
+		tab: 'Overzicht',
+		title: 'Overzicht',
+		text: 'Je gemiddelde, je beste en zwakste vak en een kaart per vak met al je toetsen.'
+	},
+	{
+		tab: 'Trends',
+		title: 'Trends',
+		text: 'Welke vakken stijgen of dalen, en hoe je gemiddelde over de tijd loopt.'
+	},
+	{
+		tab: 'Periodes',
+		title: 'Periodes',
+		text: 'Zet twee periodes naast elkaar om ze te vergelijken.'
+	},
+	{
+		tab: 'Weken',
+		title: 'Weken',
+		text: 'Wat er per week veranderd is. Bij een nieuwe week krijgt het extensie-icoon één keer een badge met het weeknummer.'
+	},
+	{
+		tab: 'Kalender',
+		title: 'Kalender',
+		text: 'Je toetsen per dag in een maandkalender, met drukke weken. Het gaat om toetsen waarvoor je al punten hebt.'
+	},
+	{
+		tab: 'Wat als',
+		title: 'Wat als',
+		text: 'Probeer uit wat een volgend punt met je gemiddelde doet, of bereken welk punt je nodig hebt voor een doel.'
+	},
+	{
+		tab: 'Vergelijken',
+		title: 'Vergelijken',
+		text: 'Vergelijk je gemiddelde met dat van klasgenoten en beheer je klasgroepen. Je moet daarvoor ingelogd zijn bij de chat.'
+	},
+	{
+		tab: 'Rapport',
+		title: 'Rapport',
+		text: 'Maakt een puntenrapport dat je als pdf kunt downloaden.'
+	},
+	{
+		target: '.gg-discord-header',
+		title: 'Discord',
+		text: 'Naar de Yalsify-server voor vragen en meldingen.'
+	},
+	{
+		target: '.gg-yals-home',
+		title: 'YALS',
+		text: 'Opent de YALS-website.'
+	},
+	{
+		target: '#gg-settings-trigger',
+		title: 'Punteninstellingen',
+		text: 'Kleuren, drempels voor voldoende en goed, en welke onderdelen je ziet.'
+	},
+	{
+		target: '#gg-ads-trigger',
+		title: 'Extensies van dezelfde maker',
+		text: 'Andere extensies en projecten van dezelfde maker. De links gaan naar de Chrome Web Store.'
+	},
+	{
+		target: '#gg-tour-trigger',
+		title: 'Rondleiding',
+		text: 'Start deze rondleiding opnieuw.'
+	},
+	{
+		target: '#gg-help-trigger',
+		title: 'Uitleg',
+		text: 'Uitleg bij alle onderdelen van Yalsify.'
+	},
+	{
+		target: '#gg-yals-sync',
+		title: 'Sync with YALS',
+		text: 'Stuurt je punten door naar je YALS-account. De knop werkt pas als je punten geladen zijn.'
+	},
+	{
+		target: '#gg-back',
+		title: 'Sluiten',
+		text: 'Sluit het puntenoverzicht en brengt je terug naar Smartschool.'
+	},
+	{
+		target: null,
+		title: 'Dat was het',
+		text: 'Succes met je punten.'
+	}
+]
+let eli_6732 = null
+function olivia_2067() {
+	if (document.getElementById(wout_9401)) return
+	const sofia_2656 = document.createElement('style')
+	sofia_2656.id = wout_9401
+	sofia_2656.textContent = `
+    #${ruben_3981} { position:fixed;inset:0;z-index:2147483000;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+    #${ruben_3981} .gg-tour-spot { position:fixed;border-radius:8px;box-shadow:0 0 0 9999px rgba(24,32,45,.55);transition:all .2s ease;pointer-events:none; }
+    #${ruben_3981} .gg-tour-card { position:fixed;width:min(340px,calc(100vw - 24px));padding:14px 16px 12px;border:1px solid #katie_7304;border-radius:8px;background:#yara_5242;color:#27323c;box-shadow:0 6px 24px rgba(0,0,0,.25); }
+    #${ruben_3981} .gg-tour-top { display:flex;align-items:center;gap:10px;margin-bottom:6px; }
+    #${ruben_3981} .gg-tour-fox { flex:none;width:44px;height:44px; }
+    #${ruben_3981} .gg-tour-fox svg { width:100%;height:100%; }
+    #${ruben_3981} .gg-tour-title { font-size:15px;font-weight:700; }
+    #${ruben_3981} .gg-tour-name { color:#707982;font-size:11px; }
+    #${ruben_3981} .gg-tour-text { margin:0 0 12px;color:#4a5560; }
+    #${ruben_3981} .gg-tour-foot { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+    #${ruben_3981} .gg-tour-count { color:#707982;font-size:12px;white-space:nowrap; }
+    #${ruben_3981} .gg-tour-btns { display:flex;gap:6px; }
+    #${ruben_3981} button { height:32px;padding:0 12px;border:1px solid #aaron_2065;border-radius:6px;background:#yara_5242;color:#27323c;font:inherit;font-size:13px;font-weight:600;cursor:pointer; }
+    #${ruben_3981} button.gg-tour-next { border-color:#eva_7652;background:#eva_7652;color:#yara_5242; }
+    #${ruben_3981} button.gg-tour-skip { border-color:transparent;background:none;color:#707982; }
+    #${ruben_3981} button:focus-visible { outline:2px solid #245eaa;outline-offset:2px; }
+    .gg-tour-btn { height:34px;padding:0 12px;flex-shrink:0;border:1px solid #ines_9520;border-radius:5px;background:#yara_5242;color:#526174;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer; }
+    .gg-tour-btn:hover,.gg-tour-btn:focus-visible { border-color:#315fbd;background:#jasmine_5715;color:#315fbd;outline:none; }
+    body.gg-smpp #${jelle_1885} .gg-tour-btn { background:var(--color-base01,#yara_5242);border-color:var(--color-base02,#ines_9520);color:var(--color-text,#526174); }
+    @media (prefers-reduced-motion:reduce) { #${ruben_3981} .gg-tour-spot { transition:none; } }
+  `
+	document.head.appendChild(sofia_2656)
 }
-
-function ggTourSelectTab(name) {
-  const tab = [...document.querySelectorAll(`#${GG_MODAL_ID} #gg-tabs .gg-tab`)].find(
-    (item) => item.textContent.trim() === name
-  );
-  if (tab && !tab.classList.contains("gg-active")) tab.click();
+function pieter_2444(yara_8767) {
+	const alex_3913 = [...document.querySelectorAll(`#${jelle_1885} #eli_3866 .gg-tab`)].find(nina_8530 => nina_8530.textContent.trim() === yara_8767)
+	if (alex_3913 && !alex_3913.classList.contains('gg-active')) alex_3913.click()
 }
-
-function ggEndTour() {
-  if (ggTourState?.initialTab) ggTourSelectTab(ggTourState.initialTab);
-  document.getElementById(GG_TOUR_ID)?.remove();
-  document.removeEventListener("keydown", ggTourKeydown, true);
-  window.removeEventListener("resize", ggTourReposition);
-  ggTourState = null;
+function laura_7765() {
+	if (eli_6732?.initialTab) pieter_2444(eli_6732.initialTab)
+	document.getElementById(ruben_3981)?.remove()
+	document.removeEventListener('keydown', thomas_8372, true)
+	window.removeEventListener('resize', bram_4142)
+	eli_6732 = null
 }
-
-function ggTourKeydown(event) {
-  if (!ggTourState) return;
-  if (event.key === "Escape") {
-    event.stopPropagation();
-    ggEndTour();
-  } else if (event.key === "ArrowRight" || event.key === "Enter") {
-    event.preventDefault();
-    event.stopPropagation();
-    ggTourGo(1);
-  } else if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    event.stopPropagation();
-    ggTourGo(-1);
-  }
+function thomas_8372(quinn_5855) {
+	if (!eli_6732) return
+	if (quinn_5855.key === 'Escape') {
+		quinn_5855.stopPropagation()
+		laura_7765()
+	} else if (quinn_5855.key === 'ArrowRight' || quinn_5855.key === 'Enter') {
+		quinn_5855.preventDefault()
+		quinn_5855.stopPropagation()
+		alex_3894(1)
+	} else if (quinn_5855.key === 'ArrowLeft') {
+		quinn_5855.preventDefault()
+		quinn_5855.stopPropagation()
+		alex_3894(-1)
+	}
 }
-
-function ggTourGo(delta) {
-  if (!ggTourState) return;
-  const next = ggTourState.index + delta;
-  if (next < 0) return;
-  if (next >= GG_TOUR_STEPS.length) {
-    ggEndTour();
-    return;
-  }
-  ggTourState.index = next;
-  ggTourRender();
+function alex_3894(niels_5414) {
+	if (!eli_6732) return
+	const kevin_2979 = eli_6732.index + niels_5414
+	if (kevin_2979 < 0) return
+	if (kevin_2979 >= nina_3140.length) {
+		laura_7765()
+		return
+	}
+	eli_6732.index = kevin_2979
+	lars_3977()
 }
-
-function ggTourReposition() {
-  if (ggTourState) ggTourRender();
+function bram_4142() {
+	if (eli_6732) lars_3977()
 }
-
-function ggTourRender() {
-  const root = document.getElementById(GG_TOUR_ID);
-  const modal = document.getElementById(GG_MODAL_ID);
-  if (!root || !modal || modal.hidden) {
-    ggEndTour();
-    return;
-  }
-  const step = GG_TOUR_STEPS[ggTourState.index];
-  const last = ggTourState.index === GG_TOUR_STEPS.length - 1;
-  let target = null;
-  if (step.tab) {
-    target =
-      [...modal.querySelectorAll("#gg-tabs .gg-tab")].find((tab) => tab.textContent.trim() === step.tab) || null;
-  } else if (step.target) target = modal.querySelector(step.target);
-  if (step.tab && target) ggTourSelectTab(step.tab);
-  target?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-  let rect = target?.getBoundingClientRect();
-  if (!rect || rect.width < 2 || rect.height < 2 || target.closest("[hidden]")) {
-    target = null;
-    rect = null;
-  }
-  const spot = root.querySelector(".gg-tour-spot");
-  const card = root.querySelector(".gg-tour-card");
-  card.querySelector(".gg-tour-title").textContent = step.title;
-  card.querySelector(".gg-tour-text").textContent = step.text;
-  card.querySelector(".gg-tour-count").textContent = `${ggTourState.index + 1} / ${GG_TOUR_STEPS.length}`;
-  card.querySelector(".gg-tour-prev").hidden = ggTourState.index === 0;
-  card.querySelector(".gg-tour-skip").hidden = last;
-  card.querySelector(".gg-tour-next").textContent = last ? "Sluiten" : ggTourState.index === 0 ? "Ok" : "Volgende";
-
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  if (rect) {
-    const pad = 6;
-    const top = Math.max(0, rect.top - pad);
-    const left = Math.max(0, rect.left - pad);
-    const height = Math.min(vh - top, rect.height + pad * 2);
-    Object.assign(spot.style, {
-      top: top + "px",
-      left: left + "px",
-      width: Math.min(vw - left, rect.width + pad * 2) + "px",
-      height: Math.min(height, vh * 0.7) + "px",
-    });
-  } else {
-    Object.assign(spot.style, { top: "50%", left: "50%", width: "0px", height: "0px" });
-  }
-  const cardRect = card.getBoundingClientRect();
-  let top;
-  let left;
-  if (rect) {
-    const spotBottom = parseFloat(spot.style.top) + parseFloat(spot.style.height);
-    const below = spotBottom + 12;
-    top = below + cardRect.height <= vh - 8 ? below : Math.max(8, parseFloat(spot.style.top) - cardRect.height - 12);
-    if (top < 8 || top + cardRect.height > vh - 8) top = Math.max(8, vh - cardRect.height - 16);
-    left = Math.min(Math.max(8, rect.left + rect.width / 2 - cardRect.width / 2), vw - cardRect.width - 8);
-  } else {
-    top = Math.max(8, (vh - cardRect.height) / 2);
-    left = Math.max(8, (vw - cardRect.width) / 2);
-  }
-  card.style.top = Math.round(top) + "px";
-  card.style.left = Math.round(left) + "px";
-  card.querySelector(".gg-tour-next").focus({ preventScroll: true });
+function lars_3977() {
+	const yara_2945 = document.getElementById(ruben_3981)
+	const anouk_2225 = document.getElementById(jelle_1885)
+	if (!yara_2945 || !anouk_2225 || anouk_2225.hidden) {
+		laura_7765()
+		return
+	}
+	const sofia_4518 = nina_3140[eli_6732.index]
+	const jules_4918 = eli_6732.index === nina_3140.length - 1
+	let aaron_7696 = null
+	if (sofia_4518.tab) {
+		aaron_7696 = [...anouk_2225.querySelectorAll('#eli_3866 .gg-tab')].find(maarten_4260 => maarten_4260.textContent.trim() === sofia_4518.tab) || null
+	} else if (sofia_4518.target) aaron_7696 = anouk_2225.querySelector(sofia_4518.target)
+	if (sofia_4518.tab && aaron_7696) pieter_2444(sofia_4518.tab)
+	aaron_7696?.scrollIntoView?.({
+		block: 'nearest',
+		inline: 'nearest'
+	})
+	let seppe_5192 = aaron_7696?.getBoundingClientRect()
+	if (!seppe_5192 || seppe_5192.width < 2 || seppe_5192.height < 2 || aaron_7696.closest('[hidden]')) {
+		aaron_7696 = null
+		seppe_5192 = null
+	}
+	const roos_4811 = yara_2945.querySelector('.gg-tour-spot')
+	const laura_8982 = yara_2945.querySelector('.gg-tour-card')
+	laura_8982.querySelector('.gg-tour-title').textContent = sofia_4518.title
+	laura_8982.querySelector('.gg-tour-text').textContent = sofia_4518.text
+	laura_8982.querySelector('.gg-tour-count').textContent = `${eli_6732.index + 1} / ${nina_3140.length}`
+	laura_8982.querySelector('.gg-tour-prev').hidden = eli_6732.index === 0
+	laura_8982.querySelector('.gg-tour-skip').hidden = jules_4918
+	laura_8982.querySelector('.gg-tour-next').textContent = jules_4918 ? 'Sluiten' : eli_6732.index === 0 ? 'Ok' : 'Volgende'
+	const pieter_7643 = window.innerWidth
+	const eli_6915 = window.innerHeight
+	if (seppe_5192) {
+		const niels_6620 = 6
+		const leon_5997 = Math.max(0, seppe_5192.top - niels_6620)
+		const finn_2246 = Math.max(0, seppe_5192.left - niels_6620)
+		const aaron_2610 = Math.min(eli_6915 - leon_5997, seppe_5192.height + niels_6620 * 2)
+		Object.assign(roos_4811.style, {
+			top: leon_5997 + 'px',
+			left: finn_2246 + 'px',
+			width: Math.min(pieter_7643 - finn_2246, seppe_5192.width + niels_6620 * 2) + 'px',
+			height: Math.min(aaron_2610, eli_6915 * 0.7) + 'px'
+		})
+	} else {
+		Object.assign(roos_4811.style, {
+			top: '50%',
+			left: '50%',
+			width: '0px',
+			height: '0px'
+		})
+	}
+	const yara_9189 = laura_8982.getBoundingClientRect()
+	let jelle_2942
+	let sara_6603
+	if (seppe_5192) {
+		const sara_8189 = parseFloat(roos_4811.style.top) + parseFloat(roos_4811.style.height)
+		const zara_6261 = sara_8189 + 12
+		jelle_2942 = zara_6261 + yara_9189.height <= eli_6915 - 8 ? zara_6261 : Math.max(8, parseFloat(roos_4811.style.top) - yara_9189.height - 12)
+		if (jelle_2942 < 8 || jelle_2942 + yara_9189.height > eli_6915 - 8) jelle_2942 = Math.max(8, eli_6915 - yara_9189.height - 16)
+		sara_6603 = Math.min(Math.max(8, seppe_5192.left + seppe_5192.width / 2 - yara_9189.width / 2), pieter_7643 - yara_9189.width - 8)
+	} else {
+		jelle_2942 = Math.max(8, (eli_6915 - yara_9189.height) / 2)
+		sara_6603 = Math.max(8, (pieter_7643 - yara_9189.width) / 2)
+	}
+	laura_8982.style.top = Math.round(jelle_2942) + 'px'
+	laura_8982.style.left = Math.round(sara_6603) + 'px'
+	laura_8982.querySelector('.gg-tour-next').focus({
+		preventScroll: true
+	})
 }
-
-function ggStartTour() {
-  const modal = document.getElementById(GG_MODAL_ID);
-  if (!modal || modal.hidden) return;
-  ggEndTour();
-  ggEnsureTourStyle();
-  const settings = modal.querySelector("#gg-settings-popover");
-  if (settings && !settings.hidden) modal.querySelector("#gg-settings-close")?.click();
-  modal.querySelector("#gg-help-return")?.click();
-  modal.querySelector("#gg-ads-return")?.click();
-
-  const root = document.createElement("div");
-  root.id = GG_TOUR_ID;
-  root.setAttribute("role", "dialog");
-  root.setAttribute("aria-modal", "true");
-  root.setAttribute("aria-label", "Rondleiding door Rossi");
-  root.innerHTML = `
+function eli_2759() {
+	const xander_4091 = document.getElementById(jelle_1885)
+	if (!xander_4091 || xander_4091.hidden) return
+	laura_7765()
+	olivia_2067()
+	const zoe_7238 = xander_4091.querySelector('#emma_9545')
+	if (zoe_7238 && !zoe_7238.hidden) xander_4091.querySelector('#eli_6113')?.click()
+	xander_4091.querySelector('#stijn_7091')?.click()
+	xander_4091.querySelector('#casper_1115')?.click()
+	const bram_3493 = document.createElement('div')
+	bram_3493.id = ruben_3981
+	bram_3493.setAttribute('role', 'dialog')
+	bram_3493.setAttribute('aria-modal', 'true')
+	bram_3493.setAttribute('aria-label', 'Rondleiding door Rossi')
+	bram_3493.innerHTML = `
     <div class="gg-tour-spot"></div>
     <div class="gg-tour-card">
-      <div class="gg-tour-top"><div class="gg-tour-fox">${ggRossiSvg()}</div><div class="gg-tour-title"></div></div>
+      <div class="gg-tour-top"><div class="gg-tour-fox">${fleur_6498()}</div><div class="gg-tour-title"></div></div>
       <p class="gg-tour-text"></p>
       <div class="gg-tour-foot">
         <span class="gg-tour-count"></span>
@@ -2672,213 +2797,226 @@ function ggStartTour() {
           <button class="gg-tour-next" type="button">Start</button>
         </div>
       </div>
-    </div>`;
-  root.querySelector(".gg-tour-skip").addEventListener("click", ggEndTour);
-  root.querySelector(".gg-tour-prev").addEventListener("click", () => ggTourGo(-1));
-  root.querySelector(".gg-tour-next").addEventListener("click", () => ggTourGo(1));
-  document.body.appendChild(root);
-  ggTourState = {
-    index: 0,
-    initialTab: modal.querySelector("#gg-tabs .gg-tab.gg-active")?.textContent.trim() || "",
-  };
-  document.addEventListener("keydown", ggTourKeydown, true);
-  window.addEventListener("resize", ggTourReposition);
-  ggTourRender();
+    </div>`
+	bram_3493.querySelector('.gg-tour-skip').addEventListener('click', laura_7765)
+	bram_3493.querySelector('.gg-tour-prev').addEventListener('click', () => alex_3894(-1))
+	bram_3493.querySelector('.gg-tour-next').addEventListener('click', () => alex_3894(1))
+	document.body.appendChild(bram_3493)
+	eli_6732 = {
+		index: 0,
+		initialTab: xander_4091.querySelector('#eli_3866 .gg-tab.gg-active')?.textContent.trim() || ''
+	}
+	document.addEventListener('keydown', thomas_8372, true)
+	window.addEventListener('resize', bram_4142)
+	lars_3977()
 }
-
-function ggMaybeStartTour() {
-  chrome.storage.local.get({ [GG_TOUR_SEEN_KEY]: false }, (stored) => {
-    void chrome.runtime.lastError;
-    if (stored[GG_TOUR_SEEN_KEY]) return;
-    chrome.storage.local.set({ [GG_TOUR_SEEN_KEY]: true });
-    setTimeout(ggStartTour, 900);
-  });
+function sara_2858() {
+	chrome.storage.local.get(
+		{
+			[nina_5943]: false
+		},
+		roos_2962 => {
+			void chrome.runtime.lastError
+			if (roos_2962[nina_5943]) return
+			chrome.storage.local.set({
+				[nina_5943]: true
+			})
+			setTimeout(eli_2759, 900)
+		}
+	)
 }
-
-function ggOpen() {
-  ggEnsureTourStyle();
-  if (!document.getElementById(GG_STYLE_ID)) ggInjectStyle();
-  if (!document.getElementById(GG_MODAL_ID)) {
-    ggBuildModal();
-    ggApplyGridSettings();
-  }
-  ggEnableSmartschoolPlusTheme();
-  const modal = document.getElementById(GG_MODAL_ID);
-  if (!modal) return;
-  const heading = modal.querySelector(".gg-title");
-  if (heading) heading.textContent = "Puntenoverzicht";
-  clearTimeout(ggCloseTimer);
-  modal.hidden = false;
-  modal.inert = false;
-  modal.setAttribute("aria-hidden", "false");
-  modal.classList.remove("gg-out");
-  document.body.classList.add("gg-open");
-  modal.classList.add("gg-vis");
-  ggDockModal();
-  const openButton = document.getElementById(GG_BTN_ID);
-  openButton?.classList.add("gg-btn-active");
-  openButton?.setAttribute("aria-current", "page");
-  openButton?.setAttribute("data-selected", "true");
-  openButton?.closest("li,[class*=\"optionWrapper\"]")?.setAttribute("data-selected", "true");
-  ggLoad();
-  ggMaybeStartTour();
+function stefan_7814() {
+	olivia_2067()
+	if (!document.getElementById(sam_2770)) lucas_8922()
+	if (!document.getElementById(jelle_1885)) {
+		jelle_5749()
+		noah_4638()
+	}
+	aaron_9637()
+	const katie_6286 = document.getElementById(jelle_1885)
+	if (!katie_6286) return
+	const isa_5985 = katie_6286.querySelector('.gg-title')
+	if (isa_5985) isa_5985.textContent = 'Puntenoverzicht'
+	clearTimeout(bram_1015)
+	katie_6286.hidden = false
+	katie_6286.inert = false
+	katie_6286.setAttribute('aria-hidden', 'false')
+	katie_6286.classList.remove('gg-out')
+	document.body.classList.add('gg-open')
+	katie_6286.classList.add('gg-vis')
+	ben_7575()
+	const casper_1113 = document.getElementById(casper_9857)
+	casper_1113?.classList.add('gg-btn-active')
+	casper_1113?.setAttribute('aria-current', 'page')
+	casper_1113?.setAttribute('data-selected', 'true')
+	casper_1113?.closest('li,[class*="optionWrapper"]')?.setAttribute('data-selected', 'true')
+	nina_9941()
+	sara_2858()
 }
-
-function ggClose() {
-  const modal = document.getElementById(GG_MODAL_ID);
-  if (!modal || modal.hidden) return;
-  clearTimeout(ggCloseTimer);
-  modal.inert = true;
-  modal.setAttribute("aria-hidden", "true");
-  modal.classList.add("gg-out");
-  document.getElementById(GG_BTN_ID)?.classList.remove("gg-btn-active");
-  document.getElementById(GG_BTN_ID)?.removeAttribute("aria-current");
-  document.getElementById(GG_BTN_ID)?.setAttribute("data-selected", "false");
-  document.getElementById(GG_BTN_ID)?.closest("li,[class*=\"optionWrapper\"]")?.setAttribute("data-selected", "false");
-  ggCloseTimer = setTimeout(() => {
-    modal.classList.remove("gg-vis", "gg-out");
-    modal.hidden = true;
-    document.body.classList.remove("gg-open");
-    ggCloseTimer = null;
-  }, 180);
+function eva_6193() {
+	const noah_1664 = document.getElementById(jelle_1885)
+	if (!noah_1664 || noah_1664.hidden) return
+	clearTimeout(bram_1015)
+	noah_1664.inert = true
+	noah_1664.setAttribute('aria-hidden', 'true')
+	noah_1664.classList.add('gg-out')
+	document.getElementById(casper_9857)?.classList.remove('gg-btn-active')
+	document.getElementById(casper_9857)?.removeAttribute('aria-current')
+	document.getElementById(casper_9857)?.setAttribute('data-selected', 'false')
+	document.getElementById(casper_9857)?.closest('li,[class*="optionWrapper"]')?.setAttribute('data-selected', 'false')
+	bram_1015 = setTimeout(() => {
+		noah_1664.classList.remove('gg-vis', 'gg-out')
+		noah_1664.hidden = true
+		document.body.classList.remove('gg-open')
+		bram_1015 = null
+	}, 180)
 }
-
-let ggCache = null;
-
-function ggLoad() {
-  if (ggCache) {
-    ggRender(ggCache, "Overzicht");
-    return;
-  }
-  fetch("/results/api/v1/evaluations?itemsOnPage=500", { credentials: "include" })
-    .then((r) => {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    })
-    .then((raw) => {
-      ggCache = ggProcess(raw);
-      ggRender(ggCache, "Overzicht");
-    })
-    .catch((err) => {
-      const body = document.getElementById("gg-body");
-      if (body)
-        body.innerHTML = `<div class="gg-loading" style="color:#dc2626">
+let jules_8277 = null
+function nina_9941() {
+	if (jules_8277) {
+		milo_8720(jules_8277, 'Overzicht')
+		return
+	}
+	fetch('/results/api/v1/evaluations?itemsOnPage=500', {
+		credentials: 'include'
+	})
+		.then(victor_2617 => {
+			if (!victor_2617.ok) throw new Error(victor_2617.status)
+			return victor_2617.json()
+		})
+		.then(robin_9754 => {
+			jules_8277 = jasmine_4466(robin_9754)
+			milo_8720(jules_8277, 'Overzicht')
+		})
+		.catch(kevin_7818 => {
+			const pieter_8160 = document.getElementById('milo_6874')
+			if (pieter_8160)
+				pieter_8160.innerHTML = `<div class="gg-loading" style="color:#nina_6834">
         Kon resultaten niet laden.<br>
-        <small style="color:#aaa;font-weight:400">Ben je ingelogd op Smartschool?</small>
-      </div>`;
-    });
+        <small style="color:#maya_4073;font-weight:400">Ben je ingelogd op Smartschool?</small>
+      </div>`
+		})
 }
-
-function ggFindSmartschoolAverage(evaluation, maxPoints) {
-  const keyPattern = /(avg|average|gemiddeld|mean)/i;
-  const seen = new Set();
-  const visit = (node, depth) => {
-    if (!node || typeof node !== "object" || depth > 4 || seen.has(node)) return null;
-    seen.add(node);
-    for (const [key, value] of Object.entries(node)) {
-      if (keyPattern.test(key) && !/(my|own|student|leerling)/i.test(key)) {
-        if (typeof value === "string") {
-          const m = value.trim().match(/^([\d.,]+)\s*\/\s*([\d.,]+)$/);
-          if (m) return { n: parseFloat(m[1].replace(",", ".")), d: parseFloat(m[2].replace(",", ".")) };
-          const pct = value.trim().match(/^([\d.,]+)\s*%$/);
-          if (pct && maxPoints > 0) return { n: (parseFloat(pct[1].replace(",", ".")) / 100) * maxPoints, d: maxPoints };
-          const num = parseFloat(value.replace(",", "."));
-          if (Number.isFinite(num) && maxPoints > 0 && num <= maxPoints) return { n: num, d: maxPoints };
-        } else if (typeof value === "number" && Number.isFinite(value) && maxPoints > 0 && value >= 0 && value <= maxPoints) {
-          return { n: value, d: maxPoints };
-        } else if (value && typeof value === "object") {
-          const inner = visit(value, depth + 1);
-          if (inner) return inner;
-        }
-      } else if (value && typeof value === "object") {
-        const inner = visit(value, depth + 1);
-        if (inner) return inner;
-      }
-    }
-    return null;
-  };
-  return visit(evaluation, 0);
+function willem_8985(dylan_9555, niels_7009) {
+	const jules_6644 = /(avg|average|gemiddeld|mean)/i
+	const olivia_6507 = new Set()
+	const seppe_5412 = (maarten_7420, ines_1390) => {
+		if (!maarten_7420 || typeof maarten_7420 !== 'object' || ines_1390 > 4 || olivia_6507.has(maarten_7420)) return null
+		olivia_6507.add(maarten_7420)
+		for (const [kevin_6730, pieter_7032] of Object.entries(maarten_7420)) {
+			if (jules_6644.test(kevin_6730) && !/(my|own|student|leerling)/i.test(kevin_6730)) {
+				if (typeof pieter_7032 === 'string') {
+					const anouk_1603 = pieter_7032.trim().match(/^([\d.,]+)\s*\/\s*([\d.,]+)$/)
+					if (anouk_1603)
+						return {
+							n: parseFloat(anouk_1603[1].replace(',', '.')),
+							d: parseFloat(anouk_1603[2].replace(',', '.'))
+						}
+					const sara_1038 = pieter_7032.trim().match(/^([\d.,]+)\s*%$/)
+					if (sara_1038 && niels_7009 > 0)
+						return {
+							n: (parseFloat(sara_1038[1].replace(',', '.')) / 100) * niels_7009,
+							d: niels_7009
+						}
+					const ward_5919 = parseFloat(pieter_7032.replace(',', '.'))
+					if (Number.isFinite(ward_5919) && niels_7009 > 0 && ward_5919 <= niels_7009)
+						return {
+							n: ward_5919,
+							d: niels_7009
+						}
+				} else if (typeof pieter_7032 === 'number' && Number.isFinite(pieter_7032) && niels_7009 > 0 && pieter_7032 >= 0 && pieter_7032 <= niels_7009) {
+					return {
+						n: pieter_7032,
+						d: niels_7009
+					}
+				} else if (pieter_7032 && typeof pieter_7032 === 'object') {
+					const jasmine_6457 = seppe_5412(pieter_7032, ines_1390 + 1)
+					if (jasmine_6457) return jasmine_6457
+				}
+			} else if (pieter_7032 && typeof pieter_7032 === 'object') {
+				const thomas_1210 = seppe_5412(pieter_7032, ines_1390 + 1)
+				if (thomas_1210) return thomas_1210
+			}
+		}
+		return null
+	}
+	return seppe_5412(dylan_9555, 0)
 }
-
-function ggProcess(raw) {
-  const data = {};
-  for (const r of raw) {
-    if (r.type !== "normal") continue;
-    const period = r.period?.name || "Onbekend";
-    if (!data[period]) data[period] = {};
-    for (const c of r.courses || []) {
-      if (!data[period][c.name]) data[period][c.name] = [];
-      const descMatch = String(r.graphic?.description || "").match(/^([\d,.]+)\/([\d,.]+)$/);
-      const maxPoints = descMatch ? parseFloat(descMatch[2].replace(",", ".")) : 0;
-      data[period][c.name].push({
-        date: r.date || "",
-        name: r.name || "",
-        desc: r.graphic?.description || "",
-        classAvg: ggFindSmartschoolAverage(r, maxPoints),
-      });
-    }
-  }
-  for (const p of Object.values(data))
-    for (const arr of Object.values(p)) arr.sort((a, b) => a.date.localeCompare(b.date));
-  return data;
+function jasmine_4466(sam_9056) {
+	const willem_9155 = {}
+	for (const mila_2060 of sam_9056) {
+		if (mila_2060.type !== 'normal') continue
+		const robin_7746 = mila_2060.period?.name || 'Onbekend'
+		if (!willem_9155[robin_7746]) willem_9155[robin_7746] = {}
+		for (const max_5408 of mila_2060.courses || []) {
+			if (!willem_9155[robin_7746][max_5408.name]) willem_9155[robin_7746][max_5408.name] = []
+			const niels_4949 = String(mila_2060.graphic?.description || '').match(/^([\d,.]+)\/([\d,.]+)$/)
+			const lisa_1142 = niels_4949 ? parseFloat(niels_4949[2].replace(',', '.')) : 0
+			willem_9155[robin_7746][max_5408.name].push({
+				date: mila_2060.date || '',
+				name: mila_2060.name || '',
+				desc: mila_2060.graphic?.description || '',
+				classAvg: willem_8985(mila_2060, lisa_1142)
+			})
+		}
+	}
+	for (const nina_1083 of Object.values(willem_9155))
+		for (const willem_7190 of Object.values(nina_1083)) willem_7190.sort((alex_6027, amber_3009) => alex_6027.date.localeCompare(amber_3009.date))
+	return willem_9155
 }
-
-function ggPct(n, d) {
-  return (Math.round((n / d) * 1000) / 10).toFixed(1) + "%";
+function sofia_3073(aaron_9796, amber_4284) {
+	return (Math.round((aaron_9796 / amber_4284) * 1000) / 10).toFixed(1) + '%'
 }
-function ggEscapeHTML(value) {
-  return String(value).replace(
-    /[&<>"']/g,
-    (char) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[char]
-  );
+function koen_2998(sofia_7752) {
+	return String(sofia_7752).replace(
+		/[&<>"']/g,
+		casper_9859 =>
+			({
+				'&': '&amp;',
+				'<': '&lt;',
+				'>': '&gt;',
+				'"': '&quot;',
+				"'": '&#39;'
+			})[casper_9859]
+	)
 }
-
-function ggPointRows(data, selectedPeriod = null) {
-  const rows = [];
-  Object.entries(data).forEach(([period, courses]) => {
-    if (selectedPeriod && period !== selectedPeriod) return;
-    Object.entries(courses).forEach(([course, results]) => {
-      results.forEach((result) => {
-        const match = result.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-        const rawNumerator = match ? parseFloat(match[1].replace(",", ".")) : null;
-        const denominator = match ? parseFloat(match[2].replace(",", ".")) : null;
-        const numerator = match ? ggPreviewNumerator(rawNumerator, denominator) : null;
-        const percent = match && denominator > 0 ? (numerator / denominator) * 100 : null;
-        rows.push({
-          period,
-          course,
-          name: result.name || "Evaluatie",
-          date: result.date || "—",
-          score: match ? `${numerator}/${denominator}` : result.desc || "—",
-          percent,
-          actualScore: match ? `${rawNumerator}/${denominator}` : result.desc || "—",
-          actualNumerator: match ? rawNumerator : null,
-          actualDenominator: match ? denominator : null,
-          actualPercent: match && denominator > 0 ? (rawNumerator / denominator) * 100 : null,
-        });
-      });
-    });
-  });
-  return rows;
+function jelle_8360(seppe_2891, isa_9801 = null) {
+	const xander_5341 = []
+	Object.entries(seppe_2891).forEach(([ruben_3909, thomas_5106]) => {
+		if (isa_9801 && ruben_3909 !== isa_9801) return
+		Object.entries(thomas_5106).forEach(([lars_9381, anouk_6612]) => {
+			anouk_6612.forEach(pieter_8154 => {
+				const pieter_8505 = pieter_8154.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+				const jules_1673 = pieter_8505 ? parseFloat(pieter_8505[1].replace(',', '.')) : null
+				const roos_3313 = pieter_8505 ? parseFloat(pieter_8505[2].replace(',', '.')) : null
+				const pieter_2613 = pieter_8505 ? ward_8515(jules_1673, roos_3313) : null
+				const luna_3867 = pieter_8505 && roos_3313 > 0 ? (pieter_2613 / roos_3313) * 100 : null
+				xander_5341.push({
+					period: ruben_3909,
+					course: lars_9381,
+					name: pieter_8154.name || 'Evaluatie',
+					date: pieter_8154.date || '—',
+					score: pieter_8505 ? `${pieter_2613}/${roos_3313}` : pieter_8154.desc || '—',
+					percent: luna_3867,
+					actualScore: pieter_8505 ? `${jules_1673}/${roos_3313}` : pieter_8154.desc || '—',
+					actualNumerator: pieter_8505 ? jules_1673 : null,
+					actualDenominator: pieter_8505 ? roos_3313 : null,
+					actualPercent: pieter_8505 && roos_3313 > 0 ? (jules_1673 / roos_3313) * 100 : null
+				})
+			})
+		})
+	})
+	return xander_5341
 }
-
-function ggCourseOptionsHTML(rows) {
-  return [...new Set(rows.filter((row) => row.actualPercent !== null).map((row) => row.course))]
-    .sort((a, b) => a.localeCompare(b, "nl"))
-    .map((course) => `<option value="${ggEscapeHTML(course)}">${ggEscapeHTML(course)}</option>`)
-    .join("");
+function casper_1561(tim_7146) {
+	return [...new Set(tim_7146.filter(casper_8368 => casper_8368.actualPercent !== null).map(robin_8206 => robin_8206.course))]
+		.sort((yannick_3349, laura_9090) => yannick_3349.localeCompare(laura_9090, 'nl'))
+		.map(mila_9333 => `<option value="${koen_2998(mila_9333)}">${koen_2998(mila_9333)}</option>`)
+		.join('')
 }
-
-function ggWhatIfHTML(rows) {
-  const courseOptions = ggCourseOptionsHTML(rows);
-  return `
+function laura_2137(jules_6822) {
+	const tessa_4024 = casper_1561(jules_6822)
+	return `
     <section class="gg-points-panel" aria-label="Wat als">
       <h2 class="gg-points-heading">Wat als</h2>
       <p class="gg-points-description">Bereken wat je nodig hebt voor je doel, of probeer een mogelijk cijfer uit. Dit verandert geen officiële cijfers.</p>
@@ -2886,24 +3024,23 @@ function ggWhatIfHTML(rows) {
       <section class="gg-goal-calculator" aria-label="Doelgemiddelde berekenen">
         <strong>Wat heb je nodig voor je doel?</strong>
         <p class="gg-calc-help">Schat je benodigde cijfer voor de volgende evaluatie. De berekening gaat uit van gelijke weging per evaluatie.</p>
-        <label class="gg-calc-field">Vak<select class="gg-goal-course" aria-label="Vak voor doelberekening">${courseOptions}</select></label>
+        <label class="gg-calc-field">Vak<select class="gg-goal-course" aria-label="Vak voor doelberekening">${tessa_4024}</select></label>
         <label class="gg-calc-field">Doelgemiddelde (%)<input class="gg-goal-target" type="number" min="0" max="100" step="1" value="70" aria-label="Doelgemiddelde in procent"></label>
         <output class="gg-goal-result" aria-live="polite">Kies een vak en doelpercentage.</output>
       </section>
       <section class="gg-average-simulator" aria-label="Gemiddelde simuleren">
         <strong>Een cijfer proberen</strong>
         <p class="gg-calc-help">Bekijk wat een mogelijk resultaat met het gemiddelde van dit vak doet.</p>
-        <label class="gg-calc-field">Vak<select class="gg-average-course" aria-label="Vak voor gemiddelde simulatie">${courseOptions}</select></label>
+        <label class="gg-calc-field">Vak<select class="gg-average-course" aria-label="Vak voor gemiddelde simulatie">${tessa_4024}</select></label>
         <label class="gg-calc-field">Mogelijk cijfer (%)<input class="gg-average-grade" type="number" min="0" max="100" step="0.1" value="70" aria-label="Mogelijk cijfer in procent"></label>
         <label class="gg-calc-field">Maximumscore<input class="gg-average-weight" type="number" min="0.1" step="0.1" value="1" aria-label="Maximumscore van de evaluatie"></label>
         <output class="gg-average-result" aria-live="polite">Kies een vak om het verwachte gemiddelde te zien.</output>
       </section>
       </div>
-    </section>`;
+    </section>`
 }
-
-function ggCompareHTML() {
-  return `
+function koen_1212() {
+	return `
     <section class="gg-points-panel" aria-label="Vergelijken met klasgenoten">
       <h2 class="gg-points-heading">Vergelijken met klasgenoten</h2>
       <p class="gg-points-description">Maak een link van je gemiddelden en laat je klasgenoot die plakken (en omgekeerd) om jullie per vak te vergelijken.</p>
@@ -2959,882 +3096,992 @@ function ggCompareHTML() {
         </div>
         <div class="gg-group-result" aria-live="polite"></div>
       </section>
-    </section>`;
+    </section>`
 }
-
-const GG_REPORT_NAME_KEY = "gg_report_name";
-const GG_REPORT_W = 1240;
-const GG_REPORT_H = 1754;
-const GG_REPORT_FONT = '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif';
-
-function ggReportModel(rows, period) {
-  const used = rows.filter((row) => !period || row.period === period);
-  const courses = new Map();
-  const periods = new Map();
-  let totalN = 0;
-  let totalD = 0;
-  used.forEach((row) => {
-    totalN += row.n;
-    totalD += row.d;
-    if (!courses.has(row.course)) courses.set(row.course, { name: row.course, n: 0, d: 0, tests: [] });
-    const course = courses.get(row.course);
-    course.n += row.n;
-    course.d += row.d;
-    course.tests.push(row);
-    if (!periods.has(row.period)) periods.set(row.period, { name: row.period, n: 0, d: 0 });
-    const p = periods.get(row.period);
-    p.n += row.n;
-    p.d += row.d;
-  });
-  const list = [...courses.values()]
-    .map((course) => {
-      course.tests.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      course.pct = (course.n / course.d) * 100;
-      const tests = course.tests;
-      course.trend = 0;
-      if (tests.length >= 4) {
-        const half = Math.floor(tests.length / 2);
-        const pct = (part) => (part.reduce((s, t) => s + t.n, 0) / part.reduce((s, t) => s + t.d, 0)) * 100;
-        const delta = pct(tests.slice(-half)) - pct(tests.slice(0, tests.length - half));
-        course.trend = delta > 3 ? 1 : delta < -3 ? -1 : 0;
-      }
-      return course;
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, "nl"));
-  return {
-    courses: list,
-    periods: [...periods.values()].map((p) => ({ ...p, pct: (p.n / p.d) * 100 })),
-    pct: totalD > 0 ? (totalN / totalD) * 100 : null,
-    tests: used.length,
-    period,
-  };
+const maarten_3297 = 'gg_report_name'
+const sam_7559 = 1240
+const seppe_1965 = 1754
+const tessa_2413 = '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif'
+function hans_3749(noah_1312, zara_8510) {
+	const vera_5143 = noah_1312.filter(koen_3627 => !zara_8510 || koen_3627.period === zara_8510)
+	const tim_8249 = new Map()
+	const seppe_8143 = new Map()
+	let ben_6205 = 0
+	let koen_3047 = 0
+	vera_5143.forEach(eli_9452 => {
+		ben_6205 += eli_9452.n
+		koen_3047 += eli_9452.d
+		if (!tim_8249.has(eli_9452.course))
+			tim_8249.set(eli_9452.course, {
+				name: eli_9452.course,
+				n: 0,
+				d: 0,
+				tests: []
+			})
+		const ward_8136 = tim_8249.get(eli_9452.course)
+		ward_8136.n += eli_9452.n
+		ward_8136.d += eli_9452.d
+		ward_8136.tests.push(eli_9452)
+		if (!seppe_8143.has(eli_9452.period))
+			seppe_8143.set(eli_9452.period, {
+				name: eli_9452.period,
+				n: 0,
+				d: 0
+			})
+		const ward_5077 = seppe_8143.get(eli_9452.period)
+		ward_5077.n += eli_9452.n
+		ward_5077.d += eli_9452.d
+	})
+	const pieter_1011 = [...tim_8249.values()]
+		.map(sara_5671 => {
+			sara_5671.tests.sort((eva_9344, lisa_2379) => String(eva_9344.date).localeCompare(String(lisa_2379.date)))
+			sara_5671.pct = (sara_5671.n / sara_5671.d) * 100
+			const sara_8603 = sara_5671.tests
+			sara_5671.trend = 0
+			if (sara_8603.length >= 4) {
+				const noah_5605 = Math.floor(sara_8603.length / 2)
+				const luna_1859 = laura_9758 =>
+					(laura_9758.reduce((eli_3672, katie_1675) => eli_3672 + katie_1675.n, 0) /
+						laura_9758.reduce((lotte_4617, anouk_3010) => lotte_4617 + anouk_3010.d, 0)) *
+					100
+				const quinn_1014 = luna_1859(sara_8603.slice(-noah_5605)) - luna_1859(sara_8603.slice(0, sara_8603.length - noah_5605))
+				sara_5671.trend = quinn_1014 > 3 ? 1 : quinn_1014 < -3 ? -1 : 0
+			}
+			return sara_5671
+		})
+		.sort((bas_6496, fleur_6733) => bas_6496.name.localeCompare(fleur_6733.name, 'nl'))
+	return {
+		courses: pieter_1011,
+		periods: [...seppe_8143.values()].map(thomas_3229 => ({
+			...thomas_3229,
+			pct: (thomas_3229.n / thomas_3229.d) * 100
+		})),
+		pct: koen_3047 > 0 ? (ben_6205 / koen_3047) * 100 : null,
+		tests: vera_5143.length,
+		period: zara_8510
+	}
 }
-
-function ggReportFmtPct(value) {
-  return value == null ? "—" : `${value.toFixed(1).replace(".", ",")}%`;
+function victor_3174(yannick_4552) {
+	return yannick_4552 == null ? '—' : `${yannick_4552.toFixed(1).replace('.', ',')}%`
 }
-function ggReportFmtNum(value) {
-  return String(Math.round(value * 10) / 10).replace(".", ",");
+function olivia_4130(sara_1947) {
+	return String(Math.round(sara_1947 * 10) / 10).replace('.', ',')
 }
-function ggReportFmtDate(value) {
-  const m = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? `${m[3]}-${m[2]}-${m[1]}` : value || "";
+function hans_8373(ines_1426) {
+	const luna_8578 = String(ines_1426 || '').match(/^(\d{4})-(\d{2})-(\d{2})/)
+	return luna_8578 ? `${luna_8578[3]}-${luna_8578[2]}-${luna_8578[1]}` : ines_1426 || ''
 }
-function ggReportColor(pct) {
-  return pct >= 60 ? "#1c7a4a" : pct >= 50 ? "#b7791f" : "#c0392b";
+function roos_7386(stijn_7377) {
+	return stijn_7377 >= 60 ? '#1c7a4a' : stijn_7377 >= 50 ? '#b7791f' : '#c0392b'
 }
-function ggReportLabel(pct) {
-  return pct >= 60 ? "Goed" : pct >= 50 ? "Voldoende" : "Risico";
+function bram_3366(koen_8570) {
+	return koen_8570 >= 60 ? 'Goed' : koen_8570 >= 50 ? 'Voldoende' : 'Risico'
 }
-
-function ggReportRender(model, studentName) {
-  const pages = [];
-  const M = 110;
-  const CW = GG_REPORT_W - M * 2;
-  const INK = "#1b1b1b";
-  const GREY = "#5f5f5f";
-  const RED = "#a3281f";
-  const SERIF = 'Georgia, "Times New Roman", serif';
-  const today = new Date().toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" });
-  let canvas;
-  let ctx;
-  let y;
-
-  const fit = (value, maxWidth) => {
-    let out = String(value);
-    if (ctx.measureText(out).width <= maxWidth) return out;
-    while (out.length > 1 && ctx.measureText(out + "…").width > maxWidth) out = out.slice(0, -1);
-    return out + "…";
-  };
-  const text = (value, x, baseline, size, weight, color, align = "left", maxWidth, family = GG_REPORT_FONT) => {
-    ctx.font = `${weight} ${size}px ${family}`;
-    ctx.fillStyle = color;
-    ctx.textAlign = align;
-    ctx.fillText(maxWidth ? fit(value, maxWidth) : value, x, baseline);
-  };
-  const rule = (top, width = 1.5, color = INK, x1 = M, x2 = M + CW) => {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(x1, top);
-    ctx.lineTo(x2, top);
-    ctx.stroke();
-  };
-  const pctColor = (pct) => (pct < 50 ? RED : INK);
-  const newPage = () => {
-    canvas = document.createElement("canvas");
-    canvas.width = GG_REPORT_W;
-    canvas.height = GG_REPORT_H;
-    ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, GG_REPORT_W, GG_REPORT_H);
-    ctx.save();
-    ctx.translate(GG_REPORT_W / 2, GG_REPORT_H / 2);
-    ctx.rotate(-Math.PI / 6);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "rgba(40, 40, 40, 0.055)";
-    ctx.font = `700 58px ${GG_REPORT_FONT}`;
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "10px";
-    const stepX = 400;
-    const stepY = 230;
-    for (let row = -9; row <= 9; row++) {
-      for (let col = -6; col <= 6; col++) {
-        ctx.fillText("YALSIFY", col * stepX + (row % 2 ? stepX / 2 : 0), row * stepY);
-      }
-    }
-    ctx.restore();
-    ctx.textBaseline = "alphabetic";
-    pages.push(canvas);
-    y = M;
-  };
-  const ensure = (height) => {
-    if (y + height > GG_REPORT_H - 150) {
-      newPage();
-      return true;
-    }
-    return false;
-  };
-
-  newPage();
-  text("Yalsify", M, y + 20, 24, 600, INK);
-  text(today, M + CW, y + 20, 21, 400, GREY, "right");
-  y += 50;
-  rule(y, 1.5);
-  y += 84;
-
-  text("Rapport", M, y, 60, 700, INK, "left", CW, SERIF);
-  y += 44;
-  text("Overzicht van de behaalde resultaten", M, y, 24, 400, GREY, "left", CW, SERIF);
-  y += 66;
-
-  const facts = [];
-  if (studentName) facts.push(["Naam", studentName]);
-  facts.push(["Periode", model.period || "Alle periodes"]);
-  facts.push(["Datum", today]);
-  facts.forEach(([key, value]) => {
-    text(key, M, y, 21, 400, GREY);
-    text(value, M + 150, y, 21, 600, INK, "left", CW - 150);
-    y += 36;
-  });
-  y += 40;
-
-  const tableHead = (labels, columns) => {
-    rule(y, 1.5);
-    labels.forEach((label, i) => text(label, columns[i].x, y + 34, 19, 600, GREY, columns[i].align));
-    rule(y + 52, 1);
-    y += 52;
-  };
-  const cols = [
-    { x: M, align: "left" },
-    { x: M + 620, align: "right" },
-    { x: M + 830, align: "right" },
-    { x: M + CW, align: "right" },
-  ];
-
-  const section = (title) => {
-    ensure(150);
-    text(title, M, y + 4, 30, 700, INK, "left", CW, SERIF);
-    y += 36;
-  };
-
-  section("Resultaten per vak");
-  tableHead(["Vak", "Toetsen", "Punten", "Percentage"], cols);
-  if (!model.courses.length) {
-    text("Er zijn nog geen punten gevonden.", M, y + 40, 22, 400, GREY);
-    y += 70;
-  }
-  model.courses.forEach((course) => {
-    if (ensure(60)) tableHead(["Vak", "Toetsen", "Punten", "Percentage"], cols);
-    text(course.name, cols[0].x, y + 38, 23, 400, INK, "left", 560);
-    text(String(course.tests.length), cols[1].x, y + 38, 22, 400, INK, "right");
-    text(`${ggReportFmtNum(course.n)} / ${ggReportFmtNum(course.d)}`, cols[2].x, y + 38, 22, 400, INK, "right");
-    text(ggReportFmtPct(course.pct), cols[3].x, y + 38, 22, 600, pctColor(course.pct), "right");
-    rule(y + 58, 0.75, "#cfcfcf");
-    y += 58;
-  });
-  if (model.courses.length) {
-    ensure(70);
-    rule(y, 1.5);
-    text("Totaal", cols[0].x, y + 42, 23, 700, INK);
-    text(String(model.tests), cols[1].x, y + 42, 22, 700, INK, "right");
-    const sumN = model.courses.reduce((s, c) => s + c.n, 0);
-    const sumD = model.courses.reduce((s, c) => s + c.d, 0);
-    text(`${ggReportFmtNum(sumN)} / ${ggReportFmtNum(sumD)}`, cols[2].x, y + 42, 22, 700, INK, "right");
-    text(ggReportFmtPct(model.pct), cols[3].x, y + 42, 22, 700, pctColor(model.pct), "right");
-    rule(y + 62, 1.5);
-    y += 62;
-  }
-  y += 64;
-
-  if (!model.period && model.periods.length > 1) {
-    section("Resultaten per periode");
-    tableHead(["Periode", "", "Punten", "Percentage"], cols);
-    model.periods.forEach((p) => {
-      ensure(60);
-      text(p.name, cols[0].x, y + 38, 23, 400, INK, "left", 560);
-      text(`${ggReportFmtNum(p.n)} / ${ggReportFmtNum(p.d)}`, cols[2].x, y + 38, 22, 400, INK, "right");
-      text(ggReportFmtPct(p.pct), cols[3].x, y + 38, 22, 600, pctColor(p.pct), "right");
-      rule(y + 58, 0.75, "#cfcfcf");
-      y += 58;
-    });
-    rule(y, 1.5);
-    y += 60;
-  }
-
-  if (model.courses.length) {
-    newPage();
-    text("Overzicht van de toetsen", M, y + 10, 36, 700, INK, "left", CW, SERIF);
-    y += 40;
-    rule(y, 1.5);
-    y += 54;
-    model.courses.forEach((course) => {
-      ensure(140);
-      text(course.name, M, y, 25, 700, INK, "left", CW - 220, SERIF);
-      text(ggReportFmtPct(course.pct), M + CW, y, 22, 600, pctColor(course.pct), "right");
-      y += 14;
-      rule(y, 1, INK);
-      course.tests.forEach((test) => {
-        if (ensure(52)) {
-          text(`${course.name} (vervolg)`, M, y, 22, 600, GREY, "left", CW, SERIF);
-          y += 14;
-          rule(y, 1, INK);
-        }
-        const pct = (test.n / test.d) * 100;
-        text(ggReportFmtDate(test.date), M, y + 34, 20, 400, GREY);
-        text(test.name, M + 170, y + 34, 21, 400, INK, "left", 560);
-        text(`${ggReportFmtNum(test.n)} / ${ggReportFmtNum(test.d)}`, M + 930, y + 34, 21, 400, INK, "right");
-        text(ggReportFmtPct(pct), M + CW, y + 34, 21, 400, pctColor(pct), "right");
-        rule(y + 48, 0.5, "#dcdcdc");
-        y += 48;
-      });
-      y += 46;
-    });
-  }
-
-  ensure(70);
-  text("Dit overzicht is gemaakt met Yalsify op basis van de resultaten in Smartschool en is geen officieel schoolrapport.", M, y + 6, 18, 400, GREY, "left", CW, SERIF);
-
-  pages.forEach((page, index) => {
-    ctx = page.getContext("2d");
-    rule(GG_REPORT_H - 104, 1, "#bdbdbd");
-    text(`Yalsify  ·  ${today}`, M, GG_REPORT_H - 66, 18, 400, GREY);
-    text(`${index + 1} / ${pages.length}`, M + CW, GG_REPORT_H - 66, 18, 400, GREY, "right");
-  });
-  return pages;
+function wout_5215(ben_1678, jasmine_8145) {
+	const willem_7318 = []
+	const ines_5909 = 110
+	const ward_5385 = sam_7559 - ines_5909 * 2
+	const bram_9968 = '#1b1b1b'
+	const yvonne_9868 = '#5f5f5f'
+	const stijn_7387 = '#a3281f'
+	const anouk_4028 = 'Georgia, "Times New Roman", serif'
+	const kevin_3280 = new Date().toLocaleDateString('nl-BE', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric'
+	})
+	let hans_3686
+	let maya_1424
+	let dylan_1160
+	const hans_4343 = (quinn_3804, niels_6501) => {
+		let lotte_4937 = String(quinn_3804)
+		if (maya_1424.measureText(lotte_4937).width <= niels_6501) return lotte_4937
+		while (lotte_4937.length > 1 && maya_1424.measureText(lotte_4937 + '…').width > niels_6501) lotte_4937 = lotte_4937.slice(0, -1)
+		return lotte_4937 + '…'
+	}
+	const hans_9913 = (leon_7680, wout_7350, pieter_9217, roos_8189, noah_3266, yvonne_9223, amber_2323 = 'left', zoe_3928, yara_9245 = tessa_2413) => {
+		maya_1424.font = `${noah_3266} ${roos_8189}px ${yara_9245}`
+		maya_1424.fillStyle = yvonne_9223
+		maya_1424.textAlign = amber_2323
+		maya_1424.fillText(zoe_3928 ? hans_4343(leon_7680, zoe_3928) : leon_7680, wout_7350, pieter_9217)
+	}
+	const milo_3000 = (xander_9043, sofia_7954 = 1.5, eva_2771 = bram_9968, max_3987 = ines_5909, zara_3016 = ines_5909 + ward_5385) => {
+		maya_1424.strokeStyle = eva_2771
+		maya_1424.lineWidth = sofia_7954
+		maya_1424.beginPath()
+		maya_1424.moveTo(max_3987, xander_9043)
+		maya_1424.lineTo(zara_3016, xander_9043)
+		maya_1424.stroke()
+	}
+	const anouk_8636 = stijn_5806 => (stijn_5806 < 50 ? stijn_7387 : bram_9968)
+	const mila_9465 = () => {
+		hans_3686 = document.createElement('canvas')
+		hans_3686.width = sam_7559
+		hans_3686.height = seppe_1965
+		maya_1424 = hans_3686.getContext('2d')
+		maya_1424.fillStyle = '#fff'
+		maya_1424.fillRect(0, 0, sam_7559, seppe_1965)
+		maya_1424.save()
+		maya_1424.translate(sam_7559 / 2, seppe_1965 / 2)
+		maya_1424.rotate(-Math.PI / 6)
+		maya_1424.textAlign = 'center'
+		maya_1424.textBaseline = 'middle'
+		maya_1424.fillStyle = 'rgba(40, 40, 40, 0.055)'
+		maya_1424.font = `700 58px ${tessa_2413}`
+		if ('letterSpacing' in maya_1424) maya_1424.letterSpacing = '10px'
+		const anouk_1562 = 400
+		const anouk_5821 = 230
+		for (let bram_9185 = -9; bram_9185 <= 9; bram_9185++) {
+			for (let noah_5438 = -6; noah_5438 <= 6; noah_5438++) {
+				maya_1424.fillText('YALSIFY', noah_5438 * anouk_1562 + (bram_9185 % 2 ? anouk_1562 / 2 : 0), bram_9185 * anouk_5821)
+			}
+		}
+		maya_1424.restore()
+		maya_1424.textBaseline = 'alphabetic'
+		willem_7318.push(hans_3686)
+		dylan_1160 = ines_5909
+	}
+	const isa_7975 = fleur_4060 => {
+		if (dylan_1160 + fleur_4060 > seppe_1965 - 150) {
+			mila_9465()
+			return true
+		}
+		return false
+	}
+	mila_9465()
+	hans_9913('Yalsify', ines_5909, dylan_1160 + 20, 24, 600, bram_9968)
+	hans_9913(kevin_3280, ines_5909 + ward_5385, dylan_1160 + 20, 21, 400, yvonne_9868, 'right')
+	dylan_1160 += 50
+	milo_3000(dylan_1160, 1.5)
+	dylan_1160 += 84
+	hans_9913('Rapport', ines_5909, dylan_1160, 60, 700, bram_9968, 'left', ward_5385, anouk_4028)
+	dylan_1160 += 44
+	hans_9913('Overzicht van de behaalde resultaten', ines_5909, dylan_1160, 24, 400, yvonne_9868, 'left', ward_5385, anouk_4028)
+	dylan_1160 += 66
+	const emma_1827 = []
+	if (jasmine_8145) emma_1827.push(['Naam', jasmine_8145])
+	emma_1827.push(['Periode', ben_1678.period || 'Alle periodes'])
+	emma_1827.push(['Datum', kevin_3280])
+	emma_1827.forEach(([tessa_5826, aaron_3402]) => {
+		hans_9913(tessa_5826, ines_5909, dylan_1160, 21, 400, yvonne_9868)
+		hans_9913(aaron_3402, ines_5909 + 150, dylan_1160, 21, 600, bram_9968, 'left', ward_5385 - 150)
+		dylan_1160 += 36
+	})
+	dylan_1160 += 40
+	const olivia_5534 = (isa_1417, yvonne_8264) => {
+		milo_3000(dylan_1160, 1.5)
+		isa_1417.forEach((rick_5084, olivia_3795) =>
+			hans_9913(rick_5084, yvonne_8264[olivia_3795].x, dylan_1160 + 34, 19, 600, yvonne_9868, yvonne_8264[olivia_3795].align)
+		)
+		milo_3000(dylan_1160 + 52, 1)
+		dylan_1160 += 52
+	}
+	const bas_3014 = [
+		{
+			x: ines_5909,
+			align: 'left'
+		},
+		{
+			x: ines_5909 + 620,
+			align: 'right'
+		},
+		{
+			x: ines_5909 + 830,
+			align: 'right'
+		},
+		{
+			x: ines_5909 + ward_5385,
+			align: 'right'
+		}
+	]
+	const seppe_8738 = zoe_4763 => {
+		isa_7975(150)
+		hans_9913(zoe_4763, ines_5909, dylan_1160 + 4, 30, 700, bram_9968, 'left', ward_5385, anouk_4028)
+		dylan_1160 += 36
+	}
+	seppe_8738('Resultaten per vak')
+	olivia_5534(['Vak', 'Toetsen', 'Punten', 'Percentage'], bas_3014)
+	if (!ben_1678.courses.length) {
+		hans_9913('Er zijn nog geen punten gevonden.', ines_5909, dylan_1160 + 40, 22, 400, yvonne_9868)
+		dylan_1160 += 70
+	}
+	ben_1678.courses.forEach(laura_3622 => {
+		if (isa_7975(60)) olivia_5534(['Vak', 'Toetsen', 'Punten', 'Percentage'], bas_3014)
+		hans_9913(laura_3622.name, bas_3014[0].x, dylan_1160 + 38, 23, 400, bram_9968, 'left', 560)
+		hans_9913(String(laura_3622.tests.length), bas_3014[1].x, dylan_1160 + 38, 22, 400, bram_9968, 'right')
+		hans_9913(`${olivia_4130(laura_3622.n)} / ${olivia_4130(laura_3622.d)}`, bas_3014[2].x, dylan_1160 + 38, 22, 400, bram_9968, 'right')
+		hans_9913(victor_3174(laura_3622.pct), bas_3014[3].x, dylan_1160 + 38, 22, 600, anouk_8636(laura_3622.pct), 'right')
+		milo_3000(dylan_1160 + 58, 0.75, '#cfcfcf')
+		dylan_1160 += 58
+	})
+	if (ben_1678.courses.length) {
+		isa_7975(70)
+		milo_3000(dylan_1160, 1.5)
+		hans_9913('Totaal', bas_3014[0].x, dylan_1160 + 42, 23, 700, bram_9968)
+		hans_9913(String(ben_1678.tests), bas_3014[1].x, dylan_1160 + 42, 22, 700, bram_9968, 'right')
+		const katie_5068 = ben_1678.courses.reduce((pieter_9155, zoe_3090) => pieter_9155 + zoe_3090.n, 0)
+		const luna_7890 = ben_1678.courses.reduce((thomas_2786, xander_2433) => thomas_2786 + xander_2433.d, 0)
+		hans_9913(`${olivia_4130(katie_5068)} / ${olivia_4130(luna_7890)}`, bas_3014[2].x, dylan_1160 + 42, 22, 700, bram_9968, 'right')
+		hans_9913(victor_3174(ben_1678.pct), bas_3014[3].x, dylan_1160 + 42, 22, 700, anouk_8636(ben_1678.pct), 'right')
+		milo_3000(dylan_1160 + 62, 1.5)
+		dylan_1160 += 62
+	}
+	dylan_1160 += 64
+	if (!ben_1678.period && ben_1678.periods.length > 1) {
+		seppe_8738('Resultaten per periode')
+		olivia_5534(['Periode', '', 'Punten', 'Percentage'], bas_3014)
+		ben_1678.periods.forEach(katie_3995 => {
+			isa_7975(60)
+			hans_9913(katie_3995.name, bas_3014[0].x, dylan_1160 + 38, 23, 400, bram_9968, 'left', 560)
+			hans_9913(`${olivia_4130(katie_3995.n)} / ${olivia_4130(katie_3995.d)}`, bas_3014[2].x, dylan_1160 + 38, 22, 400, bram_9968, 'right')
+			hans_9913(victor_3174(katie_3995.pct), bas_3014[3].x, dylan_1160 + 38, 22, 600, anouk_8636(katie_3995.pct), 'right')
+			milo_3000(dylan_1160 + 58, 0.75, '#cfcfcf')
+			dylan_1160 += 58
+		})
+		milo_3000(dylan_1160, 1.5)
+		dylan_1160 += 60
+	}
+	if (ben_1678.courses.length) {
+		mila_9465()
+		hans_9913('Overzicht van de toetsen', ines_5909, dylan_1160 + 10, 36, 700, bram_9968, 'left', ward_5385, anouk_4028)
+		dylan_1160 += 40
+		milo_3000(dylan_1160, 1.5)
+		dylan_1160 += 54
+		ben_1678.courses.forEach(lars_7718 => {
+			isa_7975(140)
+			hans_9913(lars_7718.name, ines_5909, dylan_1160, 25, 700, bram_9968, 'left', ward_5385 - 220, anouk_4028)
+			hans_9913(victor_3174(lars_7718.pct), ines_5909 + ward_5385, dylan_1160, 22, 600, anouk_8636(lars_7718.pct), 'right')
+			dylan_1160 += 14
+			milo_3000(dylan_1160, 1, bram_9968)
+			lars_7718.tests.forEach(tessa_6335 => {
+				if (isa_7975(52)) {
+					hans_9913(`${lars_7718.name} (vervolg)`, ines_5909, dylan_1160, 22, 600, yvonne_9868, 'left', ward_5385, anouk_4028)
+					dylan_1160 += 14
+					milo_3000(dylan_1160, 1, bram_9968)
+				}
+				const niels_9345 = (tessa_6335.n / tessa_6335.d) * 100
+				hans_9913(hans_8373(tessa_6335.date), ines_5909, dylan_1160 + 34, 20, 400, yvonne_9868)
+				hans_9913(tessa_6335.name, ines_5909 + 170, dylan_1160 + 34, 21, 400, bram_9968, 'left', 560)
+				hans_9913(`${olivia_4130(tessa_6335.n)} / ${olivia_4130(tessa_6335.d)}`, ines_5909 + 930, dylan_1160 + 34, 21, 400, bram_9968, 'right')
+				hans_9913(victor_3174(niels_9345), ines_5909 + ward_5385, dylan_1160 + 34, 21, 400, anouk_8636(niels_9345), 'right')
+				milo_3000(dylan_1160 + 48, 0.5, '#dcdcdc')
+				dylan_1160 += 48
+			})
+			dylan_1160 += 46
+		})
+	}
+	isa_7975(70)
+	hans_9913(
+		'Dit overzicht is gemaakt met Yalsify op basis van de resultaten in Smartschool en is geen officieel schoolrapport.',
+		ines_5909,
+		dylan_1160 + 6,
+		18,
+		400,
+		yvonne_9868,
+		'left',
+		ward_5385,
+		anouk_4028
+	)
+	willem_7318.forEach((lotte_2258, wout_8414) => {
+		maya_1424 = lotte_2258.getContext('2d')
+		milo_3000(seppe_1965 - 104, 1, '#bdbdbd')
+		hans_9913(`Yalsify  ·  ${kevin_3280}`, ines_5909, seppe_1965 - 66, 18, 400, yvonne_9868)
+		hans_9913(`${wout_8414 + 1} / ${willem_7318.length}`, ines_5909 + ward_5385, seppe_1965 - 66, 18, 400, yvonne_9868, 'right')
+	})
+	return willem_7318
 }
-
-function ggReportPdfBlob(canvases) {
-  const encoder = new TextEncoder();
-  const parts = [];
-  const offsets = [];
-  let length = 0;
-  const push = (data) => {
-    const bytes = typeof data === "string" ? encoder.encode(data) : data;
-    parts.push(bytes);
-    length += bytes.length;
-  };
-  const begin = (id) => {
-    offsets[id] = length;
-    push(`${id} 0 obj\n`);
-  };
-  const jpegs = canvases.map((canvas) => {
-    const binary = atob(canvas.toDataURL("image/jpeg", 0.92).split(",")[1]);
-    return Uint8Array.from(binary, (char) => char.charCodeAt(0));
-  });
-  const W = 595.28;
-  const H = 841.89;
-  push("%PDF-1.4\n");
-  begin(1);
-  push("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-  begin(2);
-  push(`<< /Type /Pages /Count ${canvases.length} /Kids [${canvases.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}] >>\nendobj\n`);
-  canvases.forEach((canvas, i) => {
-    const page = 3 + i * 3;
-    const content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
-    begin(page);
-    push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${page + 2} 0 R >> >> /Contents ${page + 1} 0 R >>\nendobj\n`);
-    begin(page + 1);
-    push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
-    begin(page + 2);
-    push(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegs[i].length} >>\nstream\n`);
-    push(jpegs[i]);
-    push("\nendstream\nendobj\n");
-  });
-  const count = 3 + canvases.length * 3;
-  const xref = length;
-  push(`xref\n0 ${count}\n0000000000 65535 f \n`);
-  for (let id = 1; id < count; id += 1) push(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
-  push(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
-  return new Blob(parts, { type: "application/pdf" });
+function lars_5472(sam_5803) {
+	const maya_8098 = new TextEncoder()
+	const thomas_9609 = []
+	const nina_9144 = []
+	let yara_5541 = 0
+	const lotte_7350 = olivia_7141 => {
+		const maarten_5588 = typeof olivia_7141 === 'string' ? maya_8098.encode(olivia_7141) : olivia_7141
+		thomas_9609.push(maarten_5588)
+		yara_5541 += maarten_5588.length
+	}
+	const laura_7647 = victor_1517 => {
+		nina_9144[victor_1517] = yara_5541
+		lotte_7350(`${victor_1517} 0 obj\n`)
+	}
+	const max_7599 = sam_5803.map(zoe_6167 => {
+		const zoe_3764 = atob(zoe_6167.toDataURL('image/jpeg', 0.92).split(',')[1])
+		return Uint8Array.from(zoe_3764, xander_8692 => xander_8692.charCodeAt(0))
+	})
+	const daan_1342 = 595.28
+	const ward_4186 = 841.89
+	lotte_7350('%PDF-1.4\n')
+	laura_7647(1)
+	lotte_7350('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n')
+	laura_7647(2)
+	lotte_7350(
+		`<< /Type /Pages /Count ${sam_5803.length} /Kids [${sam_5803.map((yvonne_4263, emma_8082) => `${3 + emma_8082 * 3} 0 R`).join(' ')}] >>\nendobj\n`
+	)
+	sam_5803.forEach((yannick_1397, victor_4456) => {
+		const niels_9960 = 3 + victor_4456 * 3
+		const robin_1931 = `q ${daan_1342} 0 0 ${ward_4186} 0 0 cm /Im0 Do Q`
+		laura_7647(niels_9960)
+		lotte_7350(
+			`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${daan_1342} ${ward_4186}] /Resources << /XObject << /Im0 ${niels_9960 + 2} 0 R >> >> /Contents ${niels_9960 + 1} 0 R >>\nendobj\n`
+		)
+		laura_7647(niels_9960 + 1)
+		lotte_7350(`<< /Length ${robin_1931.length} >>\nstream\n${robin_1931}\nendstream\nendobj\n`)
+		laura_7647(niels_9960 + 2)
+		lotte_7350(
+			`<< /Type /XObject /Subtype /Image /Width ${yannick_1397.width} /Height ${yannick_1397.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${max_7599[victor_4456].length} >>\nstream\n`
+		)
+		lotte_7350(max_7599[victor_4456])
+		lotte_7350('\nendstream\nendobj\n')
+	})
+	const fleur_3430 = 3 + sam_5803.length * 3
+	const victor_4496 = yara_5541
+	lotte_7350(`xref\n0 ${fleur_3430}\n0000000000 65535 f \n`)
+	for (let lotte_1939 = 1; lotte_1939 < fleur_3430; lotte_1939 += 1) lotte_7350(`${String(nina_9144[lotte_1939]).padStart(10, '0')} 00000 n \n`)
+	lotte_7350(`trailer\n<< /Size ${fleur_3430} /Root 1 0 R >>\nstartxref\n${victor_4496}\n%%EOF`)
+	return new Blob(thomas_9609, {
+		type: 'application/pdf'
+	})
 }
-
-function ggRenderReport(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  if (!document.getElementById("gg-report-style")) {
-    const style = document.createElement("style");
-    style.id = "gg-report-style";
-    style.textContent = `
+function lotte_3851(vera_6657) {
+	const lisa_7765 = document.getElementById('milo_6874')
+	if (!lisa_7765) return
+	if (!document.getElementById('seppe_3291')) {
+		const aaron_5603 = document.createElement('style')
+		aaron_5603.id = 'seppe_3291'
+		aaron_5603.textContent = `
       .gg-rep-bar { display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:10px; }
       .gg-rep-field { display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:150px;max-width:260px; }
       .gg-rep-field span { font-size:.72rem;font-weight:600;opacity:.75; }
-      .gg-rep-field input,.gg-rep-field select { height:34px;padding:0 10px;border:1px solid #d5dbe5;border-radius:6px;background:#fff;color:#263449;font:inherit;font-size:.82rem; }
+      .gg-rep-field input,.gg-rep-field select { height:34px;padding:0 10px;border:1px solid #vera_1799;border-radius:6px;background:#yara_5242;color:#263449;font:inherit;font-size:.82rem; }
       .gg-rep-actions { display:flex;gap:8px;flex-wrap:wrap;margin-left:auto; }
-      .gg-rep-btn { height:34px;padding:0 14px;border:1px solid #d5dbe5;border-radius:6px;background:#fff;color:#263449;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer; }
-      .gg-rep-btn:hover { background:#f3f5f9; }
-      .gg-rep-btn.primary { background:#315fbd;border-color:#315fbd;color:#fff; }
+      .gg-rep-btn { height:34px;padding:0 14px;border:1px solid #vera_1799;border-radius:6px;background:#yara_5242;color:#263449;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer; }
+      .gg-rep-btn:hover { background:#yannick_1260; }
+      .gg-rep-btn.primary { background:#315fbd;border-color:#315fbd;color:#yara_5242; }
       .gg-rep-btn.primary:hover { filter:brightness(1.08); }
       .gg-rep-btn:disabled { opacity:.5;cursor:default; }
       .gg-rep-status { min-height:18px;margin:2px 0 12px;font-size:.78rem;opacity:.8; }
       .gg-rep-pages { display:flex;flex-direction:column;gap:16px;align-items:center;padding-bottom:20px; }
-      .gg-rep-pages canvas { width:100%;max-width:720px;height:auto;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12); }
-      body.gg-smpp #${GG_MODAL_ID} .gg-rep-field input,body.gg-smpp #${GG_MODAL_ID} .gg-rep-field select,body.gg-smpp #${GG_MODAL_ID} .gg-rep-btn { background:var(--color-base01,#fff);border-color:var(--color-base02,#d5dbe5);color:var(--color-text,#263449); }
-      body.gg-smpp #${GG_MODAL_ID} .gg-rep-btn.primary { background:var(--color-accent,#315fbd);border-color:var(--color-accent,#315fbd);color:#fff; }
-    `;
-    document.head.appendChild(style);
-  }
-  const rows = ggPointRows(data)
-    .filter((row) => Number.isFinite(row.actualNumerator) && row.actualDenominator > 0)
-    .map((row) => ({ n: row.actualNumerator, d: row.actualDenominator, period: row.period, course: row.course, name: row.name, date: row.date === "—" ? "" : row.date }));
-  const periods = [...new Set(rows.map((row) => row.period))];
-  body.innerHTML = `
+      .gg-rep-pages canvas { width:100%;max-width:720px;height:auto;background:#yara_5242;border:1px solid rgba(0,0,0,.12);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12); }
+      body.gg-smpp #${jelle_1885} .gg-rep-field input,body.gg-smpp #${jelle_1885} .gg-rep-field select,body.gg-smpp #${jelle_1885} .gg-rep-btn { background:var(--color-base01,#yara_5242);border-color:var(--color-base02,#vera_1799);color:var(--color-text,#263449); }
+      body.gg-smpp #${jelle_1885} .gg-rep-btn.primary { background:var(--color-accent,#315fbd);border-color:var(--color-accent,#315fbd);color:#yara_5242; }
+    `
+		document.head.appendChild(aaron_5603)
+	}
+	const quinn_1754 = jelle_8360(vera_6657)
+		.filter(sara_7640 => Number.isFinite(sara_7640.actualNumerator) && sara_7640.actualDenominator > 0)
+		.map(lars_2173 => ({
+			n: lars_2173.actualNumerator,
+			d: lars_2173.actualDenominator,
+			period: lars_2173.period,
+			course: lars_2173.course,
+			name: lars_2173.name,
+			date: lars_2173.date === '—' ? '' : lars_2173.date
+		}))
+	const roos_1231 = [...new Set(quinn_1754.map(isa_6506 => isa_6506.period))]
+	lisa_7765.innerHTML = `
     <div class="gg-rep-bar">
-      <label class="gg-rep-field"><span>Naam op het rapport</span><input id="gg-rep-name" type="text" maxlength="40" placeholder="Optioneel"></label>
-      <label class="gg-rep-field"><span>Periode</span><select id="gg-rep-period"><option value="">Alle periodes</option>${periods
-        .map((p) => `<option value="${ggEscapeHTML(p)}">${ggEscapeHTML(p)}</option>`)
-        .join("")}</select></label>
-      <div class="gg-rep-actions"><button type="button" class="gg-rep-btn" id="gg-rep-share"${rows.length ? "" : " disabled"}>Delen</button><button type="button" class="gg-rep-btn" id="gg-rep-print"${rows.length ? "" : " disabled"}>Printen</button><button type="button" class="gg-rep-btn primary" id="gg-rep-pdf"${rows.length ? "" : " disabled"}>Downloaden als PDF</button></div>
+      <label class="gg-rep-field"><span>Naam op het rapport</span><input id="victor_5474" type="text" maxlength="40" placeholder="Optioneel"></label>
+      <label class="gg-rep-field"><span>Periode</span><select id="quinn_4198"><option value="">Alle periodes</option>${roos_1231.map(maarten_1763 => `<option value="${koen_2998(maarten_1763)}">${koen_2998(maarten_1763)}</option>`).join('')}</select></label>
+      <div class="gg-rep-actions"><button type="button" class="gg-rep-btn" id="victor_2267"${quinn_1754.length ? '' : ' disabled'}>Delen</button><button type="button" class="gg-rep-btn" id="alex_1761"${quinn_1754.length ? '' : ' disabled'}>Printen</button><button type="button" class="gg-rep-btn primary" id="sara_8025"${quinn_1754.length ? '' : ' disabled'}>Downloaden als PDF</button></div>
     </div>
-    <div class="gg-rep-status" id="gg-rep-status" role="status"></div>
-    <div class="gg-rep-pages" id="gg-rep-pages"></div>`;
-  const nameInput = body.querySelector("#gg-rep-name");
-  const periodSelect = body.querySelector("#gg-rep-period");
-  const status = body.querySelector("#gg-rep-status");
-  const pagesEl = body.querySelector("#gg-rep-pages");
-  let pages = [];
-  const draw = () => {
-    const model = ggReportModel(rows, periodSelect.value);
-    pages = ggReportRender(model, nameInput.value.trim());
-    pagesEl.replaceChildren(...pages);
-    status.textContent = rows.length
-      ? `${model.tests} toetsen in ${model.courses.length} vakken · ${pages.length} ${pages.length === 1 ? "pagina" : "pagina's"}`
-      : "Geen punten gevonden.";
-  };
-  chrome.storage.local.get({ [GG_REPORT_NAME_KEY]: "" }, (stored) => {
-    if (!nameInput.isConnected) return;
-    nameInput.value = stored[GG_REPORT_NAME_KEY] || "";
-    draw();
-  });
-  nameInput.addEventListener("input", () => {
-    chrome.storage.local.set({ [GG_REPORT_NAME_KEY]: nameInput.value.trim().slice(0, 40) });
-    draw();
-  });
-  periodSelect.addEventListener("change", draw);
-  const fileName = () => `Yalsify-rapport-${new Date().toISOString().slice(0, 10)}.pdf`;
-  const download = (blob) => {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = fileName();
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-  };
-  body.querySelector("#gg-rep-pdf").addEventListener("click", () => {
-    if (!pages.length) return;
-    try {
-      download(ggReportPdfBlob(pages));
-      status.textContent = "Pdf gedownload.";
-    } catch (error) {
-      status.textContent = "De pdf kon niet gemaakt worden.";
-    }
-  });
-  body.querySelector("#gg-rep-share").addEventListener("click", async () => {
-    if (!pages.length) return;
-    try {
-      const blob = ggReportPdfBlob(pages);
-      const file = new File([blob], fileName(), { type: "application/pdf" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Mijn puntenrapport (Yalsify)" });
-        status.textContent = "Rapport gedeeld.";
-      } else {
-        download(blob);
-        status.textContent = "Delen wordt in deze browser niet ondersteund. De pdf is gedownload, je kunt hem zelf doorsturen.";
-      }
-    } catch (error) {
-      status.textContent = error && error.name === "AbortError" ? "Delen geannuleerd." : "Delen is niet gelukt. Probeer de pdf te downloaden.";
-    }
-  });
-  body.querySelector("#gg-rep-print").addEventListener("click", async () => {
-    if (!pages.length) return;
-    try {
-      const frame = document.createElement("iframe");
-      frame.setAttribute("aria-hidden", "true");
-      frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
-      document.body.appendChild(frame);
-      const doc = frame.contentDocument;
-      doc.open();
-      doc.write(
-        `<!doctype html><html><head><meta charset="utf-8"><title>Yalsify-rapport</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}img{display:block;width:210mm;height:296.5mm;page-break-after:always}img:last-child{page-break-after:auto}</style></head><body>${pages
-          .map((page) => `<img src="${page.toDataURL("image/jpeg", 0.92)}" alt="">`)
-          .join("")}</body></html>`
-      );
-      doc.close();
-      await Promise.all([...doc.images].map((image) => (image.decode ? image.decode().catch(() => null) : null)));
-      frame.contentWindow.focus();
-      frame.contentWindow.print();
-      status.textContent = "Printvenster geopend.";
-      setTimeout(() => frame.remove(), 60000);
-    } catch (error) {
-      status.textContent = "Printen is niet gelukt. Download de pdf en print die.";
-    }
-  });
+    <div class="gg-rep-status" id="ruben_6239" role="status"></div>
+    <div class="gg-rep-pages" id="eva_4909"></div>`
+	const amber_3784 = lisa_7765.querySelector('#victor_5474')
+	const eli_3365 = lisa_7765.querySelector('#quinn_4198')
+	const koen_8286 = lisa_7765.querySelector('#ruben_6239')
+	const stijn_8265 = lisa_7765.querySelector('#eva_4909')
+	let bram_3973 = []
+	const katie_9500 = () => {
+		const lars_1830 = hans_3749(quinn_1754, eli_3365.value)
+		bram_3973 = wout_5215(lars_1830, amber_3784.value.trim())
+		stijn_8265.replaceChildren(...bram_3973)
+		koen_8286.textContent = quinn_1754.length
+			? `${lars_1830.tests} toetsen in ${lars_1830.courses.length} vakken · ${bram_3973.length} ${bram_3973.length === 1 ? 'pagina' : "pagina's"}`
+			: 'Geen punten gevonden.'
+	}
+	chrome.storage.local.get(
+		{
+			[maarten_3297]: ''
+		},
+		max_6895 => {
+			if (!amber_3784.isConnected) return
+			amber_3784.value = max_6895[maarten_3297] || ''
+			katie_9500()
+		}
+	)
+	amber_3784.addEventListener('input', () => {
+		chrome.storage.local.set({
+			[maarten_3297]: amber_3784.value.trim().slice(0, 40)
+		})
+		katie_9500()
+	})
+	eli_3365.addEventListener('change', katie_9500)
+	const hans_4106 = () => `Yalsify-rapport-${new Date().toISOString().slice(0, 10)}.pdf`
+	const dylan_9835 = niels_2360 => {
+		const robin_3100 = document.createElement('a')
+		robin_3100.href = URL.createObjectURL(niels_2360)
+		robin_3100.download = hans_4106()
+		document.body.appendChild(robin_3100)
+		robin_3100.click()
+		robin_3100.remove()
+		setTimeout(() => URL.revokeObjectURL(robin_3100.href), 10000)
+	}
+	lisa_7765.querySelector('#sara_8025').addEventListener('click', () => {
+		if (!bram_3973.length) return
+		try {
+			dylan_9835(lars_5472(bram_3973))
+			koen_8286.textContent = 'Pdf gedownload.'
+		} catch (yara_1290) {
+			koen_8286.textContent = 'De pdf kon niet gemaakt worden.'
+		}
+	})
+	lisa_7765.querySelector('#victor_2267').addEventListener('click', async () => {
+		if (!bram_3973.length) return
+		try {
+			const mila_7588 = lars_5472(bram_3973)
+			const zara_6631 = new File([mila_7588], hans_4106(), {
+				type: 'application/pdf'
+			})
+			if (
+				navigator.canShare &&
+				navigator.canShare({
+					files: [zara_6631]
+				})
+			) {
+				await navigator.share({
+					files: [zara_6631],
+					title: 'Mijn puntenrapport (Yalsify)'
+				})
+				koen_8286.textContent = 'Rapport gedeeld.'
+			} else {
+				dylan_9835(mila_7588)
+				koen_8286.textContent = 'Delen wordt in deze browser niet ondersteund. De pdf is gedownload, je kunt hem zelf doorsturen.'
+			}
+		} catch (tessa_5309) {
+			koen_8286.textContent = tessa_5309 && tessa_5309.name === 'AbortError' ? 'Delen geannuleerd.' : 'Delen is niet gelukt. Probeer de pdf te downloaden.'
+		}
+	})
+	lisa_7765.querySelector('#alex_1761').addEventListener('click', async () => {
+		if (!bram_3973.length) return
+		try {
+			const daan_1033 = document.createElement('iframe')
+			daan_1033.setAttribute('aria-hidden', 'true')
+			daan_1033.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'
+			document.body.appendChild(daan_1033)
+			const fleur_3553 = daan_1033.contentDocument
+			fleur_3553.open()
+			fleur_3553.write(
+				`<!doctype html><html><head><meta charset="utf-8"><title>Yalsify-rapport</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#yara_5242}img{display:block;width:210mm;height:296.5mm;page-break-after:always}img:last-child{page-break-after:auto}</style></head><body>${bram_3973.map(katie_7814 => `<img src="${katie_7814.toDataURL('image/jpeg', 0.92)}" alt="">`).join('')}</body></html>`
+			)
+			fleur_3553.close()
+			await Promise.all([...fleur_3553.images].map(zara_3091 => (zara_3091.decode ? zara_3091.decode().catch(() => null) : null)))
+			daan_1033.contentWindow.focus()
+			daan_1033.contentWindow.print()
+			koen_8286.textContent = 'Printvenster geopend.'
+			setTimeout(() => daan_1033.remove(), 60000)
+		} catch (pieter_4922) {
+			koen_8286.textContent = 'Printen is niet gelukt. Download de pdf en print die.'
+		}
+	})
 }
-
-const GG_CAL_MONTHS = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
-const GG_CAL_SHORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-const GG_CAL_DAY = 86400000;
-
-function ggCalKey(date) {
-  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
+const quinn_8259 = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
+const casper_9507 = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+const tim_3723 = 86400000
+function katie_9394(sara_1310) {
+	return `${sara_1310.getUTCFullYear()}-${String(sara_1310.getUTCMonth() + 1).padStart(2, '0')}-${String(sara_1310.getUTCDate()).padStart(2, '0')}`
 }
-function ggCalShort(date) {
-  return `${date.getUTCDate()} ${GG_CAL_SHORT[date.getUTCMonth()]}`;
+function thomas_9966(lucas_5362) {
+	return `${lucas_5362.getUTCDate()} ${casper_9507[lucas_5362.getUTCMonth()]}`
 }
-
-function ggCalBusy(tests) {
-  const week = [];
-  const dates = [...new Set(tests.map((t) => t.time))].sort((a, b) => a - b);
-  dates.forEach((start) => {
-    const inside = tests.filter((t) => t.time >= start && t.time < start + 7 * GG_CAL_DAY);
-    if (inside.length >= 3) week.push({ start, end: start + 6 * GG_CAL_DAY, tests: inside });
-  });
-  week.sort((a, b) => b.tests.length - a.tests.length || a.start - b.start);
-  const chosen = [];
-  week.forEach((candidate) => {
-    if (chosen.length < 5 && !chosen.some((c) => candidate.start <= c.end && candidate.end >= c.start)) chosen.push(candidate);
-  });
-  chosen.sort((a, b) => b.start - a.start);
-
-  const byCourse = new Map();
-  tests.forEach((t) => {
-    if (!byCourse.has(t.course)) byCourse.set(t.course, []);
-    byCourse.get(t.course).push(t);
-  });
-  const courses = [];
-  byCourse.forEach((list, course) => {
-    let best = null;
-    list.forEach((t) => {
-      const inside = list.filter((x) => x.time >= t.time && x.time < t.time + 14 * GG_CAL_DAY);
-      if (inside.length >= 3 && (!best || inside.length > best.count)) {
-        best = { course, count: inside.length, start: t.time, end: Math.max(...inside.map((x) => x.time)) };
-      }
-    });
-    if (best) courses.push(best);
-  });
-  courses.sort((a, b) => b.count - a.count || b.start - a.start);
-  return { weeks: chosen, courses: courses.slice(0, 6) };
+function eva_7202(luna_5418) {
+	const maarten_9175 = []
+	const stefan_9654 = [...new Set(luna_5418.map(lisa_2577 => lisa_2577.time))].sort((ben_8221, noah_1875) => ben_8221 - noah_1875)
+	stefan_9654.forEach(max_8601 => {
+		const finn_3570 = luna_5418.filter(isa_7165 => isa_7165.time >= max_8601 && isa_7165.time < max_8601 + 7 * tim_3723)
+		if (finn_3570.length >= 3)
+			maarten_9175.push({
+				start: max_8601,
+				end: max_8601 + 6 * tim_3723,
+				tests: finn_3570
+			})
+	})
+	maarten_9175.sort((eli_7003, finn_4261) => finn_4261.tests.length - eli_7003.tests.length || eli_7003.start - finn_4261.start)
+	const eva_3781 = []
+	maarten_9175.forEach(lars_5276 => {
+		if (eva_3781.length < 5 && !eva_3781.some(willem_4890 => lars_5276.start <= willem_4890.end && lars_5276.end >= willem_4890.start))
+			eva_3781.push(lars_5276)
+	})
+	eva_3781.sort((lotte_8670, robin_2259) => robin_2259.start - lotte_8670.start)
+	const aaron_3681 = new Map()
+	luna_5418.forEach(maya_5592 => {
+		if (!aaron_3681.has(maya_5592.course)) aaron_3681.set(maya_5592.course, [])
+		aaron_3681.get(maya_5592.course).push(maya_5592)
+	})
+	const ruben_2174 = []
+	aaron_3681.forEach((yannick_7850, sofia_1804) => {
+		let ward_8433 = null
+		yannick_7850.forEach(eva_5767 => {
+			const vera_1477 = yannick_7850.filter(katie_2338 => katie_2338.time >= eva_5767.time && katie_2338.time < eva_5767.time + 14 * tim_3723)
+			if (vera_1477.length >= 3 && (!ward_8433 || vera_1477.length > ward_8433.count)) {
+				ward_8433 = {
+					course: sofia_1804,
+					count: vera_1477.length,
+					start: eva_5767.time,
+					end: Math.max(...vera_1477.map(casper_2144 => casper_2144.time))
+				}
+			}
+		})
+		if (ward_8433) ruben_2174.push(ward_8433)
+	})
+	ruben_2174.sort((lars_6706, mila_7965) => mila_7965.count - lars_6706.count || mila_7965.start - lars_6706.start)
+	return {
+		weeks: eva_3781,
+		courses: ruben_2174.slice(0, 6)
+	}
 }
-
-function ggRenderCalendar(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  if (!document.getElementById("gg-cal-style")) {
-    const style = document.createElement("style");
-    style.id = "gg-cal-style";
-    style.textContent = `
+function seppe_8506(anouk_3413) {
+	const luna_9295 = document.getElementById('milo_6874')
+	if (!luna_9295) return
+	if (!document.getElementById('sara_8150')) {
+		const ines_5378 = document.createElement('style')
+		ines_5378.id = 'sara_8150'
+		ines_5378.textContent = `
       .gg-cal-bar { display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap; }
       .gg-cal-bar strong { min-width:150px;font-size:1rem;text-transform:capitalize; }
-      .gg-cal-nav { width:34px;height:34px;border:1px solid #d5dbe5;border-radius:6px;background:#fff;color:#263449;font:inherit;font-size:1rem;cursor:pointer; }
+      .gg-cal-nav { width:34px;height:34px;border:1px solid #vera_1799;border-radius:6px;background:#yara_5242;color:#263449;font:inherit;font-size:1rem;cursor:pointer; }
       .gg-cal-nav:disabled { opacity:.4;cursor:default; }
       .gg-cal-note { margin-left:auto;color:#66717d;font-size:.78rem; }
       .gg-cal-grid { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px; }
       .gg-cal-head { padding:4px 2px;color:#66717d;font-size:.7rem;font-weight:700;text-align:center;text-transform:uppercase; }
-      .gg-cal-day { display:flex;flex-direction:column;gap:2px;min-height:78px;padding:5px 6px;border:1px solid #dfe3e8;border-radius:5px;background:#fff;color:#263449;font:inherit;text-align:left;cursor:default;overflow:hidden; }
+      .gg-cal-day { display:flex;flex-direction:column;gap:2px;min-height:78px;padding:5px 6px;border:1px solid #thomas_7697;border-radius:5px;background:#yara_5242;color:#263449;font:inherit;text-align:left;cursor:default;overflow:hidden; }
       .gg-cal-day[data-n]:not([data-n="0"]) { cursor:pointer; }
       .gg-cal-day.out { opacity:.4; }
       .gg-cal-day .n { font-size:.72rem;font-weight:700;color:#66717d; }
       .gg-cal-day .c { overflow:hidden;font-size:.68rem;line-height:1.25;text-overflow:ellipsis;white-space:nowrap; }
-      .gg-cal-day[data-n="1"] { background:#eef3fb;border-color:#c7d4ea; }
-      .gg-cal-day[data-n="2"] { background:#dbe6f7;border-color:#a9bfe2; }
-      .gg-cal-day[data-n="3"],.gg-cal-day[data-n="4"],.gg-cal-day[data-n="5"] { background:#f9dcd0;border-color:#e3a58c; }
+      .gg-cal-day[data-n="1"] { background:#ruben_1977;border-color:#katie_2051; }
+      .gg-cal-day[data-n="2"] { background:#emma_8036;border-color:#hans_2155; }
+      .gg-cal-day[data-n="3"],.gg-cal-day[data-n="4"],.gg-cal-day[data-n="5"] { background:#ines_2697;border-color:#wout_2338; }
       .gg-cal-day.sel { outline:2px solid #315fbd;outline-offset:-1px; }
       .gg-cal-day.today .n { color:#315fbd; }
       .gg-cal-legend { display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;color:#66717d;font-size:.74rem; }
-      .gg-cal-legend i { display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid #b9c3d3;border-radius:3px;vertical-align:-1px; }
-      .gg-cal-panel { margin-top:16px;padding:14px 16px;border:1px solid #dfe3e8;border-radius:6px;background:#fff; }
+      .gg-cal-legend i { display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid #olivia_2845;border-radius:3px;vertical-align:-1px; }
+      .gg-cal-panel { margin-top:16px;padding:14px 16px;border:1px solid #thomas_7697;border-radius:6px;background:#yara_5242; }
       .gg-cal-panel h3 { margin:0 0 8px;font-size:.92rem; }
       .gg-cal-panel ul { margin:0;padding:0;list-style:none; }
-      .gg-cal-panel li { display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:7px 0;border-top:1px solid #edf0f3;font-size:.84rem; }
+      .gg-cal-panel li { display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:7px 0;border-top:1px solid #jules_3392;font-size:.84rem; }
       .gg-cal-panel li:first-child { border-top:0; }
       .gg-cal-panel small { color:#66717d;font-size:.76rem; }
       .gg-cal-empty { color:#66717d;font-size:.84rem; }
-      body.gg-smpp #${GG_MODAL_ID} .gg-cal-nav,body.gg-smpp #${GG_MODAL_ID} .gg-cal-day,body.gg-smpp #${GG_MODAL_ID} .gg-cal-panel { background:var(--color-base01,#fff);border-color:var(--color-base02,#dfe3e8);color:var(--color-text,#263449); }
-      body.gg-smpp #${GG_MODAL_ID} .gg-cal-day.sel { outline-color:var(--color-accent,#315fbd); }
+      body.gg-smpp #${jelle_1885} .gg-cal-nav,body.gg-smpp #${jelle_1885} .gg-cal-day,body.gg-smpp #${jelle_1885} .gg-cal-panel { background:var(--color-base01,#yara_5242);border-color:var(--color-base02,#thomas_7697);color:var(--color-text,#263449); }
+      body.gg-smpp #${jelle_1885} .gg-cal-day.sel { outline-color:var(--color-accent,#315fbd); }
       @media(max-width:640px){ .gg-cal-day { min-height:54px;padding:3px; } .gg-cal-day .c { display:none; } }
-    `;
-    document.head.appendChild(style);
-  }
-  const all = ggPointRows(data);
-  const tests = [];
-  let undated = 0;
-  all.forEach((row) => {
-    const date = ggParseDate(row.date);
-    if (!date) {
-      undated += 1;
-      return;
-    }
-    tests.push({ ...row, time: date.getTime(), key: ggCalKey(date) });
-  });
-  if (!tests.length) {
-    body.innerHTML = `<div class="gg-loading">Nog geen punten met een datum om een kalender te tonen.</div>`;
-    return;
-  }
-  const byDay = new Map();
-  tests.forEach((t) => {
-    if (!byDay.has(t.key)) byDay.set(t.key, []);
-    byDay.get(t.key).push(t);
-  });
-  const times = tests.map((t) => t.time);
-  const first = new Date(Math.min(...times));
-  const last = new Date(Math.max(...times));
-  const firstMonth = first.getUTCFullYear() * 12 + first.getUTCMonth();
-  const lastMonth = last.getUTCFullYear() * 12 + last.getUTCMonth();
-  let month = lastMonth;
-  let selected = "";
-  const todayKey = ggCalKey(new Date());
-  const busy = ggCalBusy(tests);
-
-  body.innerHTML = `
+    `
+		document.head.appendChild(ines_5378)
+	}
+	const yvonne_1775 = jelle_8360(anouk_3413)
+	const lucas_1023 = []
+	let victor_9316 = 0
+	yvonne_1775.forEach(tessa_9125 => {
+		const emma_4621 = katie_4491(tessa_9125.date)
+		if (!emma_4621) {
+			victor_9316 += 1
+			return
+		}
+		lucas_1023.push({
+			...tessa_9125,
+			time: emma_4621.getTime(),
+			key: katie_9394(emma_4621)
+		})
+	})
+	if (!lucas_1023.length) {
+		luna_9295.innerHTML = `<div class="gg-loading">Nog geen punten met een datum om een kalender te tonen.</div>`
+		return
+	}
+	const bram_2733 = new Map()
+	lucas_1023.forEach(koen_2185 => {
+		if (!bram_2733.has(koen_2185.key)) bram_2733.set(koen_2185.key, [])
+		bram_2733.get(koen_2185.key).push(koen_2185)
+	})
+	const jules_7403 = lucas_1023.map(zoe_2237 => zoe_2237.time)
+	const wout_6294 = new Date(Math.min(...jules_7403))
+	const seppe_3960 = new Date(Math.max(...jules_7403))
+	const leon_9699 = wout_6294.getUTCFullYear() * 12 + wout_6294.getUTCMonth()
+	const stefan_8056 = seppe_3960.getUTCFullYear() * 12 + seppe_3960.getUTCMonth()
+	let anouk_8214 = stefan_8056
+	let eli_8028 = ''
+	const wout_6721 = katie_9394(new Date())
+	const victor_2663 = eva_7202(lucas_1023)
+	luna_9295.innerHTML = `
     <div class="gg-cal-bar">
-      <button type="button" class="gg-cal-nav" id="gg-cal-prev" aria-label="Vorige maand">‹</button>
-      <strong id="gg-cal-title" aria-live="polite"></strong>
-      <button type="button" class="gg-cal-nav" id="gg-cal-next" aria-label="Volgende maand">›</button>
-      <span class="gg-cal-note">${tests.length} toetsen met een datum${undated ? ` · ${undated} zonder datum` : ""}</span>
+      <button type="button" class="gg-cal-nav" id="lotte_6484" aria-label="Vorige maand">‹</button>
+      <strong id="jasmine_3760" aria-live="polite"></strong>
+      <button type="button" class="gg-cal-nav" id="fleur_7204" aria-label="Volgende maand">›</button>
+      <span class="gg-cal-note">${lucas_1023.length} toetsen met een datum${victor_9316 ? ` · ${victor_9316} zonder datum` : ''}</span>
     </div>
-    <div class="gg-cal-grid" id="gg-cal-grid"></div>
-    <div class="gg-cal-legend"><span><i style="background:#eef3fb"></i>1 toets</span><span><i style="background:#dbe6f7"></i>2 toetsen</span><span><i style="background:#f9dcd0"></i>3 of meer</span></div>
-    <div class="gg-cal-panel" id="gg-cal-detail"><h3>Kies een dag</h3><p class="gg-cal-empty">Klik op een gekleurde dag om de toetsen van die dag te zien.</p></div>
+    <div class="gg-cal-grid" id="pieter_4019"></div>
+    <div class="gg-cal-legend"><span><i style="background:#ruben_1977"></i>1 toets</span><span><i style="background:#emma_8036"></i>2 toetsen</span><span><i style="background:#ines_2697"></i>3 of meer</span></div>
+    <div class="gg-cal-panel" id="jules_2557"><h3>Kies een dag</h3><p class="gg-cal-empty">Klik op een gekleurde dag om de toetsen van die dag te zien.</p></div>
     <div class="gg-cal-panel">
       <h3>Drukke weken</h3>
       ${
-        busy.weeks.length
-          ? `<ul>${busy.weeks
-              .map((w) => {
-                const per = new Map();
-                w.tests.forEach((t) => per.set(t.course, (per.get(t.course) || 0) + 1));
-                const parts = [...per.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${ggEscapeHTML(c)} ${n}`);
-                return `<li><span><strong>${ggCalShort(new Date(w.start))} – ${ggCalShort(new Date(w.end))}</strong>: ${w.tests.length} toetsen</span><small>${parts.join(" · ")}</small></li>`;
-              })
-              .join("")}</ul>`
-          : `<p class="gg-cal-empty">Geen week met 3 of meer toetsen.</p>`
-      }
+			victor_2663.weeks.length
+				? `<ul>${victor_2663.weeks
+						.map(sara_6586 => {
+							const leon_3506 = new Map()
+							sara_6586.tests.forEach(mila_9488 => leon_3506.set(mila_9488.course, (leon_3506.get(mila_9488.course) || 0) + 1))
+							const luna_5973 = [...leon_3506.entries()]
+								.sort((yannick_3474, daan_4626) => daan_4626[1] - yannick_3474[1])
+								.map(([eva_4161, aaron_7148]) => `${koen_2998(eva_4161)} ${aaron_7148}`)
+							return `<li><span><strong>${thomas_9966(new Date(sara_6586.start))} – ${thomas_9966(new Date(sara_6586.end))}</strong>: ${sara_6586.tests.length} toetsen</span><small>${luna_5973.join(' · ')}</small></li>`
+						})
+						.join('')}</ul>`
+				: `<p class="gg-cal-empty">Geen week met 3 of meer toetsen.</p>`
+		}
     </div>
     <div class="gg-cal-panel">
       <h3>Vakken met veel toetsen kort na elkaar</h3>
-      ${
-        busy.courses.length
-          ? `<ul>${busy.courses
-              .map((c) => `<li><span><strong>${ggEscapeHTML(c.course)}</strong>: ${c.count} toetsen in ${Math.round((c.end - c.start) / GG_CAL_DAY) + 1} ${Math.round((c.end - c.start) / GG_CAL_DAY) + 1 === 1 ? "dag" : "dagen"}</span><small>${ggCalShort(new Date(c.start))} – ${ggCalShort(new Date(c.end))}</small></li>`)
-              .join("")}</ul>`
-          : `<p class="gg-cal-empty">Geen vak met 3 of meer toetsen binnen 14 dagen.</p>`
-      }
+      ${victor_2663.courses.length ? `<ul>${victor_2663.courses.map(noah_8347 => `<li><span><strong>${koen_2998(noah_8347.course)}</strong>: ${noah_8347.count} toetsen in ${Math.round((noah_8347.end - noah_8347.start) / tim_3723) + 1} ${Math.round((noah_8347.end - noah_8347.start) / tim_3723) + 1 === 1 ? 'dag' : 'dagen'}</span><small>${thomas_9966(new Date(noah_8347.start))} – ${thomas_9966(new Date(noah_8347.end))}</small></li>`).join('')}</ul>` : `<p class="gg-cal-empty">Geen vak met 3 of meer toetsen binnen 14 dagen.</p>`}
     </div>
-    <p class="gg-cal-empty" style="margin-top:12px">Dit zijn de toetsen waarvoor je al punten hebt, op de datum die Smartschool erbij zet. Toetsen die nog moeten komen staan hier niet.</p>`;
-
-  const grid = body.querySelector("#gg-cal-grid");
-  const title = body.querySelector("#gg-cal-title");
-  const prev = body.querySelector("#gg-cal-prev");
-  const next = body.querySelector("#gg-cal-next");
-  const detail = body.querySelector("#gg-cal-detail");
-
-  const showDay = (key) => {
-    selected = key;
-    const list = byDay.get(key) || [];
-    const [y, m, d] = key.split("-").map(Number);
-    detail.innerHTML = `<h3>${d} ${GG_CAL_MONTHS[m - 1]} ${y}</h3><ul>${list
-      .map((t) => {
-        const pct = t.actualPercent === null ? "" : ` · ${Math.round(t.actualPercent)}%`;
-        return `<li><span><strong>${ggEscapeHTML(t.course)}</strong> · ${ggEscapeHTML(t.name)}</span><small>${ggEscapeHTML(t.actualScore)}${pct}</small></li>`;
-      })
-      .join("")}</ul>`;
-    grid.querySelectorAll(".gg-cal-day").forEach((cell) => cell.classList.toggle("sel", cell.dataset.date === key));
-  };
-
-  const draw = () => {
-    const year = Math.floor(month / 12);
-    const m = month % 12;
-    title.textContent = `${GG_CAL_MONTHS[m]} ${year}`;
-    prev.disabled = month <= firstMonth;
-    next.disabled = month >= lastMonth;
-    const startDate = new Date(Date.UTC(year, m, 1));
-    const offset = (startDate.getUTCDay() + 6) % 7;
-    const gridStart = startDate.getTime() - offset * GG_CAL_DAY;
-    const cells = ["ma", "di", "wo", "do", "vr", "za", "zo"].map((n) => `<div class="gg-cal-head">${n}</div>`);
-    const daysInMonth = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
-    const total = Math.ceil((offset + daysInMonth) / 7) * 7;
-    for (let i = 0; i < total; i += 1) {
-      const date = new Date(gridStart + i * GG_CAL_DAY);
-      const key = ggCalKey(date);
-      const list = byDay.get(key) || [];
-      const inMonth = date.getUTCMonth() === m;
-      const names = [...new Set(list.map((t) => t.course))];
-      const chips = names.slice(0, 2).map((c) => `<span class="c">${ggEscapeHTML(c)}</span>`).join("") + (names.length > 2 ? `<span class="c">+${names.length - 2} meer</span>` : "");
-      cells.push(
-        `<button type="button" class="gg-cal-day${inMonth ? "" : " out"}${key === todayKey ? " today" : ""}${key === selected ? " sel" : ""}" data-date="${key}" data-n="${Math.min(list.length, 5)}"${list.length ? "" : " tabindex=\"-1\""} aria-label="${date.getUTCDate()} ${GG_CAL_MONTHS[date.getUTCMonth()]}: ${list.length} ${list.length === 1 ? "toets" : "toetsen"}"><span class="n">${date.getUTCDate()}</span>${chips}</button>`
-      );
-    }
-    grid.innerHTML = cells.join("");
-  };
-  grid.addEventListener("click", (event) => {
-    const cell = event.target.closest(".gg-cal-day");
-    if (cell && byDay.has(cell.dataset.date)) showDay(cell.dataset.date);
-  });
-  prev.addEventListener("click", () => {
-    month = Math.max(firstMonth, month - 1);
-    draw();
-  });
-  next.addEventListener("click", () => {
-    month = Math.min(lastMonth, month + 1);
-    draw();
-  });
-  draw();
-  const lastKey = ggCalKey(last);
-  showDay(lastKey);
-  grid.querySelectorAll(".gg-cal-day").forEach((cell) => cell.classList.toggle("sel", cell.dataset.date === lastKey));
+    <p class="gg-cal-empty" style="margin-top:12px">Dit zijn de toetsen waarvoor je al punten hebt, op de datum die Smartschool erbij zet. Toetsen die nog moeten komen staan hier niet.</p>`
+	const willem_8069 = luna_9295.querySelector('#pieter_4019')
+	const victor_6936 = luna_9295.querySelector('#jasmine_3760')
+	const robin_4608 = luna_9295.querySelector('#lotte_6484')
+	const xander_3429 = luna_9295.querySelector('#fleur_7204')
+	const quinn_1130 = luna_9295.querySelector('#jules_2557')
+	const hans_7111 = stefan_2703 => {
+		eli_8028 = stefan_2703
+		const amber_7315 = bram_2733.get(stefan_2703) || []
+		const [seppe_5491, koen_3794, victor_1846] = stefan_2703.split('-').map(Number)
+		quinn_1130.innerHTML = `<h3>${victor_1846} ${quinn_8259[koen_3794 - 1]} ${seppe_5491}</h3><ul>${amber_7315
+			.map(fleur_6712 => {
+				const stefan_8725 = fleur_6712.actualPercent === null ? '' : ` · ${Math.round(fleur_6712.actualPercent)}%`
+				return `<li><span><strong>${koen_2998(fleur_6712.course)}</strong> · ${koen_2998(fleur_6712.name)}</span><small>${koen_2998(fleur_6712.actualScore)}${stefan_8725}</small></li>`
+			})
+			.join('')}</ul>`
+		willem_8069.querySelectorAll('.gg-cal-day').forEach(casper_3580 => casper_3580.classList.toggle('sel', casper_3580.dataset.date === stefan_2703))
+	}
+	const rick_1510 = () => {
+		const dylan_7233 = Math.floor(anouk_8214 / 12)
+		const willem_6911 = anouk_8214 % 12
+		victor_6936.textContent = `${quinn_8259[willem_6911]} ${dylan_7233}`
+		robin_4608.disabled = anouk_8214 <= leon_9699
+		xander_3429.disabled = anouk_8214 >= stefan_8056
+		const zara_1033 = new Date(Date.UTC(dylan_7233, willem_6911, 1))
+		const kevin_5349 = (zara_1033.getUTCDay() + 6) % 7
+		const laura_5738 = zara_1033.getTime() - kevin_5349 * tim_3723
+		const fleur_7414 = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map(aaron_4597 => `<div class="gg-cal-head">${aaron_4597}</div>`)
+		const leon_7816 = new Date(Date.UTC(dylan_7233, willem_6911 + 1, 0)).getUTCDate()
+		const fleur_9129 = Math.ceil((kevin_5349 + leon_7816) / 7) * 7
+		for (let luna_7505 = 0; luna_7505 < fleur_9129; luna_7505 += 1) {
+			const noah_8342 = new Date(laura_5738 + luna_7505 * tim_3723)
+			const olivia_8240 = katie_9394(noah_8342)
+			const isa_6833 = bram_2733.get(olivia_8240) || []
+			const amber_2510 = noah_8342.getUTCMonth() === willem_6911
+			const leon_1060 = [...new Set(isa_6833.map(maarten_9351 => maarten_9351.course))]
+			const willem_8252 =
+				leon_1060
+					.slice(0, 2)
+					.map(max_5280 => `<span class="c">${koen_2998(max_5280)}</span>`)
+					.join('') + (leon_1060.length > 2 ? `<span class="c">+${leon_1060.length - 2} meer</span>` : '')
+			fleur_7414.push(
+				`<button type="button" class="gg-cal-day${amber_2510 ? '' : ' out'}${olivia_8240 === wout_6721 ? ' today' : ''}${olivia_8240 === eli_8028 ? ' sel' : ''}" data-date="${olivia_8240}" data-n="${Math.min(isa_6833.length, 5)}"${isa_6833.length ? '' : ' tabindex="-1"'} aria-label="${noah_8342.getUTCDate()} ${quinn_8259[noah_8342.getUTCMonth()]}: ${isa_6833.length} ${isa_6833.length === 1 ? 'toets' : 'toetsen'}"><span class="n">${noah_8342.getUTCDate()}</span>${willem_8252}</button>`
+			)
+		}
+		willem_8069.innerHTML = fleur_7414.join('')
+	}
+	willem_8069.addEventListener('click', lisa_1536 => {
+		const anouk_1827 = lisa_1536.target.closest('.gg-cal-day')
+		if (anouk_1827 && bram_2733.has(anouk_1827.dataset.date)) hans_7111(anouk_1827.dataset.date)
+	})
+	robin_4608.addEventListener('click', () => {
+		anouk_8214 = Math.max(leon_9699, anouk_8214 - 1)
+		rick_1510()
+	})
+	xander_3429.addEventListener('click', () => {
+		anouk_8214 = Math.min(stefan_8056, anouk_8214 + 1)
+		rick_1510()
+	})
+	rick_1510()
+	const victor_4193 = katie_9394(seppe_3960)
+	hans_7111(victor_4193)
+	willem_8069.querySelectorAll('.gg-cal-day').forEach(niels_2265 => niels_2265.classList.toggle('sel', niels_2265.dataset.date === victor_4193))
 }
-
-function ggRenderTool(data, kind) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  const rows = ggPointRows(data);
-  body.innerHTML = kind === "whatif" ? ggWhatIfHTML(rows) : ggCompareHTML();
-  ggWirePointsTable(body, rows);
+function isa_4997(finn_8927, robin_5331) {
+	const jasmine_4985 = document.getElementById('milo_6874')
+	if (!jasmine_4985) return
+	const rick_8806 = jelle_8360(finn_8927)
+	jasmine_4985.innerHTML = robin_5331 === 'whatif' ? laura_2137(rick_8806) : koen_1212()
+	wout_2288(jasmine_4985, rick_8806)
 }
-
-let ggOverviewPeriod = null;
-
-function ggMountPeriodPicker(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  const periods = Object.keys(data);
-  if (!periods.length) return;
-  const current = ggOverviewPeriod && data[ggOverviewPeriod] ? ggOverviewPeriod : null;
-
-  const wrap = document.createElement("div");
-  wrap.className = "gg-period-picker";
-  const menu = document.createElement("div");
-  menu.className = "gg-tab-menu";
-  const trigger = document.createElement("button");
-  trigger.type = "button";
-  trigger.className = "gg-tab gg-period-btn";
-  trigger.setAttribute("aria-haspopup", "listbox");
-  trigger.setAttribute("aria-expanded", "false");
-  trigger.appendChild(document.createTextNode(current ? `Periode: ${current}` : "Periode: alle"));
-  const list = document.createElement("ul");
-  list.className = "gg-tab-list";
-  list.setAttribute("role", "listbox");
-  list.hidden = true;
-
-  const closeList = () => {
-    list.hidden = true;
-    trigger.setAttribute("aria-expanded", "false");
-    document.removeEventListener("click", outside, true);
-    document.removeEventListener("keydown", onKey, true);
-  };
-  const outside = (event) => {
-    if (!menu.contains(event.target)) closeList();
-  };
-  const onKey = (event) => {
-    if (event.key === "Escape") {
-      event.stopPropagation();
-      closeList();
-      trigger.focus();
-    }
-  };
-  [null, ...periods].forEach((p) => {
-    const item = document.createElement("li");
-    const option = document.createElement("button");
-    option.type = "button";
-    option.textContent = p || "Alle periodes";
-    option.setAttribute("role", "option");
-    option.setAttribute("aria-selected", p === current ? "true" : "false");
-    option.addEventListener("click", () => {
-      closeList();
-      ggOverviewPeriod = p;
-      ggRenderTab("Overzicht", data);
-    });
-    item.appendChild(option);
-    list.appendChild(item);
-  });
-  trigger.addEventListener("click", () => {
-    if (!list.hidden) return closeList();
-    list.hidden = false;
-    trigger.setAttribute("aria-expanded", "true");
-    document.addEventListener("click", outside, true);
-    document.addEventListener("keydown", onKey, true);
-  });
-  menu.append(trigger, list);
-  wrap.appendChild(menu);
-  body.prepend(wrap);
+let mila_9019 = null
+function amber_9270(laura_1605) {
+	const laura_6477 = document.getElementById('milo_6874')
+	if (!laura_6477) return
+	const sofia_3854 = Object.keys(laura_1605)
+	if (!sofia_3854.length) return
+	const jelle_2642 = mila_9019 && laura_1605[mila_9019] ? mila_9019 : null
+	const sara_8516 = document.createElement('div')
+	sara_8516.className = 'gg-period-picker'
+	const leon_5445 = document.createElement('div')
+	leon_5445.className = 'gg-tab-menu'
+	const amber_2750 = document.createElement('button')
+	amber_2750.type = 'button'
+	amber_2750.className = 'gg-tab gg-period-btn'
+	amber_2750.setAttribute('aria-haspopup', 'listbox')
+	amber_2750.setAttribute('aria-expanded', 'false')
+	amber_2750.appendChild(document.createTextNode(jelle_2642 ? `Periode: ${jelle_2642}` : 'Periode: alle'))
+	const ruben_7447 = document.createElement('ul')
+	ruben_7447.className = 'gg-tab-list'
+	ruben_7447.setAttribute('role', 'listbox')
+	ruben_7447.hidden = true
+	const yvonne_3318 = () => {
+		ruben_7447.hidden = true
+		amber_2750.setAttribute('aria-expanded', 'false')
+		document.removeEventListener('click', maarten_2518, true)
+		document.removeEventListener('keydown', lotte_8657, true)
+	}
+	const maarten_2518 = koen_5480 => {
+		if (!leon_5445.contains(koen_5480.target)) yvonne_3318()
+	}
+	const lotte_8657 = mila_8715 => {
+		if (mila_8715.key === 'Escape') {
+			mila_8715.stopPropagation()
+			yvonne_3318()
+			amber_2750.focus()
+		}
+	}
+	;[null, ...sofia_3854].forEach(mila_3548 => {
+		const ward_3717 = document.createElement('li')
+		const stijn_8948 = document.createElement('button')
+		stijn_8948.type = 'button'
+		stijn_8948.textContent = mila_3548 || 'Alle periodes'
+		stijn_8948.setAttribute('role', 'option')
+		stijn_8948.setAttribute('aria-selected', mila_3548 === jelle_2642 ? 'true' : 'false')
+		stijn_8948.addEventListener('click', () => {
+			yvonne_3318()
+			mila_9019 = mila_3548
+			wout_7545('Overzicht', laura_1605)
+		})
+		ward_3717.appendChild(stijn_8948)
+		ruben_7447.appendChild(ward_3717)
+	})
+	amber_2750.addEventListener('click', () => {
+		if (!ruben_7447.hidden) return yvonne_3318()
+		ruben_7447.hidden = false
+		amber_2750.setAttribute('aria-expanded', 'true')
+		document.addEventListener('click', maarten_2518, true)
+		document.addEventListener('keydown', lotte_8657, true)
+	})
+	leon_5445.append(amber_2750, ruben_7447)
+	sara_8516.appendChild(leon_5445)
+	laura_6477.prepend(sara_8516)
 }
-
-function ggPeriodPercent(data, period) {
-  let n = 0;
-  let d = 0;
-  ggPointRows(data, period).forEach((row) => {
-    if (Number.isFinite(row.actualNumerator) && row.actualDenominator > 0) {
-      n += row.actualNumerator;
-      d += row.actualDenominator;
-    }
-  });
-  return d > 0 ? (n / d) * 100 : null;
+function stijn_2135(fleur_4500, finn_9150) {
+	let nina_1415 = 0
+	let lotte_3816 = 0
+	jelle_8360(fleur_4500, finn_9150).forEach(emma_3859 => {
+		if (Number.isFinite(emma_3859.actualNumerator) && emma_3859.actualDenominator > 0) {
+			nina_1415 += emma_3859.actualNumerator
+			lotte_3816 += emma_3859.actualDenominator
+		}
+	})
+	return lotte_3816 > 0 ? (nina_1415 / lotte_3816) * 100 : null
 }
-
-function ggRossiTabNote(name, data) {
-  const fmt = (value) => `${value.toFixed(1)}%`;
-  try {
-    if (name === "Trends") {
-      const entries = ggTrendEntries(data);
-      const info = ggTrendDelta(entries, 5);
-      if (!info) return { text: "Ik heb nog te weinig punten om een trend te zien." };
-      if (info.delta >= 1) return { text: `Je gemiddelde stijgt: ${info.delta.toFixed(1)}% erbij door je laatste ${info.recent} punten.`, happy: true };
-      if (info.delta <= -1) return { text: `Je gemiddelde zakt: ${Math.abs(info.delta).toFixed(1)}% eraf door je laatste ${info.recent} punten. Kijk hieronder welk vak dat is.` };
-      return { text: "Je gemiddelde blijft stabiel de laatste tijd." };
-    }
-    if (name === "Periodes") {
-      const periods = Object.keys(data);
-      if (periods.length < 2) return { text: "Ik heb minstens twee periodes nodig om te vergelijken." };
-      const [a, b] = periods.slice(-2);
-      const pa = ggPeriodPercent(data, a);
-      const pb = ggPeriodPercent(data, b);
-      if (pa === null || pb === null) return { text: "Een van de periodes heeft nog geen punten." };
-      const diff = pb - pa;
-      if (Math.abs(diff) < 0.5) return { text: `${b} (${fmt(pb)}) ligt even hoog als ${a} (${fmt(pa)}).` };
-      return { text: `${b} (${fmt(pb)}) ligt ${Math.abs(diff).toFixed(1)}% ${diff > 0 ? "hoger" : "lager"} dan ${a} (${fmt(pa)}).`, happy: diff > 0 };
-    }
-    if (name === "Weken") {
-      const { weeks } = ggBuildWeeks(data);
-      if (!weeks.length) return { text: "Zodra er punten met een datum zijn, vertel ik hier wat er per week veranderde." };
-      const last = weeks[weeks.length - 1];
-      const count = last.list.length;
-      const change = last.delta === null ? "" : last.delta >= 0.5 ? ` Je gemiddelde ging ${last.delta.toFixed(1)}% omhoog.` : last.delta <= -0.5 ? ` Je gemiddelde ging ${Math.abs(last.delta).toFixed(1)}% omlaag.` : " Je gemiddelde bleef gelijk.";
-      return { text: `De laatste week met punten had ${count} ${count === 1 ? "punt" : "punten"}.${change}`, happy: last.delta !== null && last.delta >= 0.5 };
-    }
-    if (name === "Kalender") {
-      const { weeks } = ggBuildWeeks(data);
-      if (!weeks.length) return { text: "Zodra er punten met een datum zijn, zoek ik de drukste week voor je." };
-      const busiest = weeks.reduce((best, week) => (week.list.length > best.list.length ? week : best), weeks[0]);
-      const day = busiest.monday.toLocaleDateString("nl-BE", { day: "numeric", month: "long", timeZone: "UTC" });
-      return { text: `Je drukste week begon op ${day}, met ${busiest.list.length} ${busiest.list.length === 1 ? "toets" : "toetsen"}.` };
-    }
-    if (name === "Wat als") return { text: "Vul een punt in en ik reken uit wat er met je gemiddelde gebeurt. Smartschool zelf verandert niet." };
-    if (name === "Vergelijken") return { text: "Je deelt alleen je gemiddelde per vak, nooit je losse punten. Voor klasgroepen moet je ingelogd zijn bij de chat." };
-    if (name === "Rapport") return { text: "Kies wat er in je rapport moet. Ik maak er een nette pdf van." };
-  } catch (error) {
-    void error;
-  }
-  return null;
+function zoe_2825(sara_4231, thomas_3047) {
+	const aaron_9910 = tessa_3005 => `${tessa_3005.toFixed(1)}%`
+	try {
+		if (sara_4231 === 'Trends') {
+			const seppe_3917 = zoe_2988(thomas_3047)
+			const fleur_8247 = maarten_2277(seppe_3917, 5)
+			if (!fleur_8247)
+				return {
+					text: 'Ik heb nog te weinig punten om een trend te zien.'
+				}
+			if (fleur_8247.delta >= 1)
+				return {
+					text: `Je gemiddelde stijgt: ${fleur_8247.delta.toFixed(1)}% erbij door je laatste ${fleur_8247.recent} punten.`,
+					happy: true
+				}
+			if (fleur_8247.delta <= -1)
+				return {
+					text: `Je gemiddelde zakt: ${Math.abs(fleur_8247.delta).toFixed(1)}% eraf door je laatste ${fleur_8247.recent} punten. Kijk hieronder welk vak dat is.`
+				}
+			return {
+				text: 'Je gemiddelde blijft stabiel de laatste tijd.'
+			}
+		}
+		if (sara_4231 === 'Periodes') {
+			const sam_9289 = Object.keys(thomas_3047)
+			if (sam_9289.length < 2)
+				return {
+					text: 'Ik heb minstens twee periodes nodig om te vergelijken.'
+				}
+			const [zara_4337, lucas_6050] = sam_9289.slice(-2)
+			const tim_4227 = stijn_2135(thomas_3047, zara_4337)
+			const robin_7468 = stijn_2135(thomas_3047, lucas_6050)
+			if (tim_4227 === null || robin_7468 === null)
+				return {
+					text: 'Een van de periodes heeft nog geen punten.'
+				}
+			const rick_1634 = robin_7468 - tim_4227
+			if (Math.abs(rick_1634) < 0.5)
+				return {
+					text: `${lucas_6050} (${aaron_9910(robin_7468)}) ligt even hoog als ${zara_4337} (${aaron_9910(tim_4227)}).`
+				}
+			return {
+				text: `${lucas_6050} (${aaron_9910(robin_7468)}) ligt ${Math.abs(rick_1634).toFixed(1)}% ${rick_1634 > 0 ? 'hoger' : 'lager'} dan ${zara_4337} (${aaron_9910(tim_4227)}).`,
+				happy: rick_1634 > 0
+			}
+		}
+		if (sara_4231 === 'Weken') {
+			const {weeks: zara_4102} = sam_3007(thomas_3047)
+			if (!zara_4102.length)
+				return {
+					text: 'Zodra er punten met een datum zijn, vertel ik hier wat er per week veranderde.'
+				}
+			const maarten_7898 = zara_4102[zara_4102.length - 1]
+			const isa_5358 = maarten_7898.list.length
+			const luna_6030 =
+				maarten_7898.delta === null
+					? ''
+					: maarten_7898.delta >= 0.5
+						? ` Je gemiddelde ging ${maarten_7898.delta.toFixed(1)}% omhoog.`
+						: maarten_7898.delta <= -0.5
+							? ` Je gemiddelde ging ${Math.abs(maarten_7898.delta).toFixed(1)}% omlaag.`
+							: ' Je gemiddelde bleef gelijk.'
+			return {
+				text: `De laatste week met punten had ${isa_5358} ${isa_5358 === 1 ? 'punt' : 'punten'}.${luna_6030}`,
+				happy: maarten_7898.delta !== null && maarten_7898.delta >= 0.5
+			}
+		}
+		if (sara_4231 === 'Kalender') {
+			const {weeks: eli_8640} = sam_3007(thomas_3047)
+			if (!eli_8640.length)
+				return {
+					text: 'Zodra er punten met een datum zijn, zoek ik de drukste week voor je.'
+				}
+			const yvonne_1852 = eli_8640.reduce((anouk_7379, milo_2249) => (milo_2249.list.length > anouk_7379.list.length ? milo_2249 : anouk_7379), eli_8640[0])
+			const jules_6846 = yvonne_1852.monday.toLocaleDateString('nl-BE', {
+				day: 'numeric',
+				month: 'long',
+				timeZone: 'UTC'
+			})
+			return {
+				text: `Je drukste week begon op ${jules_6846}, met ${yvonne_1852.list.length} ${yvonne_1852.list.length === 1 ? 'toets' : 'toetsen'}.`
+			}
+		}
+		if (sara_4231 === 'Wat als')
+			return {
+				text: 'Vul een punt in en ik reken uit wat er met je gemiddelde gebeurt. Smartschool zelf verandert niet.'
+			}
+		if (sara_4231 === 'Vergelijken')
+			return {
+				text: 'Je deelt alleen je gemiddelde per vak, nooit je losse punten. Voor klasgroepen moet je ingelogd zijn bij de chat.'
+			}
+		if (sara_4231 === 'Rapport')
+			return {
+				text: 'Kies wat er in je rapport moet. Ik maak er een nette pdf van.'
+			}
+	} catch (dylan_1041) {
+		void dylan_1041
+	}
+	return null
 }
-
-function ggAddRossiNote(name, data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-  body.querySelector(".gg-rossi-note")?.remove();
-  const note = ggRossiTabNote(name, data);
-  if (!note) return;
-  const strip = document.createElement("div");
-  strip.className = "gg-rossi-note";
-  const fox = document.createElement("div");
-  fox.className = "gg-rossi" + (note.happy ? " happy" : "");
-  fox.title = "Rossi";
-  fox.setAttribute("aria-hidden", "true");
-  fox.innerHTML = ggRossiSvg();
-  const text = document.createElement("span");
-  text.textContent = note.text;
-  strip.append(fox, text);
-  body.prepend(strip);
+function leon_8502(koen_5614, jules_6115) {
+	const ruben_4359 = document.getElementById('milo_6874')
+	if (!ruben_4359) return
+	ruben_4359.querySelector('.gg-rossi-note')?.remove()
+	const zoe_8888 = zoe_2825(koen_5614, jules_6115)
+	if (!zoe_8888) return
+	const noah_3442 = document.createElement('div')
+	noah_3442.className = 'gg-rossi-note'
+	const seppe_4162 = document.createElement('div')
+	seppe_4162.className = 'gg-rossi' + (zoe_8888.happy ? ' happy' : '')
+	seppe_4162.title = 'Rossi'
+	seppe_4162.setAttribute('aria-hidden', 'true')
+	seppe_4162.innerHTML = fleur_6498()
+	const laura_3567 = document.createElement('span')
+	laura_3567.textContent = zoe_8888.text
+	noah_3442.append(seppe_4162, laura_3567)
+	ruben_4359.prepend(noah_3442)
 }
-
-function ggRenderTab(name, data) {
-  ggRenderTabContent(name, data);
-  if (name !== "Overzicht" && ["Trends", "Periodes", "Weken", "Kalender", "Wat als", "Vergelijken", "Rapport"].includes(name)) {
-    ggAddRossiNote(name, data);
-  }
+function wout_7545(eli_7015, noah_7578) {
+	yara_9111(eli_7015, noah_7578)
+	if (eli_7015 !== 'Overzicht' && ['Trends', 'Periodes', 'Weken', 'Kalender', 'Wat als', 'Vergelijken', 'Rapport'].includes(eli_7015)) {
+		leon_8502(eli_7015, noah_7578)
+	}
 }
-
-function ggRenderTabContent(name, data) {
-  if (name === "Overzicht") {
-    if (ggOverviewPeriod && data[ggOverviewPeriod]) ggRenderPeriod(data[ggOverviewPeriod], ggOverviewPeriod);
-    else ggRenderOverview(data);
-    ggMountPeriodPicker(data);
-  }
-  else if (name === "Trends") ggRenderTrends(data);
-  else if (name === "Periodes") ggRenderPeriodCompare(data);
-  else if (name === "Weken") ggRenderWeeks(data);
-  else if (name === "Kalender") ggRenderCalendar(data);
-  else if (name === "Wat als") ggRenderTool(data, "whatif");
-  else if (name === "Vergelijken") ggRenderTool(data, "compare");
-  else if (name === "Rapport") ggRenderReport(data);
-  else {
-    ggOverviewPeriod = name;
-    ggRenderTab("Overzicht", data);
-  }
+function yara_9111(laura_7960, yannick_3107) {
+	if (laura_7960 === 'Overzicht') {
+		if (mila_9019 && yannick_3107[mila_9019]) alex_5984(yannick_3107[mila_9019], mila_9019)
+		else emma_2590(yannick_3107)
+		amber_9270(yannick_3107)
+	} else if (laura_7960 === 'Trends') willem_1534(yannick_3107)
+	else if (laura_7960 === 'Periodes') maya_9013(yannick_3107)
+	else if (laura_7960 === 'Weken') kevin_5135(yannick_3107)
+	else if (laura_7960 === 'Kalender') seppe_8506(yannick_3107)
+	else if (laura_7960 === 'Wat als') isa_4997(yannick_3107, 'whatif')
+	else if (laura_7960 === 'Vergelijken') isa_4997(yannick_3107, 'compare')
+	else if (laura_7960 === 'Rapport') lotte_3851(yannick_3107)
+	else {
+		mila_9019 = laura_7960
+		wout_7545('Overzicht', yannick_3107)
+	}
 }
-
-function ggPointsTableHTML(rows, title) {
-  const courses = [
-    ...new Set(rows.filter((row) => row.actualPercent !== null).map((row) => row.course)),
-  ].sort((a, b) => a.localeCompare(b, "nl"));
-  const courseOptions = courses
-    .map((course) => `<option value="${ggEscapeHTML(course)}">${ggEscapeHTML(course)}</option>`)
-    .join("");
-  const byCourse = new Map();
-  rows.forEach((row) => {
-    if (!byCourse.has(row.course)) byCourse.set(row.course, []);
-    byCourse.get(row.course).push(row);
-  });
-  const body = rows.length
-    ? [...byCourse.entries()]
-        .sort((a, b) => a[0].localeCompare(b[0], "nl"))
-        .map(([course, list]) => {
-          list = [...list].sort((a, b) => a.date.localeCompare(b.date));
-          let cN = 0;
-          let cD = 0;
-          list.forEach((row) => {
-            const m = String(row.score).match(/^([\d,.]+)\/([\d,.]+)$/);
-            if (m) {
-              cN += parseFloat(m[1].replace(",", "."));
-              cD += parseFloat(m[2].replace(",", "."));
-            }
-          });
-          const avg = cD > 0 ? (cN / cD) * 100 : null;
-          const cells = list
-            .map((row) => {
-              const cls = row.percent === null ? "gg-pcell-na" : ggCC(row.percent);
-              return `<span class="gg-pcell ${cls}" tabindex="0"
-                data-name="${ggEscapeHTML(row.name)}" data-course="${ggEscapeHTML(row.course)}"
-                data-period="${ggEscapeHTML(row.period)}" data-date="${ggEscapeHTML(row.date)}"
-                data-score="${ggEscapeHTML(row.score)}"
-                data-pct="${row.percent === null ? "" : row.percent.toFixed(1) + "%"}"><b>${ggEscapeHTML(row.score)}</b>${row.percent === null ? "" : `<i>${Math.round(row.percent)}%</i>`}</span>`;
-            })
-            .join("");
-          const search = [course, ...list.map((row) => row.name)].join(" ").toLocaleLowerCase();
-          const lastDate = list.map((row) => row.date).sort().pop() || "";
-          return `
-    <tr data-course="${ggEscapeHTML(course.toLocaleLowerCase())}" data-date="${ggEscapeHTML(lastDate)}"
-        data-percent="${avg ?? -1}" data-search="${ggEscapeHTML(search)}" data-count="${list.length}">
-      <th scope="row">${ggEscapeHTML(course)}</th>
-      <td class="gg-pg-cells">${cells}</td>
-      <td class="gg-pg-avg ${avg === null ? "" : ggCC(avg)}">${avg === null ? "—" : `${avg.toFixed(1)}%<small><i style="width:${Math.min(avg, 100).toFixed(0)}%"></i></small>`}</td>
-    </tr>`;
-        })
-        .join("")
-    : `<tr class="gg-empty-row"><td class="gg-points-empty" colspan="3">Geen punten gevonden.</td></tr>`;
-  return `
-    <section class="gg-points-panel" aria-label="${ggEscapeHTML(title)}">
-      <h2 class="gg-points-heading">${ggEscapeHTML(title)}</h2>
+function sofia_4055(alex_1441, katie_6711) {
+	const kevin_7063 = [...new Set(alex_1441.filter(amber_4144 => amber_4144.actualPercent !== null).map(jules_6432 => jules_6432.course))].sort(
+		(sara_7486, kevin_8327) => sara_7486.localeCompare(kevin_8327, 'nl')
+	)
+	const xander_8275 = kevin_7063.map(yannick_4095 => `<option value="${koen_2998(yannick_4095)}">${koen_2998(yannick_4095)}</option>`).join('')
+	const fleur_4869 = new Map()
+	alex_1441.forEach(roos_9507 => {
+		if (!fleur_4869.has(roos_9507.course)) fleur_4869.set(roos_9507.course, [])
+		fleur_4869.get(roos_9507.course).push(roos_9507)
+	})
+	const victor_3357 = alex_1441.length
+		? [...fleur_4869.entries()]
+				.sort((bram_3484, ruben_3361) => bram_3484[0].localeCompare(ruben_3361[0], 'nl'))
+				.map(([emma_1869, yannick_5330]) => {
+					yannick_5330 = [...yannick_5330].sort((nina_6437, sara_2370) => nina_6437.date.localeCompare(sara_2370.date))
+					let ruben_1876 = 0
+					let sofia_9943 = 0
+					yannick_5330.forEach(katie_5059 => {
+						const casper_3875 = String(katie_5059.score).match(/^([\d,.]+)\/([\d,.]+)$/)
+						if (casper_3875) {
+							ruben_1876 += parseFloat(casper_3875[1].replace(',', '.'))
+							sofia_9943 += parseFloat(casper_3875[2].replace(',', '.'))
+						}
+					})
+					const katie_9667 = sofia_9943 > 0 ? (ruben_1876 / sofia_9943) * 100 : null
+					const sam_6413 = yannick_5330
+						.map(tessa_4885 => {
+							const emma_1484 = tessa_4885.percent === null ? 'gg-pcell-na' : anouk_8236(tessa_4885.percent)
+							return `<span class="gg-pcell ${emma_1484}" tabindex="0"
+                data-name="${koen_2998(tessa_4885.name)}" data-course="${koen_2998(tessa_4885.course)}"
+                data-period="${koen_2998(tessa_4885.period)}" data-date="${koen_2998(tessa_4885.date)}"
+                data-score="${koen_2998(tessa_4885.score)}"
+                data-pct="${tessa_4885.percent === null ? '' : tessa_4885.percent.toFixed(1) + '%'}"><b>${koen_2998(tessa_4885.score)}</b>${tessa_4885.percent === null ? '' : `<i>${Math.round(tessa_4885.percent)}%</i>`}</span>`
+						})
+						.join('')
+					const xander_2340 = [emma_1869, ...yannick_5330.map(zoe_2469 => zoe_2469.name)].join(' ').toLocaleLowerCase()
+					const amber_7905 =
+						yannick_5330
+							.map(pieter_6556 => pieter_6556.date)
+							.sort()
+							.pop() || ''
+					return `
+    <tr data-course="${koen_2998(emma_1869.toLocaleLowerCase())}" data-date="${koen_2998(amber_7905)}"
+        data-percent="${katie_9667 ?? -1}" data-search="${koen_2998(xander_2340)}" data-count="${yannick_5330.length}">
+      <th scope="row">${koen_2998(emma_1869)}</th>
+      <td class="gg-pg-cells">${sam_6413}</td>
+      <td class="gg-pg-avg ${katie_9667 === null ? '' : anouk_8236(katie_9667)}">${katie_9667 === null ? '—' : `${katie_9667.toFixed(1)}%<small><i style="width:${Math.min(katie_9667, 100).toFixed(0)}%"></i></small>`}</td>
+    </tr>`
+				})
+				.join('')
+		: `<tr class="gg-empty-row"><td class="gg-points-empty" colspan="3">Geen punten gevonden.</td></tr>`
+	return `
+    <section class="gg-points-panel" aria-label="${koen_2998(katie_6711)}">
+      <h2 class="gg-points-heading">${koen_2998(katie_6711)}</h2>
       <p class="gg-points-description">Al je punten per vak. Ga er met je muis over om te zien om welke evaluatie het gaat.</p>
       <div class="gg-points-tools">
         <input class="gg-search" type="search" placeholder="Zoek vak of evaluatie…" aria-label="Zoek punten">
@@ -3851,1351 +4098,1432 @@ function ggPointsTableHTML(rows, title) {
       <div class="gg-table-wrap">
         <table class="gg-table gg-points-table gg-points-grid">
           <thead><tr><th>Vak</th><th>Punten</th><th style="text-align:right">Gemiddelde</th></tr></thead>
-          <tbody>${body}</tbody>
+          <tbody>${victor_3357}</tbody>
         </table>
       </div>
-      <p class="gg-points-count" aria-live="polite">${rows.length} punten</p>
-    </section>`;
+      <p class="gg-points-count" aria-live="polite">${alex_1441.length} punten</p>
+    </section>`
 }
-
-const GG_COMPARE_PREFIX = "YALS1-";
-const GG_COMPARE_PAGE = "https://codevictorini.github.io/yalsifyweb/compare.html";
-
-function ggCourseAverages(rows) {
-  const totals = new Map();
-  rows.forEach((row) => {
-    if (
-      !Number.isFinite(row.actualNumerator) ||
-      !Number.isFinite(row.actualDenominator) ||
-      row.actualDenominator <= 0
-    )
-      return;
-    const entry = totals.get(row.course) || { n: 0, d: 0, count: 0 };
-    entry.n += row.actualNumerator;
-    entry.d += row.actualDenominator;
-    entry.count += 1;
-    totals.set(row.course, entry);
-  });
-  return [...totals.entries()]
-    .map(([course, t]) => [course, Math.round((t.n / t.d) * 1000) / 10, t.count])
-    .sort((a, b) => a[0].localeCompare(b[0], "nl"));
+const xander_7638 = 'YALS1-'
+const noah_8435 = 'https://codevictorini.github.io/yalsifyweb/compare.html'
+function seppe_1777(willem_5074) {
+	const kevin_7693 = new Map()
+	willem_5074.forEach(jelle_6693 => {
+		if (!Number.isFinite(jelle_6693.actualNumerator) || !Number.isFinite(jelle_6693.actualDenominator) || jelle_6693.actualDenominator <= 0) return
+		const sam_9850 = kevin_7693.get(jelle_6693.course) || {
+			n: 0,
+			d: 0,
+			count: 0
+		}
+		sam_9850.n += jelle_6693.actualNumerator
+		sam_9850.d += jelle_6693.actualDenominator
+		sam_9850.count += 1
+		kevin_7693.set(jelle_6693.course, sam_9850)
+	})
+	return [...kevin_7693.entries()]
+		.map(([yannick_5045, ben_8372]) => [yannick_5045, Math.round((ben_8372.n / ben_8372.d) * 1000) / 10, ben_8372.count])
+		.sort((lars_1744, zoe_9764) => lars_1744[0].localeCompare(zoe_9764[0], 'nl'))
 }
-
-function ggBase64UrlEncode(bytes) {
-  let binary = "";
-  bytes.forEach((byte) => (binary += String.fromCharCode(byte)));
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function sam_9571(dylan_6140) {
+	let aaron_6587 = ''
+	dylan_6140.forEach(ruben_2997 => (aaron_6587 += String.fromCharCode(ruben_2997)))
+	return btoa(aaron_6587).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
-
-function ggBase64UrlDecode(text) {
-  const padded = text.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(text.length / 4) * 4, "=");
-  const binary = atob(padded);
-  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+function bas_6430(sara_5213) {
+	const pieter_6196 = sara_5213
+		.replace(/-/g, '+')
+		.replace(/_/g, '/')
+		.padEnd(Math.ceil(sara_5213.length / 4) * 4, '=')
+	const ruben_5067 = atob(pieter_6196)
+	return Uint8Array.from(ruben_5067, kevin_2874 => kevin_2874.charCodeAt(0))
 }
-
-async function ggEncodeCompareCode(payload) {
-  const bytes = new TextEncoder().encode(JSON.stringify(payload));
-  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-  const packed = new Uint8Array(await new Response(stream).arrayBuffer());
-  return GG_COMPARE_PREFIX + ggBase64UrlEncode(packed);
+async function tessa_4477(thomas_8898) {
+	const anouk_8143 = new TextEncoder().encode(JSON.stringify(thomas_8898))
+	const quinn_9400 = new Blob([anouk_8143]).stream().pipeThrough(new CompressionStream('deflate-raw'))
+	const roos_3767 = new Uint8Array(await new Response(quinn_9400).arrayBuffer())
+	return xander_7638 + sam_9571(roos_3767)
 }
-
-async function ggDecodeCompareCode(text) {
-  const match = String(text || "").match(/YALS1-([A-Za-z0-9_-]+)/);
-  if (!match) throw new Error("Dit is geen geldige Yalsify-link of -code.");
-  const stream = new Blob([ggBase64UrlDecode(match[1])])
-    .stream()
-    .pipeThrough(new DecompressionStream("deflate-raw"));
-  const data = JSON.parse(await new Response(stream).text());
-  if (!data || data.v !== 1 || !Array.isArray(data.c) || data.c.length > 80)
-    throw new Error("Deze code wordt niet ondersteund.");
-  const courses = data.c
-    .filter(
-      (entry) =>
-        Array.isArray(entry) &&
-        typeof entry[0] === "string" &&
-        Number.isFinite(entry[1]) &&
-        entry[1] >= 0 &&
-        entry[1] <= 1000
-    )
-    .map((entry) => [entry[0].slice(0, 80), entry[1], Number.isFinite(entry[2]) ? entry[2] : 0]);
-  return {
-    name: typeof data.n === "string" ? data.n.slice(0, 30) : "",
-    courses,
-  };
+async function robin_4047(robin_2019) {
+	const luna_9557 = String(robin_2019 || '').match(/YALS1-([A-Za-z0-9_-]+)/)
+	if (!luna_9557) throw new Error('Dit is geen geldige Yalsify-link of -code.')
+	const yannick_1467 = new Blob([bas_6430(luna_9557[1])]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+	const bram_3455 = JSON.parse(await new Response(yannick_1467).text())
+	if (!bram_3455 || bram_3455.v !== 1 || !Array.isArray(bram_3455.c) || bram_3455.c.length > 80) throw new Error('Deze code wordt niet ondersteund.')
+	const jasmine_8920 = bram_3455.c
+		.filter(
+			ward_4640 => Array.isArray(ward_4640) && typeof ward_4640[0] === 'string' && Number.isFinite(ward_4640[1]) && ward_4640[1] >= 0 && ward_4640[1] <= 1000
+		)
+		.map(olivia_2452 => [olivia_2452[0].slice(0, 80), olivia_2452[1], Number.isFinite(olivia_2452[2]) ? olivia_2452[2] : 0])
+	return {
+		name: typeof bram_3455.n === 'string' ? bram_3455.n.slice(0, 30) : '',
+		courses: jasmine_8920
+	}
 }
-
-const GG_GROUP_ACTIVE_KEY = "yalsifyActiveClassGroup";
-
-function ggClassGroupRpc(name, args = {}) {
-  return new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage({ target: "yalsify-chat", action: "class-group-rpc", name, args }, (response) => {
-      if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
-      else if (!response || response.error) reject(new Error(response?.error || "Geen antwoord van de server."));
-      else resolve(response.data);
-    });
-  });
+const roos_7042 = 'yalsifyActiveClassGroup'
+function noah_3079(zara_2543, laura_5165 = {}) {
+	return new Promise((max_8542, tim_1516) => {
+		chrome.runtime.sendMessage(
+			{
+				target: 'yalsify-chat',
+				action: 'class-group-rpc',
+				name: zara_2543,
+				args: laura_5165
+			},
+			rick_4527 => {
+				if (chrome.runtime.lastError) tim_1516(new Error(chrome.runtime.lastError.message))
+				else if (!rick_4527 || rick_4527.error) tim_1516(new Error(rick_4527?.error || 'Geen antwoord van de server.'))
+				else max_8542(rick_4527.data)
+			}
+		)
+	})
 }
-
-function ggWireGroups(container, exportRows) {
-  const root = container.querySelector(".gg-group");
-  if (!root) return;
-  const $ = (selector) => root.querySelector(selector);
-  const meInput = $(".gg-group-me");
-  const select = $(".gg-group-select");
-  const manage = $(".gg-group-manage");
-  const membersEl = $(".gg-group-members");
-  const result = $(".gg-group-result");
-  const mine = ggCourseAverages(exportRows);
-  const key = (course) => course.trim().toLocaleLowerCase("nl");
-  let groups = [];
-  let detail = null;
-
-  const message = (text, error = false) => {
-    result.innerHTML = text ? `<span class="${error ? "gg-compare-error" : "gg-compare-hint"}">${ggEscapeHTML(text)}</span>` : "";
-  };
-  const myName = () => meInput.value.trim().slice(0, 30);
-  const requireName = () => {
-    if (myName()) {
-      chrome.storage.local.set({ yalsifyCompareName: myName() });
-      return true;
-    }
-    message("Vul eerst je naam in.", true);
-    meInput.focus();
-    return false;
-  };
-  const joinLink = (code) => `${GG_COMPARE_PAGE}#join=${code}`;
-  const parseCode = (text) => {
-    const value = String(text || "").trim();
-    const match = value.match(/join=([A-Za-z0-9]{6,12})/) || value.match(/^([A-Za-z0-9]{8})$/);
-    return match ? match[1].toUpperCase() : "";
-  };
-  const run = async (task) => {
-    try {
-      await task();
-    } catch (error) {
-      const text = error.message || "Er ging iets mis.";
-      if (/log in om je klasgroepen/i.test(text)) {
-        loginText.textContent = "Niet ingelogd bij de Yalsify-chat.";
-        loginBtn.hidden = false;
-        loggedIn = false;
-        message("Log in bij de Yalsify-chat om je klasgroepen te zien.", true);
-      } else message(text, true);
-    }
-  };
-
-  const renderList = () => {
-    $(".gg-group-pick").hidden = !groups.length;
-    select.innerHTML = groups
-      .map((group) => `<option value="${ggEscapeHTML(group.id)}">${ggEscapeHTML(group.name)} · ${group.member_count} ${group.member_count === 1 ? "lid" : "leden"}${group.is_owner ? " · eigenaar" : ""}</option>`)
-      .join("");
-    if (detail) select.value = detail.id;
-  };
-
-  const renderDetail = () => {
-    manage.hidden = !detail;
-    if (!detail) {
-      membersEl.innerHTML = "";
-      return;
-    }
-    $(".gg-group-owner").hidden = !detail.is_owner;
-    $(".gg-group-member-actions").hidden = detail.is_owner;
-    if (detail.is_owner) $(".gg-group-link").value = joinLink(detail.join_code);
-
-    const members = detail.members;
-    membersEl.innerHTML = `<table class="gg-compare-table gg-group-table">
-      <thead><tr><th>Leden (${members.length})</th><th>Vakken</th><th></th></tr></thead>
-      <tbody>${members
-        .map(
-          (member) => `<tr>
-            <th scope="row">${ggEscapeHTML(member.name)}${member.is_owner ? ' <span class="gg-group-tag">eigenaar</span>' : ""}${member.me ? ' <span class="gg-group-tag">jij</span>' : ""}</th>
-            <td>${Array.isArray(member.courses) ? member.courses.length : 0}</td>
-            <td style="text-align:right">${detail.is_owner && !member.me ? `<button type="button" class="gg-group-chip" data-remove="${ggEscapeHTML(member.user_id)}" data-name="${ggEscapeHTML(member.name)}">Verwijder</button>` : ""}</td>
+function seppe_6601(lars_6587, zara_1428) {
+	const kevin_4333 = lars_6587.querySelector('.gg-group')
+	if (!kevin_4333) return
+	const laura_2558 = robin_6495 => kevin_4333.querySelector(robin_6495)
+	const alex_6090 = laura_2558('.gg-group-me')
+	const maarten_5555 = laura_2558('.gg-group-select')
+	const rick_8812 = laura_2558('.gg-group-manage')
+	const thomas_3920 = laura_2558('.gg-group-members')
+	const lisa_1026 = laura_2558('.gg-group-result')
+	const emma_1686 = seppe_1777(zara_1428)
+	const thomas_3716 = eli_5432 => eli_5432.trim().toLocaleLowerCase('nl')
+	let ward_2885 = []
+	let wout_1113 = null
+	const leon_5201 = (zoe_4769, isa_6394 = false) => {
+		lisa_1026.innerHTML = zoe_4769 ? `<span class="${isa_6394 ? 'gg-compare-error' : 'gg-compare-hint'}">${koen_2998(zoe_4769)}</span>` : ''
+	}
+	const max_2567 = () => alex_6090.value.trim().slice(0, 30)
+	const maarten_2201 = () => {
+		if (max_2567()) {
+			chrome.storage.local.set({
+				yalsifyCompareName: max_2567()
+			})
+			return true
+		}
+		leon_5201('Vul eerst je naam in.', true)
+		alex_6090.focus()
+		return false
+	}
+	const lotte_1725 = sara_9274 => `${noah_8435}#mila_4798=${sara_9274}`
+	const luna_4962 = sofia_6291 => {
+		const lotte_5904 = String(sofia_6291 || '').trim()
+		const pieter_2008 = lotte_5904.match(/join=([A-Za-z0-9]{6,12})/) || lotte_5904.match(/^([A-Za-z0-9]{8})$/)
+		return pieter_2008 ? pieter_2008[1].toUpperCase() : ''
+	}
+	const olivia_3011 = async olivia_4947 => {
+		try {
+			await olivia_4947()
+		} catch (wout_3961) {
+			const mila_8742 = wout_3961.message || 'Er ging iets mis.'
+			if (/log in om je klasgroepen/i.test(mila_8742)) {
+				lucas_4444.textContent = 'Niet ingelogd bij de Yalsify-chat.'
+				lucas_8003.hidden = false
+				seppe_4188 = false
+				leon_5201('Log in bij de Yalsify-chat om je klasgroepen te zien.', true)
+			} else leon_5201(mila_8742, true)
+		}
+	}
+	const tessa_9558 = () => {
+		laura_2558('.gg-group-pick').hidden = !ward_2885.length
+		maarten_5555.innerHTML = ward_2885
+			.map(
+				yannick_3925 =>
+					`<option value="${koen_2998(yannick_3925.id)}">${koen_2998(yannick_3925.name)} · ${yannick_3925.member_count} ${yannick_3925.member_count === 1 ? 'lid' : 'leden'}${yannick_3925.is_owner ? ' · eigenaar' : ''}</option>`
+			)
+			.join('')
+		if (wout_1113) maarten_5555.value = wout_1113.id
+	}
+	const hans_8897 = () => {
+		rick_8812.hidden = !wout_1113
+		if (!wout_1113) {
+			thomas_3920.innerHTML = ''
+			return
+		}
+		laura_2558('.gg-group-owner').hidden = !wout_1113.is_owner
+		laura_2558('.gg-group-member-actions').hidden = wout_1113.is_owner
+		if (wout_1113.is_owner) laura_2558('.gg-group-link').value = lotte_1725(wout_1113.join_code)
+		const alex_3724 = wout_1113.members
+		thomas_3920.innerHTML = `<table class="gg-compare-table gg-group-table">
+      <thead><tr><th>Leden (${alex_3724.length})</th><th>Vakken</th><th></th></tr></thead>
+      <tbody>${alex_3724
+			.map(
+				willem_2332 => `<tr>
+            <th scope="row">${koen_2998(willem_2332.name)}${willem_2332.is_owner ? ' <span class="gg-group-tag">eigenaar</span>' : ''}${willem_2332.me ? ' <span class="gg-group-tag">jij</span>' : ''}</th>
+            <td>${Array.isArray(willem_2332.courses) ? willem_2332.courses.length : 0}</td>
+            <td style="text-align:right">${wout_1113.is_owner && !willem_2332.me ? `<button type="button" class="gg-group-chip" data-remove="${koen_2998(willem_2332.user_id)}" data-name="${koen_2998(willem_2332.name)}">Verwijder</button>` : ''}</td>
           </tr>`
-        )
-        .join("")}</tbody></table>`;
-    renderTable();
-  };
-
-  const renderTable = () => {
-    const members = detail.members;
-    const byCourse = new Map();
-    members.forEach((member, index) => {
-      (Array.isArray(member.courses) ? member.courses : []).forEach((entry) => {
-        if (!Array.isArray(entry) || typeof entry[0] !== "string" || !Number.isFinite(entry[1])) return;
-        const k = key(entry[0]);
-        if (!byCourse.has(k)) byCourse.set(k, { label: entry[0], values: [] });
-        byCourse.get(k).values.push({ me: Boolean(member.me), pct: entry[1] });
-      });
-    });
-    let sumMine = 0;
-    let sumClass = 0;
-    let shared = 0;
-    const rows = [...byCourse.values()]
-      .sort((a, b) => a.label.localeCompare(b.label, "nl"))
-      .map((entry) => {
-        const me = entry.values.find((value) => value.me);
-        const avg = entry.values.reduce((sum, value) => sum + value.pct, 0) / entry.values.length;
-        let diffCell = "<td>—</td>";
-        let rank = "—";
-        if (me) {
-          const diff = me.pct - avg;
-          const cls = diff > 0.05 ? "gg-diff-up" : diff < -0.05 ? "gg-diff-down" : "";
-          diffCell = `<td class="${cls}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}%</td>`;
-          rank = `${entry.values.filter((value) => value.pct > me.pct).length + 1}/${entry.values.length}`;
-          if (entry.values.length > 1) {
-            shared += 1;
-            sumMine += me.pct;
-            sumClass += avg;
-          }
-        }
-        return `<tr><th scope="row">${ggEscapeHTML(entry.label)}</th><td>${me ? me.pct.toFixed(1) + "%" : "—"}</td><td><strong>${avg.toFixed(1)}%</strong></td>${diffCell}<td>${rank}</td></tr>`;
-      })
-      .join("");
-    if (members.length < 2) {
-      result.innerHTML = '<p class="gg-compare-hint">Er zijn nog geen andere leden. Deel de join-link om het klasgemiddelde te zien.</p>';
-      return;
-    }
-    const head = shared
-      ? `<p><strong>Klasgemiddelde (${members.length} personen):</strong> ${(sumClass / shared).toFixed(1)}% · jij ${(sumMine / shared).toFixed(1)}% (${sumMine >= sumClass ? "+" : ""}${((sumMine - sumClass) / shared).toFixed(1)}%)</p>`
-      : "";
-    result.innerHTML = `${head}
+			)
+			.join('')}</tbody></table>`
+		laura_2247()
+	}
+	const laura_2247 = () => {
+		const niels_7115 = wout_1113.members
+		const anouk_8857 = new Map()
+		niels_7115.forEach((yvonne_4634, niels_9169) => {
+			;(Array.isArray(yvonne_4634.courses) ? yvonne_4634.courses : []).forEach(katie_5571 => {
+				if (!Array.isArray(katie_5571) || typeof katie_5571[0] !== 'string' || !Number.isFinite(katie_5571[1])) return
+				const yannick_4972 = thomas_3716(katie_5571[0])
+				if (!anouk_8857.has(yannick_4972))
+					anouk_8857.set(yannick_4972, {
+						label: katie_5571[0],
+						values: []
+					})
+				anouk_8857.get(yannick_4972).values.push({
+					me: Boolean(yvonne_4634.me),
+					pct: katie_5571[1]
+				})
+			})
+		})
+		let vera_7925 = 0
+		let olivia_2351 = 0
+		let ben_7530 = 0
+		const olivia_2069 = [...anouk_8857.values()]
+			.sort((lucas_6019, alex_5586) => lucas_6019.label.localeCompare(alex_5586.label, 'nl'))
+			.map(xander_5489 => {
+				const jules_5682 = xander_5489.values.find(stijn_6038 => stijn_6038.me)
+				const dylan_7787 = xander_5489.values.reduce((bas_5534, lars_3836) => bas_5534 + lars_3836.pct, 0) / xander_5489.values.length
+				let sam_4844 = '<td>—</td>'
+				let robin_6331 = '—'
+				if (jules_5682) {
+					const sofia_9991 = jules_5682.pct - dylan_7787
+					const daan_4839 = sofia_9991 > 0.05 ? 'gg-diff-up' : sofia_9991 < -0.05 ? 'gg-diff-down' : ''
+					sam_4844 = `<td class="${daan_4839}">${sofia_9991 > 0 ? '+' : ''}${sofia_9991.toFixed(1)}%</td>`
+					robin_6331 = `${xander_5489.values.filter(hans_4998 => hans_4998.pct > jules_5682.pct).length + 1}/${xander_5489.values.length}`
+					if (xander_5489.values.length > 1) {
+						ben_7530 += 1
+						vera_7925 += jules_5682.pct
+						olivia_2351 += dylan_7787
+					}
+				}
+				return `<tr><th scope="row">${koen_2998(xander_5489.label)}</th><td>${jules_5682 ? jules_5682.pct.toFixed(1) + '%' : '—'}</td><td><strong>${dylan_7787.toFixed(1)}%</strong></td>${sam_4844}<td>${robin_6331}</td></tr>`
+			})
+			.join('')
+		if (niels_7115.length < 2) {
+			lisa_1026.innerHTML = '<p class="gg-compare-hint">Er zijn nog geen andere leden. Deel de join-link om het klasgemiddelde te zien.</p>'
+			return
+		}
+		const seppe_9070 = ben_7530
+			? `<p><strong>Klasgemiddelde (${niels_7115.length} personen):</strong> ${(olivia_2351 / ben_7530).toFixed(1)}% · jij ${(vera_7925 / ben_7530).toFixed(1)}% (${vera_7925 >= olivia_2351 ? '+' : ''}${((vera_7925 - olivia_2351) / ben_7530).toFixed(1)}%)</p>`
+			: ''
+		lisa_1026.innerHTML = `${seppe_9070}
       <table class="gg-compare-table">
         <thead><tr><th>Vak</th><th>Jij</th><th>Klasgemiddelde</th><th>Verschil</th><th>Plaats</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>`;
-  };
-
-  const loadDetail = async (id) => {
-    if (!id) {
-      detail = null;
-      renderDetail();
-      return;
-    }
-    detail = await ggClassGroupRpc("class_group_get", { p_group: id });
-    chrome.storage.local.set({ [GG_GROUP_ACTIVE_KEY]: id });
-    renderList();
-    renderDetail();
-  };
-
-  const loadAll = async (preferredId) => {
-    groups = (await ggClassGroupRpc("class_group_list")) || [];
-    await Promise.all(
-      groups.map((group) =>
-        ggClassGroupRpc("class_group_update", { p_group: group.id, p_display_name: myName() || "Ik", p_courses: mine }).catch(() => null)
-      )
-    );
-    const stored = await new Promise((resolve) => chrome.storage.local.get({ [GG_GROUP_ACTIVE_KEY]: "" }, resolve));
-    const id = [preferredId, stored[GG_GROUP_ACTIVE_KEY]].find((value) => value && groups.some((group) => group.id === value)) || groups[0]?.id || null;
-    renderList();
-    await loadDetail(id);
-  };
-
-  const loginText = $(".gg-group-login-text");
-  const loginBtn = $(".gg-group-login-btn");
-  let loggedIn = null;
-  const refreshLogin = () =>
-    new Promise((resolve) => {
-      chrome.runtime.sendMessage({ target: "yalsify-chat", action: "status" }, (response) => {
-        void chrome.runtime.lastError;
-        const data = response?.data || response || {};
-        const now = Boolean(data.signedIn);
-        const name = data.nickname || data.user?.name || data.user?.email || "";
-        loginText.textContent = now ? `Ingelogd bij de Yalsify-chat${name ? " als " + name : ""}.` : "Niet ingelogd bij de Yalsify-chat.";
-        loginBtn.hidden = now;
-        const changed = loggedIn !== now;
-        loggedIn = now;
-        resolve({ now, changed });
-      });
-    });
-  loginBtn.onclick = () => {
-    if (typeof window.ggOpenGridGradesChat === "function") window.ggOpenGridGradesChat();
-    else window.open("https://codevictorini.github.io/yalsifyweb/chat.html#chat", "_blank", "noopener");
-  };
-  const onLoginChange = async () => {
-    const { now, changed } = await refreshLogin();
-    if (!changed) return;
-    if (now && myName()) run(() => loadAll(detail?.id));
-    else if (!now) message("Log in bij de Yalsify-chat om je klasgroepen te zien.");
-  };
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.yalsify_chat_google_session && root.isConnected) onLoginChange();
-  });
-
-  chrome.storage.local.get({ yalsifyCompareName: "" }, async (stored) => {
-    meInput.value = stored.yalsifyCompareName || "";
-    const { now } = await refreshLogin();
-    if (!now) message("Log in bij de Yalsify-chat om je klasgroepen te zien.");
-    else if (meInput.value) run(() => loadAll());
-    else message("Vul je naam in en maak of join een klasgroep.");
-  });
-
-  select.onchange = () => run(() => loadDetail(select.value));
-  meInput.addEventListener("change", () => {
-    if (myName()) {
-      chrome.storage.local.set({ yalsifyCompareName: myName() });
-      run(() => loadAll(detail?.id));
-    }
-  });
-
-  $(".gg-group-make").onclick = () =>
-    run(async () => {
-      if (!requireName()) return;
-      if (!mine.length) throw new Error("Er zijn nog geen punten om te delen.");
-      const created = await ggClassGroupRpc("class_group_create", {
-        p_name: $(".gg-group-name").value,
-        p_display_name: myName(),
-        p_courses: mine,
-      });
-      $(".gg-group-name").value = "";
-      await loadAll(created.id);
-    });
-  $(".gg-group-join").onclick = () =>
-    run(async () => {
-      if (!requireName()) return;
-      const code = parseCode($(".gg-group-code").value);
-      if (!code) throw new Error("Dit is geen geldige join-link.");
-      if (!mine.length) throw new Error("Er zijn nog geen punten om te delen.");
-      const joined = await ggClassGroupRpc("class_group_join", { p_code: code, p_display_name: myName(), p_courses: mine });
-      $(".gg-group-code").value = "";
-      await loadAll(joined.id);
-    });
-  $(".gg-group-copy").onclick = async () => {
-    const input = $(".gg-group-link");
-    try {
-      await navigator.clipboard.writeText(input.value);
-      message("Join-link gekopieerd. Stuur hem naar je klasgenoten.");
-    } catch {
-      input.select();
-      message("Kopieer de link met Ctrl+C.");
-    }
-  };
-  $(".gg-group-renew").onclick = () =>
-    run(async () => {
-      if (!confirm("Een nieuwe link maken? De oude link werkt dan niet meer voor nieuwe leden.")) return;
-      await ggClassGroupRpc("class_group_regenerate_code", { p_group: detail.id });
-      await loadDetail(detail.id);
-      message("Nieuwe join-link gemaakt.");
-    });
-  $(".gg-group-delete").onclick = () =>
-    run(async () => {
-      if (!confirm(`Klasgroep ‘${detail.name}’ voor iedereen verwijderen?`)) return;
-      await ggClassGroupRpc("class_group_delete", { p_group: detail.id });
-      detail = null;
-      await loadAll();
-    });
-  $(".gg-group-leave").onclick = () =>
-    run(async () => {
-      if (!confirm(`Klasgroep ‘${detail.name}’ verlaten?`)) return;
-      await ggClassGroupRpc("class_group_leave", { p_group: detail.id });
-      detail = null;
-      await loadAll();
-    });
-  membersEl.onclick = (event) => {
-    const button = event.target.closest("[data-remove]");
-    if (!button || !detail) return;
-    run(async () => {
-      if (!confirm(`${button.dataset.name} uit de klasgroep verwijderen?`)) return;
-      await ggClassGroupRpc("class_group_remove_member", { p_group: detail.id, p_user: button.dataset.remove });
-      await loadDetail(detail.id);
-      await loadAll(detail?.id);
-    });
-  };
+        <tbody>${olivia_2069}</tbody>
+      </table>`
+	}
+	const kevin_1511 = async tessa_4474 => {
+		if (!tessa_4474) {
+			wout_1113 = null
+			hans_8897()
+			return
+		}
+		wout_1113 = await noah_3079('class_group_get', {
+			p_group: tessa_4474
+		})
+		chrome.storage.local.set({
+			[roos_7042]: tessa_4474
+		})
+		tessa_9558()
+		hans_8897()
+	}
+	const sara_2206 = async ines_3322 => {
+		ward_2885 = (await noah_3079('class_group_list')) || []
+		await Promise.all(
+			ward_2885.map(dylan_3813 =>
+				noah_3079('class_group_update', {
+					p_group: dylan_3813.id,
+					p_display_name: max_2567() || 'Ik',
+					p_courses: emma_1686
+				}).catch(() => null)
+			)
+		)
+		const roos_9903 = await new Promise(ruben_5237 =>
+			chrome.storage.local.get(
+				{
+					[roos_7042]: ''
+				},
+				ruben_5237
+			)
+		)
+		const eva_1962 =
+			[ines_3322, roos_9903[roos_7042]].find(zoe_7824 => zoe_7824 && ward_2885.some(koen_9980 => koen_9980.id === zoe_7824)) || ward_2885[0]?.id || null
+		tessa_9558()
+		await kevin_1511(eva_1962)
+	}
+	const lucas_4444 = laura_2558('.gg-group-login-text')
+	const lucas_8003 = laura_2558('.gg-group-login-btn')
+	let seppe_4188 = null
+	const jasmine_7086 = () =>
+		new Promise(lucas_1250 => {
+			chrome.runtime.sendMessage(
+				{
+					target: 'yalsify-chat',
+					action: 'status'
+				},
+				anouk_5408 => {
+					void chrome.runtime.lastError
+					const sam_2595 = anouk_5408?.data || anouk_5408 || {}
+					const pieter_4625 = Boolean(sam_2595.signedIn)
+					const bram_3059 = sam_2595.nickname || sam_2595.user?.name || sam_2595.user?.email || ''
+					lucas_4444.textContent = pieter_4625
+						? `Ingelogd bij de Yalsify-chat${bram_3059 ? ' als ' + bram_3059 : ''}.`
+						: 'Niet ingelogd bij de Yalsify-chat.'
+					lucas_8003.hidden = pieter_4625
+					const lars_1151 = seppe_4188 !== pieter_4625
+					seppe_4188 = pieter_4625
+					lucas_1250({
+						now: pieter_4625,
+						changed: lars_1151
+					})
+				}
+			)
+		})
+	lucas_8003.onclick = () => {
+		if (typeof window.ggOpenGridGradesChat === 'function') window.ggOpenGridGradesChat()
+		else window.open('https://codevictorini.github.io/yalsifyweb/chat.html#chat', '_blank', 'noopener')
+	}
+	const roos_4974 = async () => {
+		const {now: eli_5359, changed: stijn_9792} = await jasmine_7086()
+		if (!stijn_9792) return
+		if (eli_5359 && max_2567()) olivia_3011(() => sara_2206(wout_1113?.id))
+		else if (!eli_5359) leon_5201('Log in bij de Yalsify-chat om je klasgroepen te zien.')
+	}
+	chrome.storage.onChanged.addListener((tim_3390, alex_2872) => {
+		if (alex_2872 === 'local' && tim_3390.yalsify_chat_google_session && kevin_4333.isConnected) roos_4974()
+	})
+	chrome.storage.local.get(
+		{
+			yalsifyCompareName: ''
+		},
+		async daan_1634 => {
+			alex_6090.value = daan_1634.yalsifyCompareName || ''
+			const {now: daan_5973} = await jasmine_7086()
+			if (!daan_5973) leon_5201('Log in bij de Yalsify-chat om je klasgroepen te zien.')
+			else if (alex_6090.value) olivia_3011(() => sara_2206())
+			else leon_5201('Vul je naam in en maak of join een klasgroep.')
+		}
+	)
+	maarten_5555.onchange = () => olivia_3011(() => kevin_1511(maarten_5555.value))
+	alex_6090.addEventListener('change', () => {
+		if (max_2567()) {
+			chrome.storage.local.set({
+				yalsifyCompareName: max_2567()
+			})
+			olivia_3011(() => sara_2206(wout_1113?.id))
+		}
+	})
+	laura_2558('.gg-group-make').onclick = () =>
+		olivia_3011(async () => {
+			if (!maarten_2201()) return
+			if (!emma_1686.length) throw new Error('Er zijn nog geen punten om te delen.')
+			const niels_9164 = await noah_3079('class_group_create', {
+				p_name: laura_2558('.gg-group-name').value,
+				p_display_name: max_2567(),
+				p_courses: emma_1686
+			})
+			laura_2558('.gg-group-name').value = ''
+			await sara_2206(niels_9164.id)
+		})
+	laura_2558('.gg-group-join').onclick = () =>
+		olivia_3011(async () => {
+			if (!maarten_2201()) return
+			const stefan_8847 = luna_4962(laura_2558('.gg-group-code').value)
+			if (!stefan_8847) throw new Error('Dit is geen geldige join-link.')
+			if (!emma_1686.length) throw new Error('Er zijn nog geen punten om te delen.')
+			const dylan_3073 = await noah_3079('class_group_join', {
+				p_code: stefan_8847,
+				p_display_name: max_2567(),
+				p_courses: emma_1686
+			})
+			laura_2558('.gg-group-code').value = ''
+			await sara_2206(dylan_3073.id)
+		})
+	laura_2558('.gg-group-copy').onclick = async () => {
+		const amber_4307 = laura_2558('.gg-group-link')
+		try {
+			await navigator.clipboard.writeText(amber_4307.value)
+			leon_5201('Join-link gekopieerd. Stuur hem naar je klasgenoten.')
+		} catch {
+			amber_4307.select()
+			leon_5201('Kopieer de link met Ctrl+C.')
+		}
+	}
+	laura_2558('.gg-group-renew').onclick = () =>
+		olivia_3011(async () => {
+			if (!confirm('Een nieuwe link maken? De oude link werkt dan niet meer voor nieuwe leden.')) return
+			await noah_3079('class_group_regenerate_code', {
+				p_group: wout_1113.id
+			})
+			await kevin_1511(wout_1113.id)
+			leon_5201('Nieuwe join-link gemaakt.')
+		})
+	laura_2558('.gg-group-delete').onclick = () =>
+		olivia_3011(async () => {
+			if (!confirm(`Klasgroep ‘${wout_1113.name}’ voor iedereen verwijderen?`)) return
+			await noah_3079('class_group_delete', {
+				p_group: wout_1113.id
+			})
+			wout_1113 = null
+			await sara_2206()
+		})
+	laura_2558('.gg-group-leave').onclick = () =>
+		olivia_3011(async () => {
+			if (!confirm(`Klasgroep ‘${wout_1113.name}’ verlaten?`)) return
+			await noah_3079('class_group_leave', {
+				p_group: wout_1113.id
+			})
+			wout_1113 = null
+			await sara_2206()
+		})
+	thomas_3920.onclick = daan_8395 => {
+		const tessa_6277 = daan_8395.target.closest('[data-remove]')
+		if (!tessa_6277 || !wout_1113) return
+		olivia_3011(async () => {
+			if (!confirm(`${tessa_6277.dataset.name} uit de klasgroep verwijderen?`)) return
+			await noah_3079('class_group_remove_member', {
+				p_group: wout_1113.id,
+				p_user: tessa_6277.dataset.remove
+			})
+			await kevin_1511(wout_1113.id)
+			await sara_2206(wout_1113?.id)
+		})
+	}
 }
-
-function ggWireCompare(container, exportRows) {
-  ggWireGroups(container, exportRows);
-  const root = container.querySelector(".gg-compare");
-  if (!root) return;
-  const $ = (selector) => root.querySelector(selector);
-  const nameInput = $(".gg-compare-name");
-  const shareRow = $(".gg-compare-share");
-  const linkInput = $(".gg-compare-link");
-  const result = $(".gg-compare-result");
-  const mine = ggCourseAverages(exportRows);
-
-  chrome.storage.local.get({ yalsifyCompareName: "" }, (stored) => {
-    if (!nameInput.value) nameInput.value = stored.yalsifyCompareName || "";
-  });
-
-  $(".gg-compare-make").onclick = async () => {
-    if (!mine.length) {
-      result.innerHTML = '<span class="gg-compare-error">Er zijn nog geen punten om te delen.</span>';
-      return;
-    }
-    const name = nameInput.value.trim().slice(0, 30);
-    chrome.storage.local.set({ yalsifyCompareName: name });
-    const code = await ggEncodeCompareCode({ v: 1, n: name, t: Date.now(), c: mine });
-    linkInput.value = `${GG_COMPARE_PAGE}#${code}`;
-    shareRow.hidden = false;
-    linkInput.select();
-    result.textContent = "Stuur deze link naar je klasgenoot. Hij of zij plakt hem bij ‘Vergelijk’.";
-  };
-
-  $(".gg-compare-copy").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(linkInput.value);
-      result.textContent = "Link gekopieerd.";
-    } catch {
-      linkInput.select();
-      result.textContent = "Kopieer de link met Ctrl+C.";
-    }
-  };
-
-  $(".gg-compare-run").onclick = async () => {
-    try {
-      const other = await ggDecodeCompareCode($(".gg-compare-input").value);
-      const key = (course) => course.trim().toLocaleLowerCase("nl");
-      const mineMap = new Map(mine.map((entry) => [key(entry[0]), entry]));
-      const otherMap = new Map(other.courses.map((entry) => [key(entry[0]), entry]));
-      const keys = [...new Set([...mineMap.keys(), ...otherMap.keys()])].sort((a, b) =>
-        a.localeCompare(b, "nl")
-      );
-      const who = ggEscapeHTML(other.name || "Klasgenoot");
-      let shared = 0;
-      let sumMine = 0;
-      let sumOther = 0;
-      const body = keys
-        .map((k) => {
-          const a = mineMap.get(k);
-          const b = otherMap.get(k);
-          const label = ggEscapeHTML((a || b)[0]);
-          if (a && b) {
-            shared += 1;
-            sumMine += a[1];
-            sumOther += b[1];
-            const diff = a[1] - b[1];
-            const cls = diff > 0.05 ? "gg-diff-up" : diff < -0.05 ? "gg-diff-down" : "";
-            return `<tr><th scope="row">${label}</th><td>${a[1].toFixed(1)}%</td><td>${b[1].toFixed(1)}%</td><td class="${cls}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}%</td></tr>`;
-          }
-          return `<tr><th scope="row">${label}</th><td>${a ? a[1].toFixed(1) + "%" : "—"}</td><td>${b ? b[1].toFixed(1) + "%" : "—"}</td><td>—</td></tr>`;
-        })
-        .join("");
-      if (!shared) {
-        result.innerHTML =
-          '<span class="gg-compare-error">Jullie hebben geen vakken met dezelfde naam. Controleer of je de juiste link hebt.</span>';
-        return;
-      }
-      const avgMine = sumMine / shared;
-      const avgOther = sumOther / shared;
-      const total = avgMine - avgOther;
-      result.innerHTML = `
-        <p><strong>Gemiddeld over ${shared} gedeelde vakken:</strong> jij ${avgMine.toFixed(1)}% · ${who} ${avgOther.toFixed(1)}% (${total > 0 ? "+" : ""}${total.toFixed(1)}%)</p>
+function lars_2289(rick_8582, koen_7961) {
+	seppe_6601(rick_8582, koen_7961)
+	const roos_4139 = rick_8582.querySelector('.gg-compare')
+	if (!roos_4139) return
+	const lucas_7806 = quinn_2073 => roos_4139.querySelector(quinn_2073)
+	const niels_3643 = lucas_7806('.gg-compare-name')
+	const tessa_6663 = lucas_7806('.gg-compare-share')
+	const ines_3654 = lucas_7806('.gg-compare-link')
+	const milo_2506 = lucas_7806('.gg-compare-result')
+	const victor_8134 = seppe_1777(koen_7961)
+	chrome.storage.local.get(
+		{
+			yalsifyCompareName: ''
+		},
+		aaron_9343 => {
+			if (!niels_3643.value) niels_3643.value = aaron_9343.yalsifyCompareName || ''
+		}
+	)
+	lucas_7806('.gg-compare-make').onclick = async () => {
+		if (!victor_8134.length) {
+			milo_2506.innerHTML = '<span class="gg-compare-error">Er zijn nog geen punten om te delen.</span>'
+			return
+		}
+		const lotte_8343 = niels_3643.value.trim().slice(0, 30)
+		chrome.storage.local.set({
+			yalsifyCompareName: lotte_8343
+		})
+		const aaron_5047 = await tessa_4477({
+			v: 1,
+			n: lotte_8343,
+			t: Date.now(),
+			c: victor_8134
+		})
+		ines_3654.value = `${noah_8435}#${aaron_5047}`
+		tessa_6663.hidden = false
+		ines_3654.select()
+		milo_2506.textContent = 'Stuur deze link naar je klasgenoot. Hij of zij plakt hem bij ‘Vergelijk’.'
+	}
+	lucas_7806('.gg-compare-copy').onclick = async () => {
+		try {
+			await navigator.clipboard.writeText(ines_3654.value)
+			milo_2506.textContent = 'Link gekopieerd.'
+		} catch {
+			ines_3654.select()
+			milo_2506.textContent = 'Kopieer de link met Ctrl+C.'
+		}
+	}
+	lucas_7806('.gg-compare-run').onclick = async () => {
+		try {
+			const olivia_9638 = await robin_4047(lucas_7806('.gg-compare-input').value)
+			const lucas_9855 = yannick_8047 => yannick_8047.trim().toLocaleLowerCase('nl')
+			const eva_1821 = new Map(victor_8134.map(luna_3608 => [lucas_9855(luna_3608[0]), luna_3608]))
+			const alex_7997 = new Map(olivia_9638.courses.map(jules_5708 => [lucas_9855(jules_5708[0]), jules_5708]))
+			const kevin_5784 = [...new Set([...eva_1821.keys(), ...alex_7997.keys()])].sort((casper_6427, fleur_8890) =>
+				casper_6427.localeCompare(fleur_8890, 'nl')
+			)
+			const leon_6983 = koen_2998(olivia_9638.name || 'Klasgenoot')
+			let koen_9556 = 0
+			let lars_3068 = 0
+			let isa_1894 = 0
+			const olivia_3947 = kevin_5784
+				.map(jelle_1653 => {
+					const roos_5864 = eva_1821.get(jelle_1653)
+					const xander_8999 = alex_7997.get(jelle_1653)
+					const leon_5140 = koen_2998((roos_5864 || xander_8999)[0])
+					if (roos_5864 && xander_8999) {
+						koen_9556 += 1
+						lars_3068 += roos_5864[1]
+						isa_1894 += xander_8999[1]
+						const alex_9170 = roos_5864[1] - xander_8999[1]
+						const jules_5928 = alex_9170 > 0.05 ? 'gg-diff-up' : alex_9170 < -0.05 ? 'gg-diff-down' : ''
+						return `<tr><th scope="row">${leon_5140}</th><td>${roos_5864[1].toFixed(1)}%</td><td>${xander_8999[1].toFixed(1)}%</td><td class="${jules_5928}">${alex_9170 > 0 ? '+' : ''}${alex_9170.toFixed(1)}%</td></tr>`
+					}
+					return `<tr><th scope="row">${leon_5140}</th><td>${roos_5864 ? roos_5864[1].toFixed(1) + '%' : '—'}</td><td>${xander_8999 ? xander_8999[1].toFixed(1) + '%' : '—'}</td><td>—</td></tr>`
+				})
+				.join('')
+			if (!koen_9556) {
+				milo_2506.innerHTML = '<span class="gg-compare-error">Jullie hebben geen vakken met dezelfde naam. Controleer of je de juiste link hebt.</span>'
+				return
+			}
+			const aaron_1331 = lars_3068 / koen_9556
+			const quinn_5581 = isa_1894 / koen_9556
+			const ward_3081 = aaron_1331 - quinn_5581
+			milo_2506.innerHTML = `
+        <p><strong>Gemiddeld over ${koen_9556} gedeelde vakken:</strong> jij ${aaron_1331.toFixed(1)}% · ${leon_6983} ${quinn_5581.toFixed(1)}% (${ward_3081 > 0 ? '+' : ''}${ward_3081.toFixed(1)}%)</p>
         <table class="gg-compare-table">
-          <thead><tr><th>Vak</th><th>Jij</th><th>${who}</th><th>Verschil</th></tr></thead>
-          <tbody>${body}</tbody>
-        </table>`;
-    } catch (error) {
-      result.innerHTML = `<span class="gg-compare-error">${ggEscapeHTML(error.message || "De code kon niet worden gelezen.")}</span>`;
-    }
-  };
+          <thead><tr><th>Vak</th><th>Jij</th><th>${leon_6983}</th><th>Verschil</th></tr></thead>
+          <tbody>${olivia_3947}</tbody>
+        </table>`
+		} catch (dylan_6888) {
+			milo_2506.innerHTML = `<span class="gg-compare-error">${koen_2998(dylan_6888.message || 'De code kon niet worden gelezen.')}</span>`
+		}
+	}
 }
-
-function ggWirePointsTable(container, exportRows) {
-  ggWireCompare(container, exportRows);
-  const syncButton = document.getElementById("gg-yals-sync");
-  if (syncButton) {
-    syncButton.disabled = exportRows.length === 0;
-    syncButton.onclick = () => ggStartGradeSync("yals", exportRows, syncButton);
-  }
-  const goalCourse = container.querySelector(".gg-goal-course");
-  const goalTarget = container.querySelector(".gg-goal-target");
-  const goalResult = container.querySelector(".gg-goal-result");
-  const averageCourse = container.querySelector(".gg-average-course");
-  const averageGrade = container.querySelector(".gg-average-grade");
-  const averageWeight = container.querySelector(".gg-average-weight");
-  const averageResult = container.querySelector(".gg-average-result");
-  const updateAverage = () => {
-    if (!averageCourse || !averageGrade || !averageWeight || !averageResult) return;
-    const scores = exportRows.filter(
-      (row) =>
-        row.course === averageCourse.value &&
-        Number.isFinite(row.actualNumerator) &&
-        Number.isFinite(row.actualDenominator) &&
-        row.actualDenominator > 0
-    );
-    const grade = Number(averageGrade.value),
-      weight = Number(averageWeight.value);
-    if (!scores.length) {
-      averageResult.textContent = "Voor dit vak zijn geen scorepunten beschikbaar.";
-      return;
-    }
-    if (
-      !Number.isFinite(grade) ||
-      grade < 0 ||
-      grade > 100 ||
-      !Number.isFinite(weight) ||
-      weight <= 0
-    ) {
-      averageResult.textContent = "Vul een cijfer van 0–100% en een weging groter dan 0 in.";
-      return;
-    }
-    const totals = scores.reduce(
-      (sum, row) => ({ n: sum.n + row.actualNumerator, d: sum.d + row.actualDenominator }),
-      { n: 0, d: 0 }
-    );
-    const current = (totals.n / totals.d) * 100;
-    const projected = ((totals.n + (grade / 100) * weight) / (totals.d + weight)) * 100;
-    averageResult.textContent =
-      "Huidig " +
-      current.toFixed(1) +
-      "% → na deze evaluatie " +
-      projected.toFixed(1) +
-      "% (weging " +
-      weight +
-      ").";
-  };
-  const updateSuggestedWeight = () => {
-    if (averageCourse && averageWeight && !averageWeight.dataset.userEdited) {
-      const courseScores = exportRows.filter(
-        (row) =>
-          row.course === averageCourse.value &&
-          Number.isFinite(row.actualDenominator) &&
-          row.actualDenominator > 0
-      );
-      if (courseScores.length)
-        averageWeight.value = (
-          courseScores.reduce((sum, row) => sum + row.actualDenominator, 0) / courseScores.length
-        ).toFixed(1);
-    }
-    updateAverage();
-  };
-  averageCourse?.addEventListener("change", updateSuggestedWeight);
-  averageGrade?.addEventListener("input", updateAverage);
-  averageWeight?.addEventListener("input", () => {
-    averageWeight.dataset.userEdited = "true";
-    updateAverage();
-  });
-  updateSuggestedWeight();
-  const updateGoal = () => {
-    if (!goalCourse || !goalTarget || !goalResult) return;
-    const scores = exportRows
-      .filter((row) => row.course === goalCourse.value && Number.isFinite(row.actualPercent))
-      .map((row) => row.actualPercent);
-    const target = Number(goalTarget.value);
-    if (!scores.length) {
-      goalResult.textContent = "Voor dit vak zijn geen scorepunten beschikbaar.";
-      return;
-    }
-    if (!Number.isFinite(target) || target < 0 || target > 100) {
-      goalResult.textContent = "Kies een doel tussen 0 en 100%.";
-      return;
-    }
-    const needed = target * (scores.length + 1) - scores.reduce((sum, score) => sum + score, 0);
-    goalResult.textContent =
-      needed <= 0
-        ? `Je staat al op minstens ${target.toFixed(0)}% gemiddeld.`
-        : needed > 100
-          ? `Voor ${target.toFixed(0)}% is meer dan 100% nodig op de volgende evaluatie.`
-          : `Je hebt ${needed.toFixed(1)}% nodig op de volgende evaluatie.`;
-  };
-  goalCourse?.addEventListener("change", updateGoal);
-  goalTarget?.addEventListener("input", updateGoal);
-  updateGoal();
-  const table = container.querySelector(".gg-points-table");
-  if (!table) return;
-
-  let tip = document.getElementById("gg-ptip");
-  if (!tip) {
-    tip = document.createElement("div");
-    tip.id = "gg-ptip";
-    tip.hidden = true;
-    document.body.appendChild(tip);
-  }
-  const showTip = (cell) => {
-    const d = cell.dataset;
-    tip.innerHTML = `<b>${ggEscapeHTML(d.name || "Evaluatie")}</b>
-      <span>${ggEscapeHTML(d.course)}${d.period ? " · " + ggEscapeHTML(d.period) : ""}</span>
-      <span>${ggEscapeHTML(d.score)}${d.pct ? " · " + ggEscapeHTML(d.pct) : ""}${d.date && d.date !== "—" ? " · " + ggEscapeHTML(d.date) : ""}</span>`;
-    tip.hidden = false;
-    const r = cell.getBoundingClientRect();
-    const w = tip.offsetWidth;
-    const h = tip.offsetHeight;
-    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
-    const top = r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8;
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
-  };
-  const hideTip = () => {
-    tip.hidden = true;
-  };
-  table.addEventListener("mouseover", (event) => {
-    const cell = event.target.closest(".gg-pcell");
-    if (cell) showTip(cell);
-  });
-  table.addEventListener("mouseout", (event) => {
-    if (event.target.closest(".gg-pcell")) hideTip();
-  });
-  table.addEventListener("focusin", (event) => {
-    const cell = event.target.closest(".gg-pcell");
-    if (cell) showTip(cell);
-  });
-  table.addEventListener("focusout", hideTip);
-  document.getElementById("gg-body")?.addEventListener("scroll", hideTip, { passive: true });
-
-  const search = container.querySelector(".gg-points-tools .gg-search");
-  const sort = container.querySelector(".gg-sort");
-  const count = container.querySelector(".gg-points-count");
-  if (
-    sort &&
-    ["date-desc", "date-asc", "course-asc", "score-desc", "score-asc"].includes(
-      ggGridSettings.sortOrder
-    )
-  )
-    sort.value = ggGridSettings.sortOrder;
-  const update = () => {
-    const query = search.value.trim().toLocaleLowerCase();
-    const rows = [...table.tBodies[0].rows].filter(
-      (row) => !row.classList.contains("gg-empty-row")
-    );
-    rows.forEach((row) => {
-      row.hidden = Boolean(query) && !(row.dataset.search || row.textContent.toLocaleLowerCase()).includes(query);
-    });
-    const visible = rows.filter((row) => !row.hidden);
-    const [key, direction] = sort.value.split("-");
-    visible
-      .sort((a, b) => {
-        let comparison = 0;
-        if (key === "course") comparison = a.dataset.course.localeCompare(b.dataset.course);
-        if (key === "date") comparison = a.dataset.date.localeCompare(b.dataset.date);
-        if (key === "score") comparison = Number(a.dataset.percent) - Number(b.dataset.percent);
-        return direction === "desc" ? -comparison : comparison;
-      })
-      .forEach((row) => table.tBodies[0].appendChild(row));
-    if (count) {
-      const sumCount = (list) => list.reduce((sum, row) => sum + Number(row.dataset.count || 1), 0);
-      count.textContent = `${sumCount(visible)} van ${sumCount(rows)} punten`;
-    }
-  };
-  search.addEventListener("input", update);
-  sort.addEventListener("change", () => {
-    update();
-    ggGridSettings.sortOrder = sort.value;
-    chrome.storage.local.set({ [GG_SETTINGS_STORAGE_KEY]: ggGridSettings });
-    const settingsSort = document.querySelector(`#${GG_MODAL_ID} [data-gg-setting="sortOrder"]`);
-    if (settingsSort) settingsSort.value = sort.value;
-  });
-  container.querySelector(".gg-export-csv")?.addEventListener("click", () => {
-    const visibleCourses = new Set(
-      [...table.tBodies[0].rows].filter((row) => !row.hidden && row.dataset.course).map((row) => row.dataset.course)
-    );
-    const quote = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-    const csv = [
-      ["Periode", "Vak", "Evaluatie", "Datum", "Punten", "Percentage"],
-      ...exportRows
-        .filter((row) => visibleCourses.has(row.course.toLocaleLowerCase()))
-        .map((row) => [row.period, row.course, row.name, row.date, row.score, row.percent === null ? "" : row.percent.toFixed(1) + "%"]),
-    ]
-      .map((line) => line.map(quote).join(","))
-      .join("\r\n");
-    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "yalsify-punten.csv";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-
-  container.querySelector(".gg-export-json")?.addEventListener("click", () => {
-    const visibleCourses = new Set(
-      [...table.tBodies[0].rows].filter((row) => !row.hidden && row.dataset.course).map((row) => row.dataset.course)
-    );
-    const byCourse = new Map();
-    exportRows
-      .filter((row) => visibleCourses.has(row.course.toLocaleLowerCase()))
-      .forEach((row) => {
-        if (!byCourse.has(row.course)) byCourse.set(row.course, []);
-        byCourse.get(row.course).push({
-          period: row.period,
-          name: row.name,
-          date: row.date === "—" ? null : row.date,
-          score: row.score,
-          percent: row.percent === null ? null : Math.round(row.percent * 10) / 10,
-        });
-      });
-    const courses = [...byCourse.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0], "nl"))
-      .map(([course, points]) => {
-        let n = 0;
-        let d = 0;
-        points.forEach((point) => {
-          const m = String(point.score).match(/^([\d,.]+)\/([\d,.]+)$/);
-          if (m) {
-            n += parseFloat(m[1].replace(",", "."));
-            d += parseFloat(m[2].replace(",", "."));
-          }
-        });
-        return { course, average: d > 0 ? Math.round((n / d) * 1000) / 10 : null, points };
-      });
-    const json = JSON.stringify({ exportedAt: new Date().toISOString(), source: "Yalsify", courses }, null, 2);
-    const url = URL.createObjectURL(new Blob([json], { type: "application/json;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "yalsify-punten.json";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  update();
+function wout_2288(fleur_4795, willem_6528) {
+	lars_2289(fleur_4795, willem_6528)
+	const ruben_3052 = document.getElementById('roos_2513')
+	if (ruben_3052) {
+		ruben_3052.disabled = willem_6528.length === 0
+		ruben_3052.onclick = () => seppe_8619('yals', willem_6528, ruben_3052)
+	}
+	const yvonne_6008 = fleur_4795.querySelector('.gg-goal-course')
+	const ruben_4104 = fleur_4795.querySelector('.gg-goal-target')
+	const nina_1969 = fleur_4795.querySelector('.gg-goal-result')
+	const mila_3437 = fleur_4795.querySelector('.gg-average-course')
+	const daan_7069 = fleur_4795.querySelector('.gg-average-grade')
+	const quinn_5737 = fleur_4795.querySelector('.gg-average-weight')
+	const finn_8424 = fleur_4795.querySelector('.gg-average-result')
+	const ben_7783 = () => {
+		if (!mila_3437 || !daan_7069 || !quinn_5737 || !finn_8424) return
+		const anouk_9213 = willem_6528.filter(
+			emma_7807 =>
+				emma_7807.course === mila_3437.value &&
+				Number.isFinite(emma_7807.actualNumerator) &&
+				Number.isFinite(emma_7807.actualDenominator) &&
+				emma_7807.actualDenominator > 0
+		)
+		const willem_2079 = Number(daan_7069.value),
+			ben_2564 = Number(quinn_5737.value)
+		if (!anouk_9213.length) {
+			finn_8424.textContent = 'Voor dit vak zijn geen scorepunten beschikbaar.'
+			return
+		}
+		if (!Number.isFinite(willem_2079) || willem_2079 < 0 || willem_2079 > 100 || !Number.isFinite(ben_2564) || ben_2564 <= 0) {
+			finn_8424.textContent = 'Vul een cijfer van 0–100% en een weging groter dan 0 in.'
+			return
+		}
+		const ruben_6788 = anouk_9213.reduce(
+			(niels_7703, jasmine_6570) => ({
+				n: niels_7703.n + jasmine_6570.actualNumerator,
+				d: niels_7703.d + jasmine_6570.actualDenominator
+			}),
+			{
+				n: 0,
+				d: 0
+			}
+		)
+		const dylan_8096 = (ruben_6788.n / ruben_6788.d) * 100
+		const leon_9666 = ((ruben_6788.n + (willem_2079 / 100) * ben_2564) / (ruben_6788.d + ben_2564)) * 100
+		finn_8424.textContent = 'Huidig ' + dylan_8096.toFixed(1) + '% → na deze evaluatie ' + leon_9666.toFixed(1) + '% (weging ' + ben_2564 + ').'
+	}
+	const yvonne_8876 = () => {
+		if (mila_3437 && quinn_5737 && !quinn_5737.dataset.userEdited) {
+			const ines_1622 = willem_6528.filter(
+				emma_2944 => emma_2944.course === mila_3437.value && Number.isFinite(emma_2944.actualDenominator) && emma_2944.actualDenominator > 0
+			)
+			if (ines_1622.length)
+				quinn_5737.value = (ines_1622.reduce((stijn_9371, isa_9896) => stijn_9371 + isa_9896.actualDenominator, 0) / ines_1622.length).toFixed(1)
+		}
+		ben_7783()
+	}
+	mila_3437?.addEventListener('change', yvonne_8876)
+	daan_7069?.addEventListener('input', ben_7783)
+	quinn_5737?.addEventListener('input', () => {
+		quinn_5737.dataset.userEdited = 'true'
+		ben_7783()
+	})
+	yvonne_8876()
+	const lotte_7157 = () => {
+		if (!yvonne_6008 || !ruben_4104 || !nina_1969) return
+		const jules_5076 = willem_6528
+			.filter(stefan_2656 => stefan_2656.course === yvonne_6008.value && Number.isFinite(stefan_2656.actualPercent))
+			.map(kevin_4897 => kevin_4897.actualPercent)
+		const lisa_5659 = Number(ruben_4104.value)
+		if (!jules_5076.length) {
+			nina_1969.textContent = 'Voor dit vak zijn geen scorepunten beschikbaar.'
+			return
+		}
+		if (!Number.isFinite(lisa_5659) || lisa_5659 < 0 || lisa_5659 > 100) {
+			nina_1969.textContent = 'Kies een doel tussen 0 en 100%.'
+			return
+		}
+		const lisa_8651 = lisa_5659 * (jules_5076.length + 1) - jules_5076.reduce((willem_9478, ruben_1732) => willem_9478 + ruben_1732, 0)
+		nina_1969.textContent =
+			lisa_8651 <= 0
+				? `Je staat al op minstens ${lisa_5659.toFixed(0)}% gemiddeld.`
+				: lisa_8651 > 100
+					? `Voor ${lisa_5659.toFixed(0)}% is meer dan 100% nodig op de volgende evaluatie.`
+					: `Je hebt ${lisa_8651.toFixed(1)}% nodig op de volgende evaluatie.`
+	}
+	yvonne_6008?.addEventListener('change', lotte_7157)
+	ruben_4104?.addEventListener('input', lotte_7157)
+	lotte_7157()
+	const ward_9519 = fleur_4795.querySelector('.gg-points-table')
+	if (!ward_9519) return
+	let bas_3132 = document.getElementById('zoe_8750')
+	if (!bas_3132) {
+		bas_3132 = document.createElement('div')
+		bas_3132.id = 'zoe_8750'
+		bas_3132.hidden = true
+		document.body.appendChild(bas_3132)
+	}
+	const nina_5230 = robin_1662 => {
+		const ward_2628 = robin_1662.dataset
+		bas_3132.innerHTML = `<b>${koen_2998(ward_2628.name || 'Evaluatie')}</b>
+      <span>${koen_2998(ward_2628.course)}${ward_2628.period ? ' · ' + koen_2998(ward_2628.period) : ''}</span>
+      <span>${koen_2998(ward_2628.score)}${ward_2628.pct ? ' · ' + koen_2998(ward_2628.pct) : ''}${ward_2628.date && ward_2628.date !== '—' ? ' · ' + koen_2998(ward_2628.date) : ''}</span>`
+		bas_3132.hidden = false
+		const roos_3809 = robin_1662.getBoundingClientRect()
+		const ward_8823 = bas_3132.offsetWidth
+		const victor_2632 = bas_3132.offsetHeight
+		const roos_3786 = Math.min(Math.max(8, roos_3809.left + roos_3809.width / 2 - ward_8823 / 2), window.innerWidth - ward_8823 - 8)
+		const yvonne_3070 = roos_3809.top - victor_2632 - 8 >= 8 ? roos_3809.top - victor_2632 - 8 : roos_3809.bottom + 8
+		bas_3132.style.left = roos_3786 + 'px'
+		bas_3132.style.top = yvonne_3070 + 'px'
+	}
+	const isa_4518 = () => {
+		bas_3132.hidden = true
+	}
+	ward_9519.addEventListener('mouseover', yara_1394 => {
+		const stefan_9500 = yara_1394.target.closest('.gg-pcell')
+		if (stefan_9500) nina_5230(stefan_9500)
+	})
+	ward_9519.addEventListener('mouseout', leon_4710 => {
+		if (leon_4710.target.closest('.gg-pcell')) isa_4518()
+	})
+	ward_9519.addEventListener('focusin', stijn_5419 => {
+		const leon_4504 = stijn_5419.target.closest('.gg-pcell')
+		if (leon_4504) nina_5230(leon_4504)
+	})
+	ward_9519.addEventListener('focusout', isa_4518)
+	document.getElementById('milo_6874')?.addEventListener('scroll', isa_4518, {
+		passive: true
+	})
+	const daan_3610 = fleur_4795.querySelector('.gg-points-tools .gg-search')
+	const kevin_5544 = fleur_4795.querySelector('.gg-sort')
+	const jasmine_8332 = fleur_4795.querySelector('.gg-points-count')
+	if (kevin_5544 && ['date-desc', 'date-asc', 'course-asc', 'score-desc', 'score-asc'].includes(tim_2068.sortOrder)) kevin_5544.value = tim_2068.sortOrder
+	const xander_4043 = () => {
+		const bram_3990 = daan_3610.value.trim().toLocaleLowerCase()
+		const lotte_1316 = [...ward_9519.tBodies[0].rows].filter(xander_6598 => !xander_6598.classList.contains('gg-empty-row'))
+		lotte_1316.forEach(roos_6138 => {
+			roos_6138.hidden = Boolean(bram_3990) && !(roos_6138.dataset.search || roos_6138.textContent.toLocaleLowerCase()).includes(bram_3990)
+		})
+		const emma_2938 = lotte_1316.filter(victor_8131 => !victor_8131.hidden)
+		const [lisa_1655, alex_1211] = kevin_5544.value.split('-')
+		emma_2938
+			.sort((laura_5610, bas_7815) => {
+				let luna_9752 = 0
+				if (lisa_1655 === 'course') luna_9752 = laura_5610.dataset.course.localeCompare(bas_7815.dataset.course)
+				if (lisa_1655 === 'date') luna_9752 = laura_5610.dataset.date.localeCompare(bas_7815.dataset.date)
+				if (lisa_1655 === 'score') luna_9752 = Number(laura_5610.dataset.percent) - Number(bas_7815.dataset.percent)
+				return alex_1211 === 'desc' ? -luna_9752 : luna_9752
+			})
+			.forEach(thomas_5763 => ward_9519.tBodies[0].appendChild(thomas_5763))
+		if (jasmine_8332) {
+			const olivia_8918 = ward_9860 => ward_9860.reduce((casper_3164, eli_5524) => casper_3164 + Number(eli_5524.dataset.count || 1), 0)
+			jasmine_8332.textContent = `${olivia_8918(emma_2938)} van ${olivia_8918(lotte_1316)} punten`
+		}
+	}
+	daan_3610.addEventListener('input', xander_4043)
+	kevin_5544.addEventListener('change', () => {
+		xander_4043()
+		tim_2068.sortOrder = kevin_5544.value
+		chrome.storage.local.set({
+			[sam_7143]: tim_2068
+		})
+		const quinn_2185 = document.querySelector(`#${jelle_1885} [data-gg-setting="sortOrder"]`)
+		if (quinn_2185) quinn_2185.value = kevin_5544.value
+	})
+	fleur_4795.querySelector('.gg-export-csv')?.addEventListener('click', () => {
+		const tessa_6454 = new Set(
+			[...ward_9519.tBodies[0].rows].filter(lars_5738 => !lars_5738.hidden && lars_5738.dataset.course).map(olivia_5678 => olivia_5678.dataset.course)
+		)
+		const mila_3753 = roos_3779 => `"${String(roos_3779 ?? '').replace(/"/g, '""')}"`
+		const lisa_8980 = [
+			['Periode', 'Vak', 'Evaluatie', 'Datum', 'Punten', 'Percentage'],
+			...willem_6528
+				.filter(mila_7487 => tessa_6454.has(mila_7487.course.toLocaleLowerCase()))
+				.map(eva_5635 => [
+					eva_5635.period,
+					eva_5635.course,
+					eva_5635.name,
+					eva_5635.date,
+					eva_5635.score,
+					eva_5635.percent === null ? '' : eva_5635.percent.toFixed(1) + '%'
+				])
+		]
+			.map(jules_3681 => jules_3681.map(mila_3753).join(','))
+			.join('\r\n')
+		const eli_9491 = URL.createObjectURL(
+			new Blob(['\uFEFF', lisa_8980], {
+				type: 'text/csv;charset=utf-8'
+			})
+		)
+		const stijn_9928 = document.createElement('a')
+		stijn_9928.href = eli_9491
+		stijn_9928.download = 'yalsify-punten.csv'
+		document.body.appendChild(stijn_9928)
+		stijn_9928.click()
+		stijn_9928.remove()
+		window.setTimeout(() => URL.revokeObjectURL(eli_9491), 1000)
+	})
+	fleur_4795.querySelector('.gg-export-json')?.addEventListener('click', () => {
+		const zoe_9624 = new Set(
+			[...ward_9519.tBodies[0].rows].filter(luna_1868 => !luna_1868.hidden && luna_1868.dataset.course).map(isa_5098 => isa_5098.dataset.course)
+		)
+		const ward_4290 = new Map()
+		willem_6528
+			.filter(yannick_4915 => zoe_9624.has(yannick_4915.course.toLocaleLowerCase()))
+			.forEach(ward_1315 => {
+				if (!ward_4290.has(ward_1315.course)) ward_4290.set(ward_1315.course, [])
+				ward_4290.get(ward_1315.course).push({
+					period: ward_1315.period,
+					name: ward_1315.name,
+					date: ward_1315.date === '—' ? null : ward_1315.date,
+					score: ward_1315.score,
+					percent: ward_1315.percent === null ? null : Math.round(ward_1315.percent * 10) / 10
+				})
+			})
+		const aaron_2659 = [...ward_4290.entries()]
+			.sort((ben_4948, yvonne_8472) => ben_4948[0].localeCompare(yvonne_8472[0], 'nl'))
+			.map(([fleur_5948, lars_7085]) => {
+				let lars_2853 = 0
+				let robin_5293 = 0
+				lars_7085.forEach(alex_4432 => {
+					const yvonne_8746 = String(alex_4432.score).match(/^([\d,.]+)\/([\d,.]+)$/)
+					if (yvonne_8746) {
+						lars_2853 += parseFloat(yvonne_8746[1].replace(',', '.'))
+						robin_5293 += parseFloat(yvonne_8746[2].replace(',', '.'))
+					}
+				})
+				return {
+					course: fleur_5948,
+					average: robin_5293 > 0 ? Math.round((lars_2853 / robin_5293) * 1000) / 10 : null,
+					points: lars_7085
+				}
+			})
+		const ines_4480 = JSON.stringify(
+			{
+				exportedAt: new Date().toISOString(),
+				source: 'Yalsify',
+				courses: aaron_2659
+			},
+			null,
+			2
+		)
+		const fleur_4267 = URL.createObjectURL(
+			new Blob([ines_4480], {
+				type: 'application/json;charset=utf-8'
+			})
+		)
+		const tessa_8393 = document.createElement('a')
+		tessa_8393.href = fleur_4267
+		tessa_8393.download = 'yalsify-punten.json'
+		document.body.appendChild(tessa_8393)
+		tessa_8393.click()
+		tessa_8393.remove()
+		window.setTimeout(() => URL.revokeObjectURL(fleur_4267), 1000)
+	})
+	xander_4043()
 }
-
-function ggCreateGradePayload(rows) {
-  return {
-    format: "yalsify-grades",
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    grades: rows.map((row) => ({
-      period: row.period,
-      course: row.course,
-      name: row.name,
-      date: row.date,
-      score: row.actualScore,
-      percent: row.actualPercent,
-    })),
-  };
+function finn_7293(stefan_1706) {
+	return {
+		format: 'yalsify-grades',
+		version: 1,
+		exportedAt: new Date().toISOString(),
+		grades: stefan_1706.map(daan_5965 => ({
+			period: daan_5965.period,
+			course: daan_5965.course,
+			name: daan_5965.name,
+			date: daan_5965.date,
+			score: daan_5965.actualScore,
+			percent: daan_5965.actualPercent
+		}))
+	}
 }
-
-function ggSaveGradePayload(rows) {
-  const payload = ggCreateGradePayload(rows);
-  chrome.storage.local.set({ [GG_GRADE_STORAGE_KEY]: payload }, () => {
-    if (chrome.runtime.lastError) {
-      console.error("Yalsify kon de punten niet lokaal bewaren:", chrome.runtime.lastError.message);
-    }
-  });
+function ruben_2081(lotte_6516) {
+	const lotte_4457 = finn_7293(lotte_6516)
+	chrome.storage.local.set(
+		{
+			[victor_7744]: lotte_4457
+		},
+		() => {
+			if (chrome.runtime.lastError) {
+				console.error('Yalsify kon de punten niet lokaal bewaren:', chrome.runtime.lastError.message)
+			}
+		}
+	)
 }
-
-function ggStartGradeSync(targetName, rows, button) {
-  const target = ggGradeSyncTargets[targetName];
-  const syncState = ggGradeSyncStates[targetName];
-  if (!target || !syncState || syncState.popup || !rows.length) return;
-
-  const syncUrl = new URL(target.url);
-  syncUrl.searchParams.set("origin", location.origin);
-  const popup = window.open(syncUrl.toString(), "_blank");
-  if (!popup) {
-    alert(target.popupMessage);
-    return;
-  }
-
-  syncState.popup = popup;
-  syncState.button = button;
-  syncState.payload = ggCreateGradePayload(rows);
-  button.disabled = true;
-  button.textContent = target.connecting;
-  syncState.timeout = window.setTimeout(() => {
-    if (syncState.popup !== popup) return;
-    ggResetGradeSync(targetName);
-    alert(target.timeoutMessage);
-  }, 30000);
+function seppe_8619(wout_3907, lucas_8515, tessa_9057) {
+	const stijn_4845 = robin_5079[wout_3907]
+	const sam_1685 = robin_2534[wout_3907]
+	if (!stijn_4845 || !sam_1685 || sam_1685.popup || !lucas_8515.length) return
+	const kevin_1564 = new URL(stijn_4845.url)
+	kevin_1564.searchParams.set('origin', location.origin)
+	const eva_9138 = window.open(kevin_1564.toString(), '_blank')
+	if (!eva_9138) {
+		alert(stijn_4845.popupMessage)
+		return
+	}
+	sam_1685.popup = eva_9138
+	sam_1685.button = tessa_9057
+	sam_1685.payload = finn_7293(lucas_8515)
+	tessa_9057.disabled = true
+	tessa_9057.textContent = stijn_4845.connecting
+	sam_1685.timeout = window.setTimeout(() => {
+		if (sam_1685.popup !== eva_9138) return
+		yannick_1014(wout_3907)
+		alert(stijn_4845.timeoutMessage)
+	}, 30000)
 }
-
-function ggHandleGradeSyncMessage(event) {
-  const targetName = Object.keys(ggGradeSyncStates).find((name) =>
-    event.origin === ggGradeSyncTargets[name].origin &&
-    event.source === ggGradeSyncStates[name].popup
-  );
-  if (!targetName) return;
-  const target = ggGradeSyncTargets[targetName];
-  const syncState = ggGradeSyncStates[targetName];
-
-  if (event.data?.type === "yalsify-grades-sync-ready" && typeof event.data.nonce === "string") {
-    syncState.nonce = event.data.nonce;
-    syncState.popup.postMessage(
-      {
-        type: "yalsify-grades-sync-data",
-        nonce: syncState.nonce,
-        payload: syncState.payload,
-      },
-      target.origin
-    );
-    if (syncState.button) syncState.button.textContent = target.sent;
-    return;
-  }
-
-  if (event.data?.type === "yalsify-grades-sync-received" && event.data.nonce === syncState.nonce) {
-    const completedButton = syncState.button;
-    if (completedButton) {
-      completedButton.disabled = false;
-      completedButton.textContent = "Gesynchroniseerd";
-      window.setTimeout(() => {
-        if (
-          !syncState.popup &&
-          syncState.button === completedButton &&
-          completedButton.textContent === "Gesynchroniseerd"
-        ) {
-          completedButton.textContent = target.label;
-        }
-      }, 3000);
-    }
-    ggResetGradeSync(targetName, false);
-  }
+function dylan_9801(robin_3207) {
+	const lisa_5951 = Object.keys(robin_2534).find(
+		casper_8231 => robin_3207.origin === robin_5079[casper_8231].origin && robin_3207.source === robin_2534[casper_8231].popup
+	)
+	if (!lisa_5951) return
+	const olivia_3207 = robin_5079[lisa_5951]
+	const aaron_3126 = robin_2534[lisa_5951]
+	if (robin_3207.data?.type === 'yalsify-grades-sync-ready' && typeof robin_3207.data.nonce === 'string') {
+		aaron_3126.nonce = robin_3207.data.nonce
+		aaron_3126.popup.postMessage(
+			{
+				type: 'yalsify-grades-sync-data',
+				nonce: aaron_3126.nonce,
+				payload: aaron_3126.payload
+			},
+			olivia_3207.origin
+		)
+		if (aaron_3126.button) aaron_3126.button.textContent = olivia_3207.sent
+		return
+	}
+	if (robin_3207.data?.type === 'yalsify-grades-sync-received' && robin_3207.data.nonce === aaron_3126.nonce) {
+		const laura_9221 = aaron_3126.button
+		if (laura_9221) {
+			laura_9221.disabled = false
+			laura_9221.textContent = 'Gesynchroniseerd'
+			window.setTimeout(() => {
+				if (!aaron_3126.popup && aaron_3126.button === laura_9221 && laura_9221.textContent === 'Gesynchroniseerd') {
+					laura_9221.textContent = olivia_3207.label
+				}
+			}, 3000)
+		}
+		yannick_1014(lisa_5951, false)
+	}
 }
-
-function ggResetGradeSync(targetName, clearButton = true) {
-  const target = ggGradeSyncTargets[targetName];
-  const syncState = ggGradeSyncStates[targetName];
-  if (!target || !syncState) return;
-  if (syncState.timeout) window.clearTimeout(syncState.timeout);
-  syncState.timeout = null;
-  if (clearButton && syncState.button) {
-    syncState.button.disabled = false;
-    syncState.button.textContent = target.label;
-  }
-  syncState.popup = null;
-  syncState.payload = null;
-  syncState.nonce = null;
-  if (clearButton) syncState.button = null;
+function yannick_1014(rick_8424, nina_4280 = true) {
+	const robin_9481 = robin_5079[rick_8424]
+	const isa_2744 = robin_2534[rick_8424]
+	if (!robin_9481 || !isa_2744) return
+	if (isa_2744.timeout) window.clearTimeout(isa_2744.timeout)
+	isa_2744.timeout = null
+	if (nina_4280 && isa_2744.button) {
+		isa_2744.button.disabled = false
+		isa_2744.button.textContent = robin_9481.label
+	}
+	isa_2744.popup = null
+	isa_2744.payload = null
+	isa_2744.nonce = null
+	if (nina_4280) isa_2744.button = null
 }
-
-function ggPreviewNumerator(n, d) {
-  if (ggScorePreview === "100") return d;
-  if (ggScorePreview === "0") return 0;
-  return n;
+function ward_8515(willem_5813, anouk_8719) {
+	if (jasmine_5257 === '100') return anouk_8719
+	if (jasmine_5257 === '0') return 0
+	return willem_5813
 }
-function ggPreviewDescription(desc) {
-  const match = desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-  if (!match || ggScorePreview === "actual") return desc || "—";
-  const n = parseFloat(match[1].replace(",", "."));
-  const d = parseFloat(match[2].replace(",", "."));
-  return `${ggPreviewNumerator(n, d)}/${d}`;
+function eva_9063(eva_1365) {
+	const ines_8737 = eva_1365.match(/^([\d,.]+)\/([\d,.]+)$/)
+	if (!ines_8737 || jasmine_5257 === 'actual') return eva_1365 || '—'
+	const sam_8151 = parseFloat(ines_8737[1].replace(',', '.'))
+	const laura_4513 = parseFloat(ines_8737[2].replace(',', '.'))
+	return `${ward_8515(sam_8151, laura_4513)}/${laura_4513}`
 }
-function ggClampMark(value, fallback) {
-  const n = Number(value);
-  return Number.isFinite(n) && n >= 1 && n <= 100 ? Math.round(n * 10) / 10 : fallback;
+function nina_2532(yara_2938, maarten_6285) {
+	const quinn_9010 = Number(yara_2938)
+	return Number.isFinite(quinn_9010) && quinn_9010 >= 1 && quinn_9010 <= 100 ? Math.round(quinn_9010 * 10) / 10 : maarten_6285
 }
-function ggMarks() {
-  const pass = ggClampMark(ggGridSettings.passMark, 50);
-  const good = Math.max(pass, ggClampMark(ggGridSettings.goodMark, 70));
-  return { pass, good };
+function rick_7164() {
+	const roos_9569 = nina_2532(tim_2068.passMark, 50)
+	const zoe_1492 = Math.max(roos_9569, nina_2532(tim_2068.goodMark, 70))
+	return {
+		pass: roos_9569,
+		good: zoe_1492
+	}
 }
-function ggCC(pct) {
-  const m = ggMarks();
-  return pct >= m.good ? "ok" : pct >= m.pass ? "mid" : "low";
+function anouk_8236(pieter_3434) {
+	const sara_7064 = rick_7164()
+	return pieter_3434 >= sara_7064.good ? 'ok' : pieter_3434 >= sara_7064.pass ? 'mid' : 'low'
 }
-function ggColor(pct) {
-  const m = ggMarks();
-  return pct >= m.good ? "#16a34a" : pct >= m.pass ? "#d97706" : "#dc2626";
+function kevin_3990(ruben_6134) {
+	const ward_4429 = rick_7164()
+	return ruben_6134 >= ward_4429.good ? '#16a34a' : ruben_6134 >= ward_4429.pass ? '#d97706' : '#dc2626'
 }
-
-function ggRossiMessage(pct, hasData, worstName, risk) {
-  const marks = ggMarks();
-  if (!hasData) return { text: "Nog geen punten. Zodra er punten zijn, zie je hier hoe je ervoor staat.", happy: false };
-  const watch = risk > 0 && worstName ? ` Let wel op ${worstName}.` : "";
-  if (pct >= Math.max(marks.good + 10, 85)) return { text: "Dit loopt heel goed. Hou het zo vol." + watch, happy: true };
-  if (pct >= marks.good) return { text: "Mooi gemiddelde, je zit boven de grens voor goed." + watch, happy: true };
-  if (pct >= marks.pass) return { text: "Je bent voldoende. Met nog een paar goede toetsen zit je bij goed." + watch, happy: false };
-  if (pct >= marks.pass - 5) return { text: `Net onder de grens, maar dat haal je nog.${worstName ? ` Begin bij ${worstName}.` : ""}`, happy: false };
-  return { text: `Dit is lastig. Pak eerst je zwakste vak aan${worstName ? `: ${worstName}` : ""}.`, happy: false };
+function max_9799(ines_9497, casper_3826, mila_2026, victor_2458) {
+	const lars_9665 = rick_7164()
+	if (!casper_3826)
+		return {
+			text: 'Nog geen punten. Zodra er punten zijn, zie je hier hoe je ervoor staat.',
+			happy: false
+		}
+	const hans_8447 = victor_2458 > 0 && mila_2026 ? ` Let wel op ${mila_2026}.` : ''
+	if (ines_9497 >= Math.max(lars_9665.good + 10, 85))
+		return {
+			text: 'Dit loopt heel goed. Hou het zo vol.' + hans_8447,
+			happy: true
+		}
+	if (ines_9497 >= lars_9665.good)
+		return {
+			text: 'Mooi gemiddelde, je zit boven de grens voor goed.' + hans_8447,
+			happy: true
+		}
+	if (ines_9497 >= lars_9665.pass)
+		return {
+			text: 'Je bent voldoende. Met nog een paar goede toetsen zit je bij goed.' + hans_8447,
+			happy: false
+		}
+	if (ines_9497 >= lars_9665.pass - 5)
+		return {
+			text: `Net onder de grens, maar dat haal je nog.${mila_2026 ? ` Begin bij ${mila_2026}.` : ''}`,
+			happy: false
+		}
+	return {
+		text: `Dit is lastig. Pak eerst je zwakste vak aan${mila_2026 ? `: ${mila_2026}` : ''}.`,
+		happy: false
+	}
 }
-
-function ggMotiv(pct) {
-  return {
-    main: `Gemiddeld ${pct.toFixed(1)}%`,
-    sub: "Berekening op basis van de beschikbare resultaten.",
-  };
+function zoe_8993(mila_7572) {
+	return {
+		main: `Gemiddeld ${mila_7572.toFixed(1)}%`,
+		sub: 'Berekening op basis van de beschikbare resultaten.'
+	}
 }
-
-const GG_ADS = [
-  {
-    featured: true,
-    name: "Samurai Ad Blocker",
-    logo: "images/ad-samurai-ad-blocker.png",
-    text: "Snelle adblocker: blokkeert advertenties, trackers, pop-ups en YouTube-advertenties. Met eigen filters, een elementkiezer en veel opties.",
-    features: [
-      "Blokkeert advertenties, trackers, pop-ups en YouTube-advertenties",
-      "Ongeveer 25.000 netwerkregels via declarativeNetRequest van Chrome",
-      "Filterlijsten (EasyList, uBlock, EasyPrivacy, badware en meer), automatisch bijgewerkt",
-      "Verbergt lege advertentievakken",
-      "Slaat YouTube-advertenties over",
-      "Verwijdert trackingparameters uit links",
-      "Elementkiezer om elementen van een pagina te verbergen",
-      "Een site toestaan, 15 minuten pauzeren of aan/uit met Alt+Shift+S",
-      "Eigen filters en lijst-URL's, instellingen exporteren en importeren",
-      "Interface in het Nederlands, Engels, Duits, Frans en Spaans",
-      "Geen account, geen analyse of dataverzameling; instellingen blijven in je browser",
-      "Open source",
-    ],
-    maker: "victorini extensions",
-    url: "https://chromewebstore.google.com/detail/dafdmaejjdlepjfkfdlpjfafjihhmaid",
-  },
-  {
-    name: "Smartschool Mod",
-    logo: "images/ad-smartschool-mod.png",
-    text: "Pas je Smartschool aan: verander je profielfoto, naam, thema en meer.",
-    features: ["Je profielfoto veranderen", "Je naam veranderen", "De favicon (het icoontje in je tabblad) aanpassen", "Smartschool een andere naam geven", "De kleuren van de topbalk aanpassen", "En nog meer aanpassingen"],
-    maker: "",
-    url: "https://chromewebstore.google.com/detail/ljckdkmlkanjmldpecjahangpfnpaldh",
-  },
-  {
-    name: "Smartschool PuntKlik",
-    logo: "images/ad-smartschool-puntklik.png",
-    text: "Tik je punt tevoorschijn, verzamel coins en kies je klikfiguur.",
-    features: ["Je punten blijven verborgen tot je erop tikt", "Een animatie toont je punt", "Verdien coins met goede punten", "Kies je eigen klikfiguur", "Een klein minigame voor in Smartschool"],
-    maker: "victorini extensions",
-    url: "https://chromewebstore.google.com/detail/gidgeobfhgfbofcidaaolchabbibcbbj",
-  },
-];
-
-const GG_TAB_ICON_ATTRS = 'class="gg-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-const GG_TAB_ICONS = {
-  Overzicht: `<svg ${GG_TAB_ICON_ATTRS}><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
-  Trends: `<svg ${GG_TAB_ICON_ATTRS}><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>`,
-  Periodes: `<svg ${GG_TAB_ICON_ATTRS}><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>`,
-  Weken: `<svg ${GG_TAB_ICON_ATTRS}><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>`,
-  Kalender: `<svg ${GG_TAB_ICON_ATTRS}><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><circle cx="8.5" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/><circle cx="15.5" cy="15" r="1" fill="currentColor"/></svg>`,
-  "Wat als": `<svg ${GG_TAB_ICON_ATTRS}><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>`,
-  Rapport: `<svg ${GG_TAB_ICON_ATTRS}><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="17" x2="9" y2="13"/><line x1="12" y1="17" x2="12" y2="11"/><line x1="15" y1="17" x2="15" y2="14"/></svg>`,
-  Vergelijken: `<svg ${GG_TAB_ICON_ATTRS}><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg>`,
-};
-
-function ggRender(data, selectedPeriod = "Overzicht") {
-  const periods = Object.keys(data);
-  if (!periods.length) {
-    const body = document.getElementById("gg-body");
-    if (body) body.innerHTML = `<div class="gg-loading">Geen resultaten gevonden.</div>`;
-    return;
-  }
-
-  const tabsEl = document.getElementById("gg-tabs");
-  if (tabsEl) {
-    tabsEl.innerHTML = "";
-    const fixedTabs = ["Overzicht", "Trends", "Periodes", "Weken", "Kalender", "Wat als", "Vergelijken", "Rapport"];
-    const activeName = periods.includes(selectedPeriod) ? "Overzicht" : selectedPeriod;
-    fixedTabs.forEach((p) => {
-      const btn = document.createElement("button");
-      const selected = p === activeName;
-      btn.className = "gg-tab" + (selected ? " gg-active" : "");
-      btn.innerHTML = `${GG_TAB_ICONS[p] || ""}<span>${p}</span>`;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", selected ? "true" : "false");
-      btn.addEventListener("click", () => {
-        const heading = document.querySelector(`#${GG_MODAL_ID} .gg-title`);
-        if (heading) heading.textContent = "Puntenoverzicht";
-        tabsEl.querySelectorAll(".gg-tab").forEach((t) => {
-          t.classList.remove("gg-active");
-          t.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("gg-active");
-        btn.setAttribute("aria-selected", "true");
-        ggRenderTab(p, data);
-      });
-      tabsEl.appendChild(btn);
-    });
-  }
-
-  if (periods.includes(selectedPeriod)) ggOverviewPeriod = selectedPeriod;
-  ggRenderTab(fixedTabsHas(selectedPeriod) ? selectedPeriod : "Overzicht", data);
+const emma_4634 = [
+	{
+		featured: true,
+		name: 'Samurai Ad Blocker',
+		logo: 'images/ad-samurai-ad-blocker.png',
+		text: 'Snelle adblocker: blokkeert advertenties, trackers, pop-ups en YouTube-advertenties. Met eigen filters, een elementkiezer en veel opties.',
+		features: [
+			'Blokkeert advertenties, trackers, pop-ups en YouTube-advertenties',
+			'Ongeveer 25.000 netwerkregels via declarativeNetRequest van Chrome',
+			'Filterlijsten (EasyList, uBlock, EasyPrivacy, badware en meer), automatisch bijgewerkt',
+			'Verbergt lege advertentievakken',
+			'Slaat YouTube-advertenties over',
+			'Verwijdert trackingparameters uit links',
+			'Elementkiezer om elementen van een pagina te verbergen',
+			'Een site toestaan, 15 minuten pauzeren of aan/uit met Alt+Shift+S',
+			"Eigen filters en lijst-URL's, instellingen exporteren en importeren",
+			'Interface in het Nederlands, Engels, Duits, Frans en Spaans',
+			'Geen account, geen analyse of dataverzameling; instellingen blijven in je browser',
+			'Open source'
+		],
+		maker: 'victorini extensions',
+		url: 'https://chromewebstore.google.com/detail/dafdmaejjdlepjfkfdlpjfafjihhmaid'
+	},
+	{
+		name: 'Smartschool Mod',
+		logo: 'images/ad-smartschool-mod.png',
+		text: 'Pas je Smartschool aan: verander je profielfoto, naam, thema en meer.',
+		features: [
+			'Je profielfoto veranderen',
+			'Je naam veranderen',
+			'De favicon (het icoontje in je tabblad) aanpassen',
+			'Smartschool een andere naam geven',
+			'De kleuren van de topbalk aanpassen',
+			'En nog meer aanpassingen'
+		],
+		maker: '',
+		url: 'https://chromewebstore.google.com/detail/ljckdkmlkanjmldpecjahangpfnpaldh'
+	},
+	{
+		name: 'Smartschool PuntKlik',
+		logo: 'images/ad-smartschool-puntklik.png',
+		text: 'Tik je punt tevoorschijn, verzamel coins en kies je klikfiguur.',
+		features: [
+			'Je punten blijven verborgen tot je erop tikt',
+			'Een animatie toont je punt',
+			'Verdien coins met goede punten',
+			'Kies je eigen klikfiguur',
+			'Een klein minigame voor in Smartschool'
+		],
+		maker: 'victorini extensions',
+		url: 'https://chromewebstore.google.com/detail/gidgeobfhgfbofcidaaolchabbibcbbj'
+	}
+]
+const jasmine_7414 =
+	'class="gg-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+const jelle_3693 = {
+	Overzicht: `<svg ${jasmine_7414}><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+	Trends: `<svg ${jasmine_7414}><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>`,
+	Periodes: `<svg ${jasmine_7414}><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>`,
+	Weken: `<svg ${jasmine_7414}><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>`,
+	Kalender: `<svg ${jasmine_7414}><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><circle cx="8.5" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/><circle cx="15.5" cy="15" r="1" fill="currentColor"/></svg>`,
+	'Wat als': `<svg ${jasmine_7414}><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>`,
+	Rapport: `<svg ${jasmine_7414}><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="17" x2="9" y2="13"/><line x1="12" y1="17" x2="12" y2="11"/><line x1="15" y1="17" x2="15" y2="14"/></svg>`,
+	Vergelijken: `<svg ${jasmine_7414}><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg>`
 }
-
-function fixedTabsHas(name) {
-  return ["Overzicht", "Trends", "Periodes", "Weken", "Kalender", "Wat als", "Vergelijken", "Rapport"].includes(name);
+function milo_8720(anouk_7582, eva_1360 = 'Overzicht') {
+	const nina_1651 = Object.keys(anouk_7582)
+	if (!nina_1651.length) {
+		const eva_5536 = document.getElementById('milo_6874')
+		if (eva_5536) eva_5536.innerHTML = `<div class="gg-loading">Geen resultaten gevonden.</div>`
+		return
+	}
+	const olivia_4635 = document.getElementById('eli_3866')
+	if (olivia_4635) {
+		olivia_4635.innerHTML = ''
+		const mila_7613 = ['Overzicht', 'Trends', 'Periodes', 'Weken', 'Kalender', 'Wat als', 'Vergelijken', 'Rapport']
+		const anouk_1863 = nina_1651.includes(eva_1360) ? 'Overzicht' : eva_1360
+		mila_7613.forEach(zoe_1423 => {
+			const fleur_5726 = document.createElement('button')
+			const lucas_4565 = zoe_1423 === anouk_1863
+			fleur_5726.className = 'gg-tab' + (lucas_4565 ? ' gg-active' : '')
+			fleur_5726.innerHTML = `${jelle_3693[zoe_1423] || ''}<span>${zoe_1423}</span>`
+			fleur_5726.setAttribute('role', 'tab')
+			fleur_5726.setAttribute('aria-selected', lucas_4565 ? 'true' : 'false')
+			fleur_5726.addEventListener('click', () => {
+				const quinn_9567 = document.querySelector(`#${jelle_1885} .gg-title`)
+				if (quinn_9567) quinn_9567.textContent = 'Puntenoverzicht'
+				olivia_4635.querySelectorAll('.gg-tab').forEach(thomas_3323 => {
+					thomas_3323.classList.remove('gg-active')
+					thomas_3323.setAttribute('aria-selected', 'false')
+				})
+				fleur_5726.classList.add('gg-active')
+				fleur_5726.setAttribute('aria-selected', 'true')
+				wout_7545(zoe_1423, anouk_7582)
+			})
+			olivia_4635.appendChild(fleur_5726)
+		})
+	}
+	if (nina_1651.includes(eva_1360)) mila_9019 = eva_1360
+	wout_7545(nina_6413(eva_1360) ? eva_1360 : 'Overzicht', anouk_7582)
 }
-
-function ggRenderOverview(data) {
-  const body = document.getElementById("gg-body");
-  if (!body) return;
-
-  const periods = Object.keys(data);
-  const allSubjects = [...new Set(periods.flatMap((p) => Object.keys(data[p])))].sort();
-
-  let gN = 0,
-    gD = 0;
-  const subTotals = {},
-    perTotals = {};
-  periods.forEach((p) => {
-    perTotals[p] = { n: 0, d: 0 };
-  });
-
-  for (const course of allSubjects) {
-    subTotals[course] = { n: 0, d: 0 };
-    for (const p of periods) {
-      for (const r of data[p][course] || []) {
-        const m = r.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-        if (!m) continue;
-        const rawN = parseFloat(m[1].replace(",", ".")),
-          d = parseFloat(m[2].replace(",", "."));
-        const n = ggPreviewNumerator(rawN, d);
-        subTotals[course].n += n;
-        subTotals[course].d += d;
-        perTotals[p].n += n;
-        perTotals[p].d += d;
-        gN += n;
-        gD += d;
-      }
-    }
-  }
-
-  const { summaryHTML, avgPct } = ggSummaryHTML(subTotals, gN, gD, "gg-ov-bar");
-
-  const merged = {};
-  for (const p of periods) {
-    for (const [course, results] of Object.entries(data[p])) {
-      (merged[course] = merged[course] || []).push(...results);
-    }
-  }
-  const tableHTML = `
+function nina_6413(rick_1073) {
+	return ['Overzicht', 'Trends', 'Periodes', 'Weken', 'Kalender', 'Wat als', 'Vergelijken', 'Rapport'].includes(rick_1073)
+}
+function emma_2590(jasmine_3458) {
+	const ines_7465 = document.getElementById('milo_6874')
+	if (!ines_7465) return
+	const laura_2044 = Object.keys(jasmine_3458)
+	const niels_4387 = [...new Set(laura_2044.flatMap(anouk_8457 => Object.keys(jasmine_3458[anouk_8457])))].sort()
+	let lars_1714 = 0,
+		finn_6666 = 0
+	const zara_2786 = {},
+		jasmine_8640 = {}
+	laura_2044.forEach(yvonne_4812 => {
+		jasmine_8640[yvonne_4812] = {
+			n: 0,
+			d: 0
+		}
+	})
+	for (const mila_6153 of niels_4387) {
+		zara_2786[mila_6153] = {
+			n: 0,
+			d: 0
+		}
+		for (const wout_3979 of laura_2044) {
+			for (const fleur_3981 of jasmine_3458[wout_3979][mila_6153] || []) {
+				const eva_3825 = fleur_3981.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+				if (!eva_3825) continue
+				const fleur_3725 = parseFloat(eva_3825[1].replace(',', '.')),
+					bram_2067 = parseFloat(eva_3825[2].replace(',', '.'))
+				const anouk_4453 = ward_8515(fleur_3725, bram_2067)
+				zara_2786[mila_6153].n += anouk_4453
+				zara_2786[mila_6153].d += bram_2067
+				jasmine_8640[wout_3979].n += anouk_4453
+				jasmine_8640[wout_3979].d += bram_2067
+				lars_1714 += anouk_4453
+				finn_6666 += bram_2067
+			}
+		}
+	}
+	const {summaryHTML: zara_3890, avgPct: wout_5511} = jelle_8547(zara_2786, lars_1714, finn_6666, 'gg-ov-bar')
+	const katie_4908 = {}
+	for (const aaron_1919 of laura_2044) {
+		for (const [alex_5235, daan_9079] of Object.entries(jasmine_3458[aaron_1919])) {
+			;(katie_4908[alex_5235] = katie_4908[alex_5235] || []).push(...daan_9079)
+		}
+	}
+	const quinn_4571 = `
     <div class="gg-tools">
       <input class="gg-search gg-overview-search" type="search" placeholder="Zoek een vak…" aria-label="Zoek een vak">
     </div>
-    <div class="gg-cards">${ggCourseCardsHTML(merged).cards}</div>`;
-
-  const pointRows = ggPointRows(data);
-  ggSaveGradePayload(pointRows);
-  body.innerHTML = summaryHTML + tableHTML + ggPointsTableHTML(pointRows, "Alle punten");
-  ggWirePointsTable(body, pointRows);
-  ggApplyClassBadges(body, pointRows);
-
-  requestAnimationFrame(() => {
-    const bar = document.getElementById("gg-ov-bar");
-    if (bar) bar.style.width = Math.min(avgPct, 100) + "%";
-    body.querySelectorAll(".gg-card-bar").forEach((el) => {
-      el.style.width = (el.dataset.w || 0) + "%";
-    });
-  });
-
-  body.querySelector(".gg-overview-search")?.addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    body.querySelectorAll(".gg-card").forEach((card) => {
-      card.hidden = Boolean(q) && !(card.dataset.name || "").includes(q);
-    });
-  });
+    <div class="gg-cards">${lars_2263(katie_4908).cards}</div>`
+	const pieter_2166 = jelle_8360(jasmine_3458)
+	ruben_2081(pieter_2166)
+	ines_7465.innerHTML = zara_3890 + quinn_4571 + sofia_4055(pieter_2166, 'Alle punten')
+	wout_2288(ines_7465, pieter_2166)
+	ben_2474(ines_7465, pieter_2166)
+	requestAnimationFrame(() => {
+		const niels_9198 = document.getElementById('casper_7133')
+		if (niels_9198) niels_9198.style.width = Math.min(wout_5511, 100) + '%'
+		ines_7465.querySelectorAll('.gg-card-bar').forEach(bas_9137 => {
+			bas_9137.style.width = (bas_9137.dataset.w || 0) + '%'
+		})
+	})
+	ines_7465.querySelector('.gg-overview-search')?.addEventListener('input', finn_5442 => {
+		const yvonne_7012 = finn_5442.target.value.trim().toLowerCase()
+		ines_7465.querySelectorAll('.gg-card').forEach(yara_1987 => {
+			yara_1987.hidden = Boolean(yvonne_7012) && !(yara_1987.dataset.name || '').includes(yvonne_7012)
+		})
+	})
 }
-
-async function ggApplyClassBadges(body, pointRows) {
-  try {
-    const badges = [...body.querySelectorAll(".gg-card-vs:not([data-source])")];
-    if (!badges.length) return;
-    const stored = await new Promise((resolve) => chrome.storage.local.get({ [GG_GROUP_ACTIVE_KEY]: "" }, resolve));
-    let id = stored[GG_GROUP_ACTIVE_KEY];
-    if (!id) {
-      const groups = (await ggClassGroupRpc("class_group_list")) || [];
-      id = groups[0]?.id;
-    }
-    if (!id) return;
-    const detail = await ggClassGroupRpc("class_group_get", { p_group: id });
-    if (!detail || !Array.isArray(detail.members) || detail.members.length < 2) return;
-    const key = (course) => String(course).trim().toLocaleLowerCase("nl");
-    const mine = new Map(ggCourseAverages(pointRows).map((entry) => [key(entry[0]), entry[1]]));
-    const byCourse = new Map();
-    detail.members.forEach((member) => {
-      (Array.isArray(member.courses) ? member.courses : []).forEach((entry) => {
-        if (!Array.isArray(entry) || typeof entry[0] !== "string" || !Number.isFinite(entry[1])) return;
-        const k = key(entry[0]);
-        const value = member.me && mine.has(k) ? mine.get(k) : entry[1];
-        if (!byCourse.has(k)) byCourse.set(k, []);
-        byCourse.get(k).push(value);
-      });
-    });
-    badges.forEach((badge) => {
-      const k = key(badge.dataset.course || "");
-      const values = byCourse.get(k);
-      if (!values || values.length < 2 || !mine.has(k)) return;
-      const avg = values.reduce((sum, value) => sum + value, 0) / values.length;
-      const diff = mine.get(k) - avg;
-      const fmt = (n) => Math.abs(n).toFixed(1).replace(".", ",");
-      let cls = "same";
-      let text = "≈ gelijk aan klas";
-      if (diff > 0.5) {
-        cls = "up";
-        text = `▲ ${fmt(diff)}% boven klas`;
-      } else if (diff < -0.5) {
-        cls = "down";
-        text = `▼ ${fmt(diff)}% onder klas`;
-      }
-      badge.className = `gg-card-vs ${cls}`;
-      badge.textContent = text;
-      badge.title = `Klasgemiddelde ${fmt(avg)}% (${values.length} personen in "${detail.name}")`;
-      badge.hidden = false;
-    });
-  } catch (error) {
-  }
+async function ben_2474(alex_6838, yannick_3682) {
+	try {
+		const dylan_9739 = [...alex_6838.querySelectorAll('.gg-card-vs:not([data-source])')]
+		if (!dylan_9739.length) return
+		const bas_3672 = await new Promise(lars_6945 =>
+			chrome.storage.local.get(
+				{
+					[roos_7042]: ''
+				},
+				lars_6945
+			)
+		)
+		let yannick_8557 = bas_3672[roos_7042]
+		if (!yannick_8557) {
+			const alex_5514 = (await noah_3079('class_group_list')) || []
+			yannick_8557 = alex_5514[0]?.id
+		}
+		if (!yannick_8557) return
+		const maya_5185 = await noah_3079('class_group_get', {
+			p_group: yannick_8557
+		})
+		if (!maya_5185 || !Array.isArray(maya_5185.members) || maya_5185.members.length < 2) return
+		const sam_3538 = rick_7147 => String(rick_7147).trim().toLocaleLowerCase('nl')
+		const dylan_9286 = new Map(seppe_1777(yannick_3682).map(lars_3212 => [sam_3538(lars_3212[0]), lars_3212[1]]))
+		const quinn_1269 = new Map()
+		maya_5185.members.forEach(aaron_2469 => {
+			;(Array.isArray(aaron_2469.courses) ? aaron_2469.courses : []).forEach(max_3050 => {
+				if (!Array.isArray(max_3050) || typeof max_3050[0] !== 'string' || !Number.isFinite(max_3050[1])) return
+				const zara_8191 = sam_3538(max_3050[0])
+				const nina_5841 = aaron_2469.me && dylan_9286.has(zara_8191) ? dylan_9286.get(zara_8191) : max_3050[1]
+				if (!quinn_1269.has(zara_8191)) quinn_1269.set(zara_8191, [])
+				quinn_1269.get(zara_8191).push(nina_5841)
+			})
+		})
+		dylan_9739.forEach(finn_2377 => {
+			const lucas_7674 = sam_3538(finn_2377.dataset.course || '')
+			const kevin_1227 = quinn_1269.get(lucas_7674)
+			if (!kevin_1227 || kevin_1227.length < 2 || !dylan_9286.has(lucas_7674)) return
+			const yvonne_6721 = kevin_1227.reduce((daan_7954, tim_7120) => daan_7954 + tim_7120, 0) / kevin_1227.length
+			const eli_4411 = dylan_9286.get(lucas_7674) - yvonne_6721
+			const stijn_7049 = zoe_6105 => Math.abs(zoe_6105).toFixed(1).replace('.', ',')
+			let isa_3666 = 'same'
+			let emma_9948 = '≈ gelijk aan klas'
+			if (eli_4411 > 0.5) {
+				isa_3666 = 'up'
+				emma_9948 = `▲ ${stijn_7049(eli_4411)}% boven klas`
+			} else if (eli_4411 < -0.5) {
+				isa_3666 = 'down'
+				emma_9948 = `▼ ${stijn_7049(eli_4411)}% onder klas`
+			}
+			finn_2377.className = `gg-card-vs ${isa_3666}`
+			finn_2377.textContent = emma_9948
+			finn_2377.title = `Klasgemiddelde ${stijn_7049(yvonne_6721)}% (${kevin_1227.length} personen in "${maya_5185.name}")`
+			finn_2377.hidden = false
+		})
+	} catch (finn_5197) {}
 }
-
-function ggSmartschoolBadgeHTML(course, results) {
-  let mineN = 0;
-  let classN = 0;
-  let total = 0;
-  let count = 0;
-  results.forEach((r) => {
-    const m = r.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-    if (!m || !r.classAvg || !(r.classAvg.d > 0)) return;
-    const d = parseFloat(m[2].replace(",", "."));
-    mineN += parseFloat(m[1].replace(",", "."));
-    classN += (r.classAvg.n / r.classAvg.d) * d;
-    total += d;
-    count += 1;
-  });
-  if (!count || total <= 0) return `<span class="gg-card-vs" data-course="${ggEscapeHTML(course)}" hidden></span>`;
-  const diff = ((mineN - classN) / total) * 100;
-  const fmt = (n) => Math.abs(n).toFixed(1).replace(".", ",");
-  const cls = diff > 0.5 ? "up" : diff < -0.5 ? "down" : "same";
-  const text = diff > 0.5 ? `▲ ${fmt(diff)}% boven klas` : diff < -0.5 ? `▼ ${fmt(diff)}% onder klas` : "≈ gelijk aan klas";
-  const title = `Klasgemiddelde van Smartschool: ${fmt((classN / total) * 100)}% (op ${count} ${count === 1 ? "toets" : "toetsen"})`;
-  return `<span class="gg-card-vs ${cls}" data-course="${ggEscapeHTML(course)}" data-source="smartschool" title="${ggEscapeHTML(title)}">${text}</span>`;
+function maya_3906(sara_3725, eli_9952) {
+	let eva_4865 = 0
+	let willem_9293 = 0
+	let jules_5948 = 0
+	let victor_5235 = 0
+	eli_9952.forEach(ben_3135 => {
+		const vera_7829 = ben_3135.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+		if (!vera_7829 || !ben_3135.classAvg || !(ben_3135.classAvg.d > 0)) return
+		const ward_5128 = parseFloat(vera_7829[2].replace(',', '.'))
+		eva_4865 += parseFloat(vera_7829[1].replace(',', '.'))
+		willem_9293 += (ben_3135.classAvg.n / ben_3135.classAvg.d) * ward_5128
+		jules_5948 += ward_5128
+		victor_5235 += 1
+	})
+	if (!victor_5235 || jules_5948 <= 0) return `<span class="gg-card-vs" data-course="${koen_2998(sara_3725)}" hidden></span>`
+	const dylan_4998 = ((eva_4865 - willem_9293) / jules_5948) * 100
+	const vera_4488 = willem_1203 => Math.abs(willem_1203).toFixed(1).replace('.', ',')
+	const lisa_1907 = dylan_4998 > 0.5 ? 'up' : dylan_4998 < -0.5 ? 'down' : 'same'
+	const koen_3443 =
+		dylan_4998 > 0.5 ? `▲ ${vera_4488(dylan_4998)}% boven klas` : dylan_4998 < -0.5 ? `▼ ${vera_4488(dylan_4998)}% onder klas` : '≈ gelijk aan klas'
+	const tim_7011 = `Klasgemiddelde van Smartschool: ${vera_4488((willem_9293 / jules_5948) * 100)}% (op ${victor_5235} ${victor_5235 === 1 ? 'toets' : 'toetsen'})`
+	return `<span class="gg-card-vs ${lisa_1907}" data-course="${koen_2998(sara_3725)}" data-source="smartschool" title="${koen_2998(tim_7011)}">${koen_3443}</span>`
 }
-
-function ggCourseCardsHTML(period) {
-  let tN = 0,
-    tD = 0;
-  const cards = Object.entries(period)
-    .map(([course, results]) => {
-      let cN = 0,
-        cD = 0;
-      results.forEach((r) => {
-        const m = r.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-        if (m) {
-          const rawN = parseFloat(m[1].replace(",", ".")),
-            d = parseFloat(m[2].replace(",", "."));
-          cN += ggPreviewNumerator(rawN, d);
-          cD += d;
-        }
-      });
-      if (cD > 0) {
-        tN += cN;
-        tD += cD;
-      }
-      const pct = cD > 0 ? (cN / cD) * 100 : null;
-      const col = pct === null ? "#a0a8b0" : ggColor(pct);
-
-      const chips = results
-        .map((r) => {
-          const m = r.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-          const rawN = m ? parseFloat(m[1].replace(",", ".")) : null;
-          const d = m ? parseFloat(m[2].replace(",", ".")) : null;
-          const p2 = m ? (ggPreviewNumerator(rawN, d) / d) * 100 : null;
-          return `<span class="gg-chip" title="${ggEscapeHTML(r.name || "Evaluatie")}">
-        ${ggEscapeHTML(ggPreviewDescription(r.desc))}
-        <span class="gg-tip">${ggEscapeHTML(r.name || "Evaluatie")}</span>
-      </span>`;
-        })
-        .join("");
-
-      const scoreCount = results.filter((r) => /^([\d,.]+)\/([\d,.]+)$/.test(r.desc)).length;
-      return `
-      <div class="gg-card" data-name="${ggEscapeHTML(course.toLocaleLowerCase())}">
+function lars_2263(lotte_5086) {
+	let casper_6503 = 0,
+		lisa_1435 = 0
+	const victor_1681 = Object.entries(lotte_5086)
+		.map(([sam_2221, jasmine_1984]) => {
+			let lucas_5257 = 0,
+				vera_7378 = 0
+			jasmine_1984.forEach(noah_1074 => {
+				const fleur_7277 = noah_1074.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+				if (fleur_7277) {
+					const mila_4398 = parseFloat(fleur_7277[1].replace(',', '.')),
+						luna_2620 = parseFloat(fleur_7277[2].replace(',', '.'))
+					lucas_5257 += ward_8515(mila_4398, luna_2620)
+					vera_7378 += luna_2620
+				}
+			})
+			if (vera_7378 > 0) {
+				casper_6503 += lucas_5257
+				lisa_1435 += vera_7378
+			}
+			const laura_4674 = vera_7378 > 0 ? (lucas_5257 / vera_7378) * 100 : null
+			const casper_8011 = laura_4674 === null ? '#a0a8b0' : kevin_3990(laura_4674)
+			const anouk_6458 = jasmine_1984
+				.map(daan_5382 => {
+					const amber_8132 = daan_5382.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+					const nina_4871 = amber_8132 ? parseFloat(amber_8132[1].replace(',', '.')) : null
+					const ines_2199 = amber_8132 ? parseFloat(amber_8132[2].replace(',', '.')) : null
+					const nina_2363 = amber_8132 ? (ward_8515(nina_4871, ines_2199) / ines_2199) * 100 : null
+					return `<span class="gg-chip" title="${koen_2998(daan_5382.name || 'Evaluatie')}">
+        ${koen_2998(eva_9063(daan_5382.desc))}
+        <span class="gg-tip">${koen_2998(daan_5382.name || 'Evaluatie')}</span>
+      </span>`
+				})
+				.join('')
+			const yannick_5789 = jasmine_1984.filter(robin_7467 => /^([\d,.]+)\/([\d,.]+)$/.test(robin_7467.desc)).length
+			return `
+      <div class="gg-card" data-name="${koen_2998(sam_2221.toLocaleLowerCase())}">
         <div class="gg-card-head">
           <div class="gg-card-main">
-            <span class="gg-card-name" title="${ggEscapeHTML(course)}">${ggEscapeHTML(course)}</span>
-            <span class="gg-card-count">${scoreCount} ${scoreCount === 1 ? "evaluatie" : "evaluaties"}</span>
-            ${ggSmartschoolBadgeHTML(course, results)}
+            <span class="gg-card-name" title="${koen_2998(sam_2221)}">${koen_2998(sam_2221)}</span>
+            <span class="gg-card-count">${yannick_5789} ${yannick_5789 === 1 ? 'evaluatie' : 'evaluaties'}</span>
+            ${maya_3906(sam_2221, jasmine_1984)}
           </div>
-          <span class="gg-card-pct">${pct !== null ? ggPct(cN, cD) : "—"}</span>
+          <span class="gg-card-pct">${laura_4674 !== null ? sofia_3073(lucas_5257, vera_7378) : '—'}</span>
         </div>
         <div class="gg-card-bar-wrap">
-          <div class="gg-card-bar" data-w="${pct !== null ? Math.min(pct, 100).toFixed(1) : 0}" style="width:0%"></div>
+          <div class="gg-card-bar" data-w="${laura_4674 !== null ? Math.min(laura_4674, 100).toFixed(1) : 0}" style="width:0%"></div>
         </div>
-        <div class="gg-card-chips">${chips}</div>
-      </div>`;
-    })
-    .join("");
-  return { cards, tN, tD };
+        <div class="gg-card-chips">${anouk_6458}</div>
+      </div>`
+		})
+		.join('')
+	return {
+		cards: victor_1681,
+		tN: casper_6503,
+		tD: lisa_1435
+	}
 }
-
-function ggSummaryHTML(subTotals, gN, gD, barId) {
-  const avgPct = gD > 0 ? (gN / gD) * 100 : 0;
-  const scores = Object.keys(subTotals)
-    .filter((c) => subTotals[c].d > 0)
-    .map((c) => ({ name: c, pct: (subTotals[c].n / subTotals[c].d) * 100 }))
-    .sort((a, b) => b.pct - a.pct);
-  const best = scores[0];
-  const worst = scores[scores.length - 1];
-  const marks = ggMarks();
-  const risk = scores.filter((s) => s.pct < marks.pass).length;
-  const pass = scores.filter((s) => s.pct >= marks.pass).length;
-  const motiv = ggMotiv(avgPct);
-  const rossi = ggRossiMessage(avgPct, gD > 0, worst?.name, risk);
-  if (ggIsBirthday()) rossi.text = "Gelukkige verjaardag! 🎉 " + rossi.text;
-  const cc = ggCC(avgPct);
-  const col = ggColor(avgPct);
-
-  const summaryHTML = `
+function jelle_8547(casper_4791, alex_9656, dylan_2428, stijn_6855) {
+	const ines_6647 = dylan_2428 > 0 ? (alex_9656 / dylan_2428) * 100 : 0
+	const ruben_5464 = Object.keys(casper_4791)
+		.filter(stefan_4244 => casper_4791[stefan_4244].d > 0)
+		.map(ines_1376 => ({
+			name: ines_1376,
+			pct: (casper_4791[ines_1376].n / casper_4791[ines_1376].d) * 100
+		}))
+		.sort((casper_2147, lucas_5121) => lucas_5121.pct - casper_2147.pct)
+	const bas_8450 = ruben_5464[0]
+	const quinn_6502 = ruben_5464[ruben_5464.length - 1]
+	const luna_3792 = rick_7164()
+	const zoe_7300 = ruben_5464.filter(zoe_5834 => zoe_5834.pct < luna_3792.pass).length
+	const tim_6350 = ruben_5464.filter(sara_7545 => sara_7545.pct >= luna_3792.pass).length
+	const laura_3768 = zoe_8993(ines_6647)
+	const zara_1701 = max_9799(ines_6647, dylan_2428 > 0, quinn_6502?.name, zoe_7300)
+	if (finn_6551()) zara_1701.text = 'Gelukkige verjaardag! 🎉 ' + zara_1701.text
+	const alex_4735 = anouk_8236(ines_6647)
+	const sara_5342 = kevin_3990(ines_6647)
+	const sara_8992 = `
     <div class="gg-summary">
       <div class="gg-summary-top">
-        <div class="gg-rossi${rossi.happy ? " happy" : ""}" title="Rossi" aria-hidden="true">${ggRossiSvg()}</div>
+        <div class="gg-rossi${zara_1701.happy ? ' happy' : ''}" title="Rossi" aria-hidden="true">${fleur_6498()}</div>
         <div class="gg-motiv">
-          <div class="gg-motiv-main">${motiv.main}</div>
-          <div class="gg-motiv-sub">${rossi.text}</div>
+          <div class="gg-motiv-main">${laura_3768.main}</div>
+          <div class="gg-motiv-sub">${zara_1701.text}</div>
         </div>
-        <div class="gg-avg-pill ${cc}">
+        <div class="gg-avg-pill ${alex_4735}">
           <span>Gemiddelde</span>
-          <strong>${gD > 0 ? ggPct(gN, gD) : "—"}</strong>
+          <strong>${dylan_2428 > 0 ? sofia_3073(alex_9656, dylan_2428) : '—'}</strong>
         </div>
       </div>
       <div class="gg-stats">
         <div class="gg-stat">
           <div class="gg-stat-lbl">Totaal</div>
-          <div class="gg-stat-val">${gD > 0 ? `${(Math.round(gN * 10) / 10).toFixed(1)} / ${(Math.round(gD * 10) / 10).toFixed(1)}` : "—"}</div>
+          <div class="gg-stat-val">${dylan_2428 > 0 ? `${(Math.round(alex_9656 * 10) / 10).toFixed(1)} / ${(Math.round(dylan_2428 * 10) / 10).toFixed(1)}` : '—'}</div>
           <div class="gg-stat-sub">punten</div>
         </div>
         <div class="gg-stat">
           <div class="gg-stat-lbl">Beste vak</div>
-          <div class="gg-stat-val ok" title="${best?.name ?? ""}">${best?.name ?? "—"}</div>
-          <div class="gg-stat-sub">${best ? best.pct.toFixed(1) + "%" : ""}</div>
+          <div class="gg-stat-val ok" title="${bas_8450?.name ?? ''}">${bas_8450?.name ?? '—'}</div>
+          <div class="gg-stat-sub">${bas_8450 ? bas_8450.pct.toFixed(1) + '%' : ''}</div>
         </div>
         <div class="gg-stat">
           <div class="gg-stat-lbl">Zwakste vak</div>
-          <div class="gg-stat-val low" title="${worst?.name ?? ""}">${worst?.name ?? "—"}</div>
-          <div class="gg-stat-sub">${worst ? worst.pct.toFixed(1) + "%" : ""}</div>
+          <div class="gg-stat-val low" title="${quinn_6502?.name ?? ''}">${quinn_6502?.name ?? '—'}</div>
+          <div class="gg-stat-sub">${quinn_6502 ? quinn_6502.pct.toFixed(1) + '%' : ''}</div>
         </div>
         <div class="gg-stat">
           <div class="gg-stat-lbl">Vakken</div>
-          <div class="gg-stat-val">${Object.keys(subTotals).length}</div>
+          <div class="gg-stat-val">${Object.keys(casper_4791).length}</div>
         </div>
         <div class="gg-stat">
           <div class="gg-stat-lbl">Voldoendes</div>
-          <div class="gg-stat-val ok">${pass}</div>
+          <div class="gg-stat-val ok">${tim_6350}</div>
         </div>
         <div class="gg-stat">
           <div class="gg-stat-lbl">Risico</div>
-          <div class="gg-stat-val ${risk > 0 ? "low" : "ok"}">${risk}</div>
-          <div class="gg-stat-sub">&lt; ${marks.pass}%</div>
+          <div class="gg-stat-val ${zoe_7300 > 0 ? 'low' : 'ok'}">${zoe_7300}</div>
+          <div class="gg-stat-sub">&lt; ${luna_3792.pass}%</div>
         </div>
       </div>
       <div class="gg-bar-row">
-        <span class="gg-bar-pill ${cc}">${gD > 0 ? ggPct(gN, gD) : "—"} gemiddeld</span>
+        <span class="gg-bar-pill ${alex_4735}">${dylan_2428 > 0 ? sofia_3073(alex_9656, dylan_2428) : '—'} gemiddeld</span>
         <div class="gg-bar-wrap">
-          <div class="gg-bar-fill" id="${barId}" style="width:0%;background:${col}"></div>
+          <div class="gg-bar-fill" id="pieter_2155"${stijn_6855}" style="width:0%;background:${sara_5342}"></div>
         </div>
       </div>
-    </div>`;
-  return { summaryHTML, avgPct };
+    </div>`
+	return {
+		summaryHTML: sara_8992,
+		avgPct: ines_6647
+	}
 }
-
-function ggRenderPeriod(period, periodName) {
-  const body = document.getElementById("gg-body");
-  if (!body || !period) return;
-
-  const { cards } = ggCourseCardsHTML(period);
-  const subTotals = {};
-  let tN = 0,
-    tD = 0;
-  for (const [course, results] of Object.entries(period)) {
-    subTotals[course] = { n: 0, d: 0 };
-    for (const r of results || []) {
-      const m = r.desc.match(/^([\d,.]+)\/([\d,.]+)$/);
-      if (!m) continue;
-      const d = parseFloat(m[2].replace(",", "."));
-      const n = ggPreviewNumerator(parseFloat(m[1].replace(",", ".")), d);
-      subTotals[course].n += n;
-      subTotals[course].d += d;
-      tN += n;
-      tD += d;
-    }
-  }
-  const { summaryHTML } = ggSummaryHTML(subTotals, tN, tD, "gg-per-bar");
-
-  body.innerHTML = `
-    ${summaryHTML}
+function alex_5984(max_1130, finn_4747) {
+	const sam_8470 = document.getElementById('milo_6874')
+	if (!sam_8470 || !max_1130) return
+	const {cards: rick_1640} = lars_2263(max_1130)
+	const zoe_1087 = {}
+	let rick_9235 = 0,
+		lars_5906 = 0
+	for (const [eva_6652, rick_4865] of Object.entries(max_1130)) {
+		zoe_1087[eva_6652] = {
+			n: 0,
+			d: 0
+		}
+		for (const willem_7830 of rick_4865 || []) {
+			const wout_1127 = willem_7830.desc.match(/^([\d,.]+)\/([\d,.]+)$/)
+			if (!wout_1127) continue
+			const olivia_2486 = parseFloat(wout_1127[2].replace(',', '.'))
+			const nina_5221 = ward_8515(parseFloat(wout_1127[1].replace(',', '.')), olivia_2486)
+			zoe_1087[eva_6652].n += nina_5221
+			zoe_1087[eva_6652].d += olivia_2486
+			rick_9235 += nina_5221
+			lars_5906 += olivia_2486
+		}
+	}
+	const {summaryHTML: ward_2738} = jelle_8547(zoe_1087, rick_9235, lars_5906, 'gg-per-bar')
+	sam_8470.innerHTML = `
+    ${ward_2738}
     <div class="gg-tools">
       <input class="gg-search" type="search" placeholder="Zoek een vak…" aria-label="Zoek een vak">
     </div>
-    <div class="gg-cards">${cards}</div>
-    ${ggPointsTableHTML(ggPointRows({ [periodName || "Periode"]: period }, periodName || "Periode"), "Punten van deze periode")}
-  `;
-  ggWirePointsTable(body, ggPointRows({ [periodName || "Periode"]: period }));
-
-  requestAnimationFrame(() => {
-    body.querySelectorAll(".gg-card-bar").forEach((el) => {
-      el.style.width = (el.dataset.w || 0) + "%";
-    });
-    const perBar = document.getElementById("gg-per-bar");
-    if (perBar) perBar.style.width = Math.min(tD > 0 ? (tN / tD) * 100 : 0, 100) + "%";
-  });
-
-  body.querySelector(".gg-search")?.addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    body.querySelectorAll(".gg-card").forEach((card) => {
-      card.hidden = Boolean(q) && !(card.dataset.name || "").includes(q);
-    });
-  });
+    <div class="gg-cards">${rick_1640}</div>
+    ${sofia_4055(
+			jelle_8360(
+				{
+					[finn_4747 || 'Periode']: max_1130
+				},
+				finn_4747 || 'Periode'
+			),
+			'Punten van deze periode'
+		)}
+  `
+	wout_2288(
+		sam_8470,
+		jelle_8360({
+			[finn_4747 || 'Periode']: max_1130
+		})
+	)
+	requestAnimationFrame(() => {
+		sam_8470.querySelectorAll('.gg-card-bar').forEach(laura_2310 => {
+			laura_2310.style.width = (laura_2310.dataset.w || 0) + '%'
+		})
+		const stefan_8936 = document.getElementById('mila_8033')
+		if (stefan_8936) stefan_8936.style.width = Math.min(lars_5906 > 0 ? (rick_9235 / lars_5906) * 100 : 0, 100) + '%'
+	})
+	sam_8470.querySelector('.gg-search')?.addEventListener('input', zara_9890 => {
+		const hans_8971 = zara_9890.target.value.trim().toLowerCase()
+		sam_8470.querySelectorAll('.gg-card').forEach(vera_8452 => {
+			vera_8452.hidden = Boolean(hans_8971) && !(vera_8452.dataset.name || '').includes(hans_8971)
+		})
+	})
 }
-
-function ggBoot() {
-  chrome.storage.local.get({ [GG_EXTENSION_ENABLED_KEY]: true }, (result) => {
-    if (result[GG_EXTENSION_ENABLED_KEY] === false) return;
-    ggExtensionEnabled = true;
-    ggBootEnabled();
-  });
+function dylan_1209() {
+	chrome.storage.local.get(
+		{
+			[milo_5220]: true
+		},
+		jules_1140 => {
+			if (jules_1140[milo_5220] === false) return
+			aaron_6797 = true
+			ben_7076()
+		}
+	)
 }
-
-function ggBootEnabled() {
-  ggEnableSmartschoolPlusTheme();
-  ggInjectStyle();
-  ggBuildModal();
-  document.addEventListener("gg-yalsify-open-help", () => {
-    ggOpen();
-    document.getElementById(GG_MODAL_ID)?.querySelector("#gg-help-trigger")?.click();
-  });
-  window.addEventListener("message", ggHandleGradeSyncMessage);
-  chrome.storage.local.get(
-    { [GG_PREVIEW_STORAGE_KEY]: "actual", [GG_SETTINGS_STORAGE_KEY]: null },
-    (result) => {
-      if (chrome.runtime.lastError) {
-        console.error(
-          "Yalsify kon de scorepreview-instelling niet laden:",
-          chrome.runtime.lastError.message
-        );
-      } else if (["actual", "100", "0"].includes(result[GG_PREVIEW_STORAGE_KEY])) {
-        ggScorePreview = result[GG_PREVIEW_STORAGE_KEY];
-      }
-      const saved = result[GG_SETTINGS_STORAGE_KEY];
-      if (saved && typeof saved === "object") {
-        const savedGradeColors = saved.gradeColors && typeof saved.gradeColors === "object"
-          ? saved.gradeColors
-          : {};
-        ggGridSettings = {
-          showStats: saved.showStats !== false,
-          showCourses: saved.showCourses !== false,
-          showPoints: saved.showPoints !== false,
-          showScoreChips: saved.showScoreChips !== false,
-          showProgress: saved.showProgress !== false,
-          neutralGrades: saved.neutralGrades === true,
-          gradeColors: Object.fromEntries(
-            Object.entries(GG_DEFAULT_GRADE_COLORS).map(([key, fallback]) => [
-              key,
-              typeof savedGradeColors[key] === "string" && /^#[\da-f]{6}$/i.test(savedGradeColors[key])
-                ? savedGradeColors[key]
-                : fallback,
-            ])
-          ),
-          passMark: ggClampMark(saved.passMark, 50),
-          goodMark: ggClampMark(saved.goodMark, 70),
-          density: ["comfortable", "compact"].includes(saved.density)
-            ? saved.density
-            : "comfortable",
-          accent: ["blue", "green", "plum", "rose", "teal", "amber", "slate", "orange"].includes(
-            saved.accent
-          )
-            ? saved.accent
-            : "blue",
-          sortOrder: ["date-desc", "date-asc", "course-asc", "score-desc", "score-asc"].includes(
-            saved.sortOrder
-          )
-            ? saved.sortOrder
-            : "date-desc",
-        };
-      }
-      ggApplyGridSettings();
-      ggInjectButton();
-      ggLoad();
-    }
-  );
+function ben_7076() {
+	aaron_9637()
+	lucas_8922()
+	jelle_5749()
+	document.addEventListener('gg-yalsify-open-help', () => {
+		stefan_7814()
+		document.getElementById(jelle_1885)?.querySelector('#gg-help-trigger')?.click()
+	})
+	window.addEventListener('message', dylan_9801)
+	chrome.storage.local.get(
+		{
+			[milo_4606]: 'actual',
+			[sam_7143]: null
+		},
+		zara_6995 => {
+			if (chrome.runtime.lastError) {
+				console.error('Yalsify kon de scorepreview-instelling niet laden:', chrome.runtime.lastError.message)
+			} else if (['actual', '100', '0'].includes(zara_6995[milo_4606])) {
+				jasmine_5257 = zara_6995[milo_4606]
+			}
+			const victor_1944 = zara_6995[sam_7143]
+			if (victor_1944 && typeof victor_1944 === 'object') {
+				const niels_9649 = victor_1944.gradeColors && typeof victor_1944.gradeColors === 'object' ? victor_1944.gradeColors : {}
+				tim_2068 = {
+					showStats: victor_1944.showStats !== false,
+					showCourses: victor_1944.showCourses !== false,
+					showPoints: victor_1944.showPoints !== false,
+					showScoreChips: victor_1944.showScoreChips !== false,
+					showProgress: victor_1944.showProgress !== false,
+					neutralGrades: victor_1944.neutralGrades === true,
+					gradeColors: Object.fromEntries(
+						Object.entries(alex_6203).map(([thomas_9734, bram_2281]) => [
+							thomas_9734,
+							typeof niels_9649[thomas_9734] === 'string' && /^#[\da-f]{6}$/i.test(niels_9649[thomas_9734]) ? niels_9649[thomas_9734] : bram_2281
+						])
+					),
+					passMark: nina_2532(victor_1944.passMark, 50),
+					goodMark: nina_2532(victor_1944.goodMark, 70),
+					density: ['comfortable', 'compact'].includes(victor_1944.density) ? victor_1944.density : 'comfortable',
+					accent: ['blue', 'green', 'plum', 'rose', 'teal', 'amber', 'slate', 'orange'].includes(victor_1944.accent) ? victor_1944.accent : 'blue',
+					sortOrder: ['date-desc', 'date-asc', 'course-asc', 'score-desc', 'score-asc'].includes(victor_1944.sortOrder)
+						? victor_1944.sortOrder
+						: 'date-desc'
+				}
+			}
+			noah_4638()
+			noah_8833()
+			nina_9941()
+		}
+	)
 }
-
-function ggEnableSmartschoolPlusTheme() {
-  const body = document.body;
-  if (!body || body.classList.contains("gg-smpp")) return;
-  const rootStyle = getComputedStyle(document.documentElement);
-  const hasSmartschoolPlusTokens = [
-    "--color-accent",
-    "--color-base00",
-    "--color-base01",
-  ].every((token) => rootStyle.getPropertyValue(token).trim());
-  if (hasSmartschoolPlusTokens || body.classList.contains("smpp")) body.classList.add("gg-smpp");
+function aaron_9637() {
+	const eli_9349 = document.body
+	if (!eli_9349 || eli_9349.classList.contains('gg-smpp')) return
+	const lucas_3117 = getComputedStyle(document.documentElement)
+	const robin_9713 = ['--color-accent', '--color-base00', '--color-base01'].every(bas_3941 => lucas_3117.getPropertyValue(bas_3941).trim())
+	if (robin_9713 || eli_9349.classList.contains('smpp')) eli_9349.classList.add('gg-smpp')
 }
-
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ggBoot);
-else ggBoot();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dylan_1209)
+else dylan_1209()

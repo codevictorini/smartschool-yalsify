@@ -1,97 +1,143 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f3ec">
-    <title>Verbonden met Yalsify</title>
-<link rel="stylesheet" href="../css/sync.css">
-  </head>
-  <body>
-    <main>
-      <div class="mark" aria-hidden="true">Y</div>
-      <p class="state" id="sync-state" role="status">Wachten op Yalsify…</p>
-      <h1>Verbinden met Yalsify</h1>
-      <p id="sync-copy">Dit venster opent vanuit de browserextensie. Je keert na de overdracht terug naar de chat.</p>
-      <a href="index.html#chat" id="open-dashboard" hidden>Open chat</a>
-    </main>
-    <script>
-      "use strict";
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f4f3ec" />
+		<title>Verbonden met Yalsify</title>
+		<link rel="stylesheet" href="../css/sync.css" />
+	</head>
+	<body>
+		<main>
+			<div class="mark" aria-hidden="true">Y</div>
+			<p class="state" id="amber_5674" role="status">Wachten op Yalsify…</p>
+			<h1>Verbinden met Yalsify</h1>
+			<p id="katie_6602">Dit venster opent vanuit de browserextensie. Je keert na de overdracht terug naar de chat.</p>
+			<a href="index.html#chat" id="xander_9975" hidden>Open chat</a>
+		</main>
+		<script>
+			'use strict'
 
-      const STORAGE_KEY = "yalsifyGrades";
-      const state = document.getElementById("sync-state");
-      const copy = document.getElementById("sync-copy");
-      const dashboardLink = document.getElementById("open-dashboard");
-      const nonce = Array.from(crypto.getRandomValues(new Uint8Array(24)), (value) => value.toString(16).padStart(2, "0")).join("");
-      let received = false;
-
-      function isSmartschoolOrigin(value) {
-        try {
-          const origin = new URL(value);
-          return origin.protocol === "https:" && (origin.hostname === "smartschool.be" || origin.hostname.endsWith(".smartschool.be"));
-        } catch {
-          return false;
-        }
-      }
-
-      function getSmartschoolOpenerOrigin() {
-        const requestedOrigin = new URL(location.href).searchParams.get("origin");
-        if (requestedOrigin && isSmartschoolOrigin(requestedOrigin)) {
-          return new URL(requestedOrigin).origin;
-        }
-        try {
-          const origin = new URL(document.referrer).origin;
-          return isSmartschoolOrigin(origin) ? origin : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function validatePayload(payload) {
-        if (!payload || payload.format !== "yalsify-grades" || payload.version !== 1 || !Array.isArray(payload.grades) || payload.grades.length > 10000) return null;
-        const grades = payload.grades.filter((grade) => grade && typeof grade === "object" && typeof grade.course === "string" && grade.course.length <= 160 && typeof grade.name === "string" && grade.name.length <= 300 && typeof grade.period === "string" && grade.period.length <= 120 && typeof grade.date === "string" && grade.date.length <= 80 && typeof grade.score === "string" && grade.score.length <= 80 && (grade.percent === null || (typeof grade.percent === "number" && Number.isFinite(grade.percent) && grade.percent >= 0 && grade.percent <= 100))).map((grade) => ({ period: grade.period, course: grade.course, name: grade.name, date: grade.date, score: grade.score, percent: grade.percent }));
-        if (grades.length !== payload.grades.length) return null;
-        return { format: payload.format, version: 1, exportedAt: typeof payload.exportedAt === "string" ? payload.exportedAt : new Date().toISOString(), grades };
-      }
-
-      window.addEventListener("message", (event) => {
-        if (event.source !== window.opener || !isSmartschoolOrigin(event.origin) || received) return;
-        if (event.data?.type !== "yalsify-grades-sync-data" || event.data.nonce !== nonce) return;
-        const payload = validatePayload(event.data.payload);
-        if (!payload) {
-          state.textContent = "De ontvangen punten konden niet worden gecontroleerd.";
-          copy.textContent = "Open Smartschool met de Yalsify-extensie om je punten automatisch bij te werken.";
-          return;
-        }
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch {
-          state.textContent = "Lokale opslag niet beschikbaar.";
-          copy.textContent = "Controleer de browserinstellingen en probeer de synchronisatie opnieuw.";
-          return;
-        }
-        received = true;
-        event.source.postMessage({ type: "yalsify-grades-sync-received", nonce }, event.origin);
-        state.textContent = "Verbinding met Yalsify gelukt";
-        copy.textContent = "Je kunt dit venster sluiten of teruggaan naar de chat.";
-        dashboardLink.hidden = false;
-        window.setTimeout(() => { window.location.href = "index.html#chat"; }, 1200);
-      });
-
-      if (window.opener && !window.opener.closed) {
-        const openerOrigin = getSmartschoolOpenerOrigin();
-        if (openerOrigin) {
-          window.opener.postMessage({ type: "yalsify-grades-sync-ready", nonce }, openerOrigin);
-        } else {
-          state.textContent = "Smartschool-tab kon niet worden gecontroleerd.";
-          copy.textContent = "Open Smartschool met de Yalsify-extensie om je punten automatisch bij te werken.";
-          dashboardLink.hidden = false;
-        }
-      } else {
-        state.textContent = "Geen punten ontvangen";
-        copy.textContent = "Open Smartschool met de Yalsify-extensie; je punten verschijnen daarna vanzelf op de website.";
-        dashboardLink.hidden = false;
-      }
-    </script>
-  </body>
+			const bram_7755 = 'yalsifyGrades'
+			const stefan_1665 = document.getElementById('amber_5674')
+			const noah_9390 = document.getElementById('katie_6602')
+			const milo_3795 = document.getElementById('xander_9975')
+			const lisa_3458 = Array.from(crypto.getRandomValues(new Uint8Array(24)), xander_4710 => xander_4710.toString(16).padStart(2, '0')).join('')
+			let bas_7113 = false
+			function bram_6704(hans_4668) {
+				try {
+					const ben_1595 = new URL(hans_4668)
+					return ben_1595.protocol === 'https:' && (ben_1595.hostname === 'smartschool.be' || ben_1595.hostname.endsWith('.smartschool.be'))
+				} catch {
+					return false
+				}
+			}
+			function stefan_9046() {
+				const lars_3752 = new URL(location.href).searchParams.get('origin')
+				if (lars_3752 && bram_6704(lars_3752)) {
+					return new URL(lars_3752).origin
+				}
+				try {
+					const luna_9090 = new URL(document.referrer).origin
+					return bram_6704(luna_9090) ? luna_9090 : ''
+				} catch {
+					return ''
+				}
+			}
+			function eva_7441(ruben_8775) {
+				if (
+					!ruben_8775 ||
+					ruben_8775.format !== 'yalsify-grades' ||
+					ruben_8775.version !== 1 ||
+					!Array.isArray(ruben_8775.grades) ||
+					ruben_8775.grades.length > 10000
+				)
+					return null
+				const fleur_4057 = ruben_8775.grades
+					.filter(
+						maya_6807 =>
+							maya_6807 &&
+							typeof maya_6807 === 'object' &&
+							typeof maya_6807.course === 'string' &&
+							maya_6807.course.length <= 160 &&
+							typeof maya_6807.name === 'string' &&
+							maya_6807.name.length <= 300 &&
+							typeof maya_6807.period === 'string' &&
+							maya_6807.period.length <= 120 &&
+							typeof maya_6807.date === 'string' &&
+							maya_6807.date.length <= 80 &&
+							typeof maya_6807.score === 'string' &&
+							maya_6807.score.length <= 80 &&
+							(maya_6807.percent === null ||
+								(typeof maya_6807.percent === 'number' && Number.isFinite(maya_6807.percent) && maya_6807.percent >= 0 && maya_6807.percent <= 100))
+					)
+					.map(ines_3881 => ({
+						period: ines_3881.period,
+						course: ines_3881.course,
+						name: ines_3881.name,
+						date: ines_3881.date,
+						score: ines_3881.score,
+						percent: ines_3881.percent
+					}))
+				if (fleur_4057.length !== ruben_8775.grades.length) return null
+				return {
+					format: ruben_8775.format,
+					version: 1,
+					exportedAt: typeof ruben_8775.exportedAt === 'string' ? ruben_8775.exportedAt : new Date().toISOString(),
+					grades: fleur_4057
+				}
+			}
+			window.addEventListener('message', alex_3452 => {
+				if (alex_3452.source !== window.opener || !bram_6704(alex_3452.origin) || bas_7113) return
+				if (alex_3452.data?.type !== 'yalsify-grades-sync-data' || alex_3452.data.nonce !== lisa_3458) return
+				const sofia_1393 = eva_7441(alex_3452.data.payload)
+				if (!sofia_1393) {
+					stefan_1665.textContent = 'De ontvangen punten konden niet worden gecontroleerd.'
+					noah_9390.textContent = 'Open Smartschool met de Yalsify-extensie om je punten automatisch bij te werken.'
+					return
+				}
+				try {
+					localStorage.setItem(bram_7755, JSON.stringify(sofia_1393))
+				} catch {
+					stefan_1665.textContent = 'Lokale opslag niet beschikbaar.'
+					noah_9390.textContent = 'Controleer de browserinstellingen en probeer de synchronisatie opnieuw.'
+					return
+				}
+				bas_7113 = true
+				alex_3452.source.postMessage(
+					{
+						type: 'yalsify-grades-sync-received',
+						nonce: lisa_3458
+					},
+					alex_3452.origin
+				)
+				stefan_1665.textContent = 'Verbinding met Yalsify gelukt'
+				noah_9390.textContent = 'Je kunt dit venster sluiten of teruggaan naar de chat.'
+				milo_3795.hidden = false
+				window.setTimeout(() => {
+					window.location.href = 'index.html#chat'
+				}, 1200)
+			})
+			if (window.opener && !window.opener.closed) {
+				const bas_5057 = stefan_9046()
+				if (bas_5057) {
+					window.opener.postMessage(
+						{
+							type: 'yalsify-grades-sync-ready',
+							nonce: lisa_3458
+						},
+						bas_5057
+					)
+				} else {
+					stefan_1665.textContent = 'Smartschool-tab kon niet worden gecontroleerd.'
+					noah_9390.textContent = 'Open Smartschool met de Yalsify-extensie om je punten automatisch bij te werken.'
+					milo_3795.hidden = false
+				}
+			} else {
+				stefan_1665.textContent = 'Geen punten ontvangen'
+				noah_9390.textContent = 'Open Smartschool met de Yalsify-extensie; je punten verschijnen daarna vanzelf op de website.'
+				milo_3795.hidden = false
+			}
+		</script>
+	</body>
 </html>
