@@ -7609,9 +7609,9 @@ function gpInstallHomeStreak() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.35; }
+      :host { display:block; margin:0; color:#343a40; font-family:inherit; font-size:14px; line-height:1.35; }
       * { box-sizing:border-box; }
-      .card { padding:12px; border:1px solid #d5d9de; border-radius:3px; background:#fff; }
+      .card { padding:12px 14px; border:0; border-bottom:1px solid #d5d9de; border-radius:0; background:#fff; }
       .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
       .tile { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; border:1px solid #d5d9de; border-radius:3px; background:#fff; text-align:center; }
       .tile svg { width:18px; height:18px; margin-bottom:3px; color:#aab1b8; }
