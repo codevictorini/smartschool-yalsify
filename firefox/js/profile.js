@@ -7543,18 +7543,18 @@ function gpInstallHomeStreak() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
+      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.35; }
       * { box-sizing:border-box; }
-      .card { padding:12px; border:1px solid #d6d8da; border-radius:10px; background:#f5f6f7; }
+      .card { padding:12px; border:1px solid #d5d9de; border-radius:3px; background:#fff; }
       .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-      .tile { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:9px 6px; border:1px solid #d6d8da; border-radius:8px; background:#fff; text-align:center; }
-      .tile svg { width:20px; height:20px; margin-bottom:3px; color:#b8bec4; }
+      .tile { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; border:1px solid #d5d9de; border-radius:3px; background:#fff; text-align:center; }
+      .tile svg { width:18px; height:18px; margin-bottom:3px; color:#aab1b8; }
       .tile.streak.on svg { color:#ff520e; }
       .tile.best svg { color:#b9852b; }
-      .tl { color:#707982; font-size:11px; font-weight:600; }
-      .tv { color:#27323c; font-size:22px; font-weight:700; line-height:1.15; }
+      .tl { color:#68727c; font-size:11px; font-weight:500; }
+      .tv { color:#27323c; font-size:20px; font-weight:600; line-height:1.15; }
       .week { display:flex; justify-content:space-between; margin:10px 2px 0; }
-      .day { display:grid; place-items:center; width:26px; height:26px; border:1px solid #d6d8da; border-radius:50%; background:#fff; color:#8a929a; font-size:11px; font-weight:600; text-transform:uppercase; }
+      .day { display:grid; place-items:center; width:25px; height:25px; border:1px solid #d5d9de; border-radius:50%; background:#fff; color:#7b858e; font-size:11px; font-weight:500; text-transform:uppercase; }
       .day.done { border-color:#ff520e; background:#ff520e; color:#fff; }
       .day.today:not(.done) { border-color:#707982; color:#343a40; }
       .rossi { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
@@ -7562,10 +7562,10 @@ function gpInstallHomeStreak() {
       .fox svg { display:block; width:100%; height:100%; }
       .card.done .eyes-open { display:none; }
       .card.done .eyes-happy { display:inline; }
-      .sub { display:block; margin:0; color:#4a5560; font-size:13px; }
+      .sub { display:block; margin:0; color:#4a5560; font-size:12px; }
       .week { margin-bottom:12px; }
-      button { width:100%; min-height:34px; border:1px solid #ff520e; border-radius:6px; background:#ff520e; color:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
-      button:hover { background:#e64a0c; }
+      button { width:100%; min-height:34px; border:1px solid #cbd1d7; border-radius:3px; background:#f1f3f5; color:#65717c; font:inherit; font-size:13px; font-weight:500; cursor:pointer; }
+      button:hover { border-color:#aeb7c0; background:#e8ebee; }
       button:disabled { border-color:#cfd4d9; background:#eef0f2; color:#707982; cursor:default; }
       button:focus-visible { outline:2px solid #245eaa; outline-offset:2px; }
       :host([data-smpp-theme="true"]) { color:var(--color-text,#adadad); }
