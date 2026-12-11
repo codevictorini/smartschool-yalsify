@@ -219,6 +219,47 @@ const luna_7577 = Object.freeze({
 	speed: 3
 })
 const yannick_4428 = [1.7, 2.1, 2.5, 2.9, 3.3]
+const yalsifyBackgroundPresets = [
+	{
+		id: 'super',
+		name: 'Super',
+		image: 'images/backgrounds/super.svg',
+		navigation: '#6651d8',
+		background: '#f3f0ff'
+	},
+	{
+		id: 'rustig',
+		name: 'Rustig',
+		navigation: '#4f7f82',
+		background: '#edf7f4',
+		image: 'images/backgrounds/rustig.svg'
+	},
+	{
+		id: 'strand',
+		name: 'Strand',
+		navigation: '#087f91',
+		background: '#e8f8fb',
+		image: 'images/backgrounds/strand.svg'
+	},
+	{
+		id: 'bos',
+		name: 'Bos',
+		navigation: '#39724b',
+		background: '#edf4eb',
+		image: 'images/backgrounds/bos.svg'
+	}
+].map(preset => ({
+	...preset,
+	url: chrome.runtime.getURL(preset.image)
+}))
+function yalsifyIsBackgroundImage(value) {
+	return (
+		(typeof value === 'string' &&
+			value.length < 3000000 &&
+			/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+=*$/i.test(value)) ||
+		yalsifyBackgroundPresets.some(preset => preset.url === value)
+	)
+}
 let thomas_4435 = [
 	{
 		id: 'eli_2106',
@@ -3439,6 +3480,13 @@ function yvonne_9961() {
     .gp-bg-name { font-size:.72rem;color:#888; }
     #ruben_2261 { display:none; }
     .gp-bg-hint { font-size:.7rem;color:#999;margin-top:6px; }
+    .gp-bg-presets { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 8px; }
+    .gp-bg-preset { position:relative;display:grid;min-width:0;min-height:92px;align-content:end;padding:9px;border:0;border-radius:8px;overflow:hidden;background:#eee;color:#fff;font:inherit;font-size:.72rem;font-weight:700;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.75);cursor:pointer;box-shadow:inset 0 -42px 24px rgba(0,0,0,.38); }
+    .gp-bg-preset:hover { box-shadow:inset 0 -42px 24px rgba(0,0,0,.38),0 0 0 2px rgba(49,95,189,.35); }
+    .gp-bg-preset[aria-pressed="true"] { box-shadow:inset 0 -42px 24px rgba(0,0,0,.38),0 0 0 2px #315fbd; }
+    .gp-bg-preset:focus-visible { outline:2px solid #315fbd;outline-offset:2px; }
+    .gp-bg-preset-swatch { position:absolute;top:8px;right:8px;width:15px;height:15px;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.25); }
+    @media (max-width:520px) { .gp-bg-presets { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
     .gp-ft {
       display:flex;justify-content:flex-end;align-items:center;gap:8px;
@@ -4227,7 +4275,8 @@ function ben_3736() {
             <span class="gp-bg-name" id="max_6651">Geen afbeelding gekozen</span>
           </div>
           <input type="file" id="ruben_2261" accept="image/*">
-          <div class="gp-bg-hint">Deze afbeelding wordt als achtergrond op Smartschool gebruikt.</div>
+          <div class="gp-bg-presets" role="group" aria-label="Standaardachtergronden"></div>
+          <div class="gp-bg-hint">Kies een standaardachtergrond voor een complete look. De bijpassende navigatie- en achtergrondkleur wordt meteen ingesteld.</div>
         </div>
 
         <div style="height:18px"></div>
@@ -4532,6 +4581,7 @@ function ben_3736() {
 	ines_6646.querySelector('#sara_8299').addEventListener('input', katie_6348)
 	ines_6646.querySelector('#zara_9792').addEventListener('change', dylan_4330)
 	sam_9465()
+	yalsifyRenderBackgroundPresets(ines_6646)
 	lotte_3007()
 	max_8106()
 	zoe_9550(ines_6646)
@@ -5061,7 +5111,7 @@ const eli_7099 = [
 	{
 		target: '.gp-bg-title',
 		title: 'Achtergrond',
-		text: 'Kies een eigen afbeelding als achtergrond van Smartschool.'
+		text: 'Kies een standaardachtergrond of upload je eigen afbeelding. Bij een standaardachtergrond worden ook passende kleuren ingesteld.'
 	},
 	{
 		target: '#gp-ft',
@@ -5577,7 +5627,46 @@ function rick_1138(jules_1614) {
 }
 function olivia_2588(koen_3341) {
 	const ruben_2659 = document.getElementById('max_6651')
-	if (ruben_2659) ruben_2659.textContent = katie_7260 ? koen_3341 || 'Afbeelding gekozen' : 'Geen afbeelding gekozen'
+	const mila_9186 = yalsifyBackgroundPresets.find(lotte_4807 => lotte_4807.url === katie_7260)
+	if (ruben_2659) ruben_2659.textContent = katie_7260 ? koen_3341 || mila_9186?.name || 'Afbeelding gekozen' : 'Geen afbeelding gekozen'
+	yalsifyUpdateBackgroundPresetSelection(katie_7260)
+}
+function yalsifyRenderBackgroundPresets(root) {
+	const grid = root.querySelector('.gp-bg-presets')
+	if (!grid) return
+	grid.replaceChildren()
+	yalsifyBackgroundPresets.forEach(preset => {
+		const button = document.createElement('button')
+		button.type = 'button'
+		button.className = 'gp-bg-preset'
+		button.dataset.gpBackgroundPreset = preset.id
+		button.setAttribute('aria-label', `${preset.name} achtergrond kiezen`)
+		button.setAttribute('aria-pressed', 'false')
+		button.style.backgroundImage = `url("${preset.url}")`
+		button.style.backgroundPosition = 'center'
+		button.style.backgroundSize = 'cover'
+		const swatch = document.createElement('span')
+		swatch.className = 'gp-bg-preset-swatch'
+		swatch.style.backgroundColor = preset.navigation
+		swatch.setAttribute('aria-hidden', 'true')
+		const label = document.createElement('span')
+		label.textContent = preset.name
+		button.append(swatch, label)
+		button.addEventListener('click', () => {
+			katie_7260 = preset.url
+			root.querySelector('#casper_7127').value = preset.navigation
+			root.querySelector('#pieter_9802').value = preset.background
+			olivia_2588(preset.name)
+		})
+		grid.appendChild(button)
+	})
+	yalsifyUpdateBackgroundPresetSelection(katie_7260)
+}
+function yalsifyUpdateBackgroundPresetSelection(image) {
+	document.querySelectorAll('[data-gp-background-preset]').forEach(button => {
+		const preset = yalsifyBackgroundPresets.find(item => item.id === button.dataset.gpBackgroundPreset)
+		button.setAttribute('aria-pressed', String(Boolean(preset && preset.url === image)))
+	})
 }
 function dylan_4330() {
 	const mila_8502 = document.getElementById('stefan_2596')
@@ -5599,7 +5688,7 @@ function isa_1446() {
 	eva_8410.querySelectorAll('[data-gp-theme]').forEach(noah_7725 => {
 		noah_7725.disabled = robin_5532
 	})
-	eva_8410.querySelectorAll('[data-gp-compact-nav], [data-gp-nav-icon-open], [data-gp-hide-nav], #ruben_2261, #lars_1815').forEach(daan_9003 => {
+	eva_8410.querySelectorAll('[data-gp-compact-nav], [data-gp-nav-icon-open], [data-gp-hide-nav], [data-gp-background-preset], #ruben_2261, #lars_1815').forEach(daan_9003 => {
 		daan_9003.disabled = robin_5532
 	})
 	eva_8410.querySelectorAll('.gp-background').forEach(eva_6047 => {
@@ -5637,7 +5726,7 @@ function vera_5142(lars_4796) {
 		menuTitle: emma_5126(lars_4796.menuTitle),
 		tabTitle: mila_9781(lars_4796.tabTitle),
 		photo: jules_7206(lars_4796.photo),
-		backgroundImage: jules_7206(lars_4796.backgroundImage),
+		backgroundImage: yalsifyIsBackgroundImage(lars_4796.backgroundImage) ? lars_4796.backgroundImage : '',
 		navigation: {
 			compact: eva_1061.compact === true,
 			compactIcons: Array.isArray(eva_1061.compactIcons) ? eva_1061.compactIcons.filter(robin_7298 => yannick_7624.has(robin_7298)) : [],
@@ -6580,7 +6669,7 @@ function bas_2818(zoe_5246) {
 		ward_7357?.remove()
 		return
 	}
-	if (typeof zoe_5246 !== 'string' || !/^data:image\/(?:jpeg|png|webp);base64,/i.test(zoe_5246)) {
+	if (!yalsifyIsBackgroundImage(zoe_5246)) {
 		ward_7357?.remove()
 		return
 	}
