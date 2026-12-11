@@ -7408,6 +7408,20 @@ function gpInstallHomePomodoro() {
       :host([data-smpp-theme="true"]) .drag-handle { border-color:transparent; background:transparent; color:var(--color-accent,#e8e8e8); }
       :host([data-smpp-theme="true"]) .drag-handle:hover { background:var(--color-base02,#2c2c2c); }
       :host([data-smpp-theme="true"]) button:focus-visible { outline-color:var(--color-accent,#e8e8e8); }
+      :host([data-smpp-theme="true"]) { margin:16px 1rem 14px; color:var(--color-text,#343a40); }
+      :host([data-smpp-theme="true"]) .card { padding:0 14px 14px; border:1px solid var(--color-base02,#d8dce2); border-radius:14px; background:var(--color-base00,#fff); box-shadow:0 4px 14px rgba(0,0,0,.10); }
+      :host([data-smpp-theme="true"]) .head { margin:0 -14px; padding:13px 15px 10px; border-bottom:1px solid var(--color-base02,#e1e4e8); }
+      :host([data-smpp-theme="true"]) .intro { padding:11px 1px 9px; }
+      :host([data-smpp-theme="true"]) .summary,
+      :host([data-smpp-theme="true"]) .grade-section,
+      :host([data-smpp-theme="true"]) .grade-stat,
+      :host([data-smpp-theme="true"]) .stat { border-radius:10px; }
+      :host([data-smpp-theme="true"]) .summary,
+      :host([data-smpp-theme="true"]) .grade-section,
+      :host([data-smpp-theme="true"]) .stat { box-shadow:0 1px 3px rgba(0,0,0,.06); }
+      :host([data-smpp-theme="true"]) .grade-head,
+      :host([data-smpp-theme="true"]) .grade-label,
+      :host([data-smpp-theme="true"]) .stat-label { color:var(--color-accent,#e94e0a); }
     </style>
     <section class="card" aria-label="Yalsify samenvatting">
       <header class="head"><img class="logo" src="${chrome.runtime.getURL("images/icon_48.png")}" alt=""><strong class="title">Yalsify samenvatting</strong><button class="drag-handle" type="button" aria-label="Yalsify-samenvatting verslepen" title="Sleep om de samenvatting te verplaatsen">⠿</button><button class="settings" type="button">Timer instellen</button></header>
