@@ -7365,9 +7365,9 @@ function gpInstallHomePomodoro() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
+      :host { position:relative; z-index:2147483000; display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; isolation:isolate; }
       * { box-sizing:border-box; }
-      .card { overflow:hidden; border:0; border-bottom:1px solid #d5d9de; border-radius:0; background:#fff; }
+      .card { overflow:hidden; border:1px solid #d5d9de; border-radius:6px; background:#fff; box-shadow:0 2px 7px rgba(34,48,62,.08); }
       .head { display:flex; align-items:center; gap:10px; padding:12px 14px 5px; }
       .logo { width:25px; height:25px; object-fit:contain; }
       .title { flex:1; min-width:0; color:#343a40; font-size:16px; font-weight:600; }
@@ -7375,18 +7375,18 @@ function gpInstallHomePomodoro() {
       .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 14px 14px; }
       .home-widget { min-width:0; }
       .home-widget[data-home-widget="overview"],.home-widget[data-home-widget="grades"] { grid-column:1 / -1; }
-      .summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:8px 11px; border:1px solid #d6d6d6; border-radius:6px; background:#eeeeef; font-size:13px; }
-      .grade-section { padding:10px 12px; border:1px solid #d5d5d5; border-radius:6px; background:#eeeeef; }
-      .grade-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; color:#e64d3d; font-size:12px; font-weight:700; text-transform:uppercase; }
+      .summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:9px 11px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; font-size:13px; }
+      .grade-section { padding:10px 12px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; }
+      .grade-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; color:#f05223; font-size:12px; font-weight:700; text-transform:uppercase; }
       .grade-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-      .grade-stat { min-width:0; min-height:70px; padding:9px 11px; border:1px solid #d5d5d5; border-radius:6px; background:#eeeeef; }
-      .grade-label { display:block; margin-bottom:4px; color:#e64d3d; font-size:10px; font-weight:600; text-transform:uppercase; }
+      .grade-stat { min-width:0; min-height:70px; padding:9px 11px; border:1px solid #d9dee4; border-radius:4px; background:#fff; }
+      .grade-label { display:block; margin-bottom:4px; color:#f05223; font-size:10px; font-weight:600; text-transform:uppercase; }
       .grade-value { display:block; overflow:hidden; color:#27323c; font-size:16px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
       .grade-detail { display:block; margin-top:2px; color:#707982; font-size:11px; }
       .grade-status { margin:6px 0 0; color:#707982; font-size:11px; }
       .summary-help { margin:6px 14px 0; color:#707982; font-size:11px; line-height:1.45; }
-      .stat { min-width:0; min-height:68px; padding:10px 12px; border:1px solid #d5d5d5; border-radius:6px; background:#eeeeef; }
-      .stat-label { display:block; margin-bottom:5px; color:#e64d3d; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.015em; }
+      .stat { min-width:0; min-height:68px; padding:10px 12px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; }
+      .stat-label { display:block; margin-bottom:5px; color:#f05223; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.015em; }
       .stat-value { display:block; overflow:hidden; color:#27323c; font-size:17px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
       .focus-line { display:flex; align-items:center; justify-content:space-between; gap:8px; }
       .phase { display:block; margin-top:2px; color:#707982; font-size:11px; }
