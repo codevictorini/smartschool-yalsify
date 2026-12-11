@@ -3192,6 +3192,15 @@ function gpInjectStyle() {
     .gp-color-row   { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px; }
     .gp-color-field { min-width:0; }
     .gp-color-input { width:100%;height:38px;padding:4px;border:1px solid #ddd;border-radius:4px;background:#fff;cursor:pointer; }
+    .gp-background-tools { display:grid;gap:8px;margin-top:12px;padding:10px 11px;border:1px solid #e1e5ea;border-radius:7px;background:#fafbfc; }
+    .gp-background-tools-head { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+    .gp-background-tools-head .gp-lbl { margin:0; }
+    .gp-color-hex { width:92px;height:30px;padding:0 8px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.72rem;text-transform:uppercase; }
+    .gp-background-presets { display:flex;gap:7px;flex-wrap:wrap; }
+    .gp-background-preset { width:27px;height:27px;padding:0;border:1px solid rgba(38,50,70,.18);border-radius:50%;background:var(--preset);cursor:pointer;box-shadow:0 1px 2px rgba(38,50,70,.12);transition:transform .12s ease,box-shadow .12s ease; }
+    .gp-background-preset:hover { transform:translateY(-1px);box-shadow:0 2px 5px rgba(38,50,70,.18); }
+    .gp-background-preset[aria-pressed="true"] { box-shadow:0 0 0 2px #fff,0 0 0 4px #6f8fc8; }
+    .gp-background-preset:focus-visible { outline:2px solid #6f8fc8;outline-offset:2px; }
     .gp-font-field { margin-top:12px; }
     .gp-font-select { width:100%;height:38px;padding:0 10px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;font:inherit; }
     .gp-font-preview { margin:6px 0 0;color:#777;font-size:.78rem; }
@@ -3895,6 +3904,23 @@ function gpBuild() {
             <label class="gp-lbl" for="gp-page-color">Achtergrondkleur</label>
             <input class="gp-color-input" id="gp-page-color" type="color" value="#f6f7f8" aria-label="Achtergrondkleur">
           </div>
+        </div>
+        <div class="gp-background-tools">
+          <div class="gp-background-tools-head">
+            <label class="gp-lbl" for="gp-page-color-hex">Achtergrond verfijnen</label>
+            <input class="gp-input gp-color-hex" id="gp-page-color-hex" type="text" value="#f6f7f8" maxlength="7" inputmode="text" spellcheck="false" aria-label="Hexkleur van de achtergrond">
+          </div>
+          <div class="gp-background-presets" aria-label="Achtergrondpresets">
+            <button type="button" class="gp-background-preset" data-gp-background="#f6f7f8" style="--preset:#f6f7f8" aria-label="Lichtgrijs"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#ffffff" style="--preset:#ffffff" aria-label="Wit"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#eef4ff" style="--preset:#eef4ff" aria-label="Zachtblauw"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#eefaf5" style="--preset:#eefaf5" aria-label="Zachtgroen"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#fff7ed" style="--preset:#fff7ed" aria-label="Zachtoranje"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#fff1f3" style="--preset:#fff1f3" aria-label="Zachtroze"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#f5f1ff" style="--preset:#f5f1ff" aria-label="Zachtpaars"></button>
+            <button type="button" class="gp-background-preset" data-gp-background="#202936" style="--preset:#202936" aria-label="Donkerblauwgrijs"></button>
+          </div>
+          <div class="gp-hint">Kies een basis of vul zelf een hexkleur in. Je achtergrondfoto blijft apart instelbaar.</div>
         </div>
         <section class="gp-theme-library" aria-labelledby="gp-theme-library-title">
           <h3 class="gp-theme-library-title" id="gp-theme-library-title">Thema-bibliotheek</h3>
@@ -5619,6 +5645,8 @@ function gpReset() {
     gpUpdateFaviconPreview();
     document.getElementById("gp-nav-color").value = GP_DEFAULT_NAV_COLOR;
     document.getElementById("gp-page-color").value = "#f6f7f8";
+    const backgroundHex = document.getElementById("gp-page-color-hex");
+    if (backgroundHex) backgroundHex.value = "#f6f7f8";
     document.getElementById("gp-font-family").value = "system";
     const summaryToggle = document.getElementById("gp-home-summary-visible");
     if (summaryToggle) summaryToggle.checked = false;
@@ -8632,12 +8660,17 @@ function gpWireThemeLibrary(modal) {
     const nav = modal.querySelector("#gp-nav-color")?.value?.toLowerCase();
     const page = modal.querySelector("#gp-page-color")?.value?.toLowerCase();
     const font = modal.querySelector("#gp-font-family")?.value;
+    const hex = modal.querySelector("#gp-page-color-hex");
+    if (hex && /^#[0-9a-f]{6}$/i.test(page || "")) hex.value = page;
 
     modal.querySelectorAll("[data-gp-theme]").forEach((button) => {
       const theme = GP_THEME_LIBRARY.find((item) => item.id === button.dataset.gpTheme);
       const selected =
         theme && theme.navigation === nav && theme.background === page && theme.font === font;
       button.setAttribute("aria-pressed", String(Boolean(selected)));
+    });
+    modal.querySelectorAll("[data-gp-background]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.gpBackground === page));
     });
   };
 
@@ -8658,6 +8691,18 @@ function gpWireThemeLibrary(modal) {
     modal.querySelector(selector)?.addEventListener("input", updateSelection);
   });
   modal.querySelector("#gp-font-family")?.addEventListener("change", updateSelection);
+  modal.querySelectorAll("[data-gp-background]").forEach((button) => {
+    button.addEventListener("click", () => {
+      modal.querySelector("#gp-page-color").value = button.dataset.gpBackground;
+      updateSelection();
+    });
+  });
+  modal.querySelector("#gp-page-color-hex")?.addEventListener("input", (event) => {
+    const value = event.target.value.trim();
+    if (!/^#[0-9a-f]{6}$/i.test(value)) return;
+    modal.querySelector("#gp-page-color").value = value;
+    updateSelection();
+  });
   updateSelection();
   gpGameLeaderboardRequest("profile-themes-get")
     .then((themes) => {
