@@ -1,461 +1,471 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f9f8f5">
-    <title>Credits — Yalsify</title>
-    <link rel="icon" href="../images/icon_128.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/credits.css">
-  </head>
-  <body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f9f8f5" />
+		<title>Credits — Yalsify</title>
+		<link rel="icon" href="../images/icon_128.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/credits.css" />
+	</head>
+	<body>
+		<header>
+			<div class="header-inner wrap">
+				<a class="logo" href="index.html">
+					<img src="../images/icon_128.png" alt="" />
+					Yalsify
+				</a>
+				<nav>
+					<a href="index.html">Dashboard</a>
+					<a href="download.html">Download</a>
+					<a href="help.html">Help</a>
+					<a href="privacy.html">Privacy</a>
+				</nav>
+			</div>
+		</header>
 
-    <header>
-      <div class="header-inner wrap">
-        <a class="logo" href="index.html">
-          <img src="../images/icon_128.png" alt="">
-          Yalsify
-        </a>
-        <nav>
-          <a href="index.html">Dashboard</a>
-          <a href="download.html">Download</a>
-          <a href="help.html">Help</a>
-          <a href="privacy.html">Privacy</a>
-        </nav>
-      </div>
-    </header>
+		<main class="wrap">
+			<div class="page">
+				<div class="page-top">
+					<div>
+						<div class="page-label">Yalsify</div>
+						<h1>Credits</h1>
+					</div>
+					<button class="btn-edit-mode" id="stefan_2380" title="Bewerkingsmodus">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+							<path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z" />
+						</svg>
+						Bewerken
+					</button>
+				</div>
 
-    <main class="wrap">
-      <div class="page">
+				<div class="empty-state" id="kevin_3826">
+					<span style="font-size: 32px">📋</span>
+					<p>Nog geen credits toegevoegd.</p>
+				</div>
 
-        <div class="page-top">
-          <div>
-            <div class="page-label">Yalsify</div>
-            <h1>Credits</h1>
-          </div>
-          <button class="btn-edit-mode" id="edit-toggle" title="Bewerkingsmodus">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
-            Bewerken
-          </button>
-        </div>
+				<div id="xander_4418"></div>
 
-        <!-- Lege staat -->
-        <div class="empty-state" id="empty-state">
-          <span style="font-size:32px;">📋</span>
-          <p>Nog geen credits toegevoegd.</p>
-        </div>
+				<div class="add-section-wrap" id="rick_7881" hidden>
+					<button class="btn" id="aaron_3321">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+						Sectie toevoegen
+					</button>
+				</div>
+			</div>
+		</main>
 
-        <!-- Secties worden hier dynamisch ingevoegd -->
-        <div id="sections-container"></div>
+		<footer>
+			<div class="wrap">
+				<span>Yalsify is niet verbonden aan Smartschool.</span>
+				<span>
+					<a href="privacy.html">Privacy</a> ·
+					<a href="credits.html">Credits</a>
+				</span>
+			</div>
+		</footer>
 
-        <!-- Sectie toevoegen (alleen edit mode) -->
-        <div class="add-section-wrap" id="add-section-wrap" hidden>
-          <button class="btn" id="add-section-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            Sectie toevoegen
-          </button>
-        </div>
+		<div class="modal-backdrop" id="olivia_9258" hidden role="dialog" aria-modal="true" aria-labelledby="leon_9635">
+			<div class="modal">
+				<h3 id="leon_9635">Credit toevoegen</h3>
+				<div class="modal-field">
+					<label for="nina_8374">Emoji</label>
+					<input type="text" id="nina_8374" maxlength="4" placeholder="bijv. 👤" autocomplete="off" />
+					<small>Één emoji als icoon (optioneel)</small>
+				</div>
+				<div class="modal-field">
+					<label for="olivia_5164">Naam *</label>
+					<input type="text" id="olivia_5164" maxlength="60" placeholder="bijv. victorerauw" autocomplete="off" />
+				</div>
+				<div class="modal-field">
+					<label for="yannick_9703">Omschrijving</label>
+					<input type="text" id="yannick_9703" maxlength="120" placeholder="bijv. Ontwerp en ontwikkeling" autocomplete="off" />
+				</div>
+				<div class="modal-field">
+					<label for="bram_8927">Link (URL)</label>
+					<input type="text" id="bram_8927" maxlength="200" placeholder="bijv. https://github.com/..." autocomplete="off" />
+				</div>
+				<div class="modal-field">
+					<label for="quinn_3174">Link tekst</label>
+					<input type="text" id="quinn_3174" maxlength="40" placeholder="bijv. GitHub ↗" autocomplete="off" />
+				</div>
+				<div class="modal-status" id="rick_5118" role="status" aria-live="polite"></div>
+				<div class="modal-actions">
+					<button class="modal-cancel" id="zara_3036" type="button">Annuleren</button>
+					<button class="btn btn-primary" id="nina_9034" type="button">Opslaan</button>
+				</div>
+			</div>
+		</div>
 
-      </div>
-    </main>
+		<div class="modal-backdrop" id="finn_4331" hidden role="dialog" aria-modal="true" aria-labelledby="tim_8612">
+			<div class="modal">
+				<h3 id="tim_8612">Sectie toevoegen</h3>
+				<div class="modal-field">
+					<label for="daan_8228">Naam *</label>
+					<input type="text" id="daan_8228" maxlength="60" placeholder="bijv. Gemaakt door" autocomplete="off" />
+				</div>
+				<div class="modal-status" id="ward_8868" role="status" aria-live="polite"></div>
+				<div class="modal-actions">
+					<button class="modal-cancel" id="ruben_1725" type="button">Annuleren</button>
+					<button class="btn btn-primary" id="daan_4658" type="button">Opslaan</button>
+				</div>
+			</div>
+		</div>
 
-    <footer>
-      <div class="wrap">
-        <span>Yalsify is niet verbonden aan Smartschool.</span>
-        <span>
-          <a href="privacy.html">Privacy</a> ·
-          <a href="credits.html">Credits</a>
-        </span>
-      </div>
-    </footer>
-
-    <!-- MODAAL: credit toevoegen/bewerken -->
-    <div class="modal-backdrop" id="credit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="credit-modal-title">
-      <div class="modal">
-        <h3 id="credit-modal-title">Credit toevoegen</h3>
-        <div class="modal-field">
-          <label for="credit-emoji">Emoji</label>
-          <input type="text" id="credit-emoji" maxlength="4" placeholder="bijv. 👤" autocomplete="off">
-          <small>Één emoji als icoon (optioneel)</small>
-        </div>
-        <div class="modal-field">
-          <label for="credit-name">Naam *</label>
-          <input type="text" id="credit-name" maxlength="60" placeholder="bijv. victorerauw" autocomplete="off">
-        </div>
-        <div class="modal-field">
-          <label for="credit-desc">Omschrijving</label>
-          <input type="text" id="credit-desc" maxlength="120" placeholder="bijv. Ontwerp en ontwikkeling" autocomplete="off">
-        </div>
-        <div class="modal-field">
-          <label for="credit-url">Link (URL)</label>
-          <input type="text" id="credit-url" maxlength="200" placeholder="bijv. https://github.com/..." autocomplete="off">
-        </div>
-        <div class="modal-field">
-          <label for="credit-url-label">Link tekst</label>
-          <input type="text" id="credit-url-label" maxlength="40" placeholder="bijv. GitHub ↗" autocomplete="off">
-        </div>
-        <div class="modal-status" id="credit-modal-status" role="status" aria-live="polite"></div>
-        <div class="modal-actions">
-          <button class="modal-cancel" id="credit-modal-cancel" type="button">Annuleren</button>
-          <button class="btn btn-primary" id="credit-modal-save" type="button">Opslaan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAAL: sectie toevoegen/hernoemen -->
-    <div class="modal-backdrop" id="section-modal" hidden role="dialog" aria-modal="true" aria-labelledby="section-modal-title">
-      <div class="modal">
-        <h3 id="section-modal-title">Sectie toevoegen</h3>
-        <div class="modal-field">
-          <label for="section-name">Naam *</label>
-          <input type="text" id="section-name" maxlength="60" placeholder="bijv. Gemaakt door" autocomplete="off">
-        </div>
-        <div class="modal-status" id="section-modal-status" role="status" aria-live="polite"></div>
-        <div class="modal-actions">
-          <button class="modal-cancel" id="section-modal-cancel" type="button">Annuleren</button>
-          <button class="btn btn-primary" id="section-modal-save" type="button">Opslaan</button>
-        </div>
-      </div>
-    </div>
-
-    <script>
-    (() => {
-      const STORAGE_KEY  = 'yalsify_credits';
-      const API_URL      = 'https://ckyesuxrwsavqmqverdb.supabase.co';
-      const PUB_KEY      = 'sb_publishable_SoLVNu7qu-GFqpb1GdePTg_P5xUR0-Z';
-      const SESSION_KEY  = 'yalsify_web_chat_session';
-
-      /* ── SESSIE ── */
-      function readSession() {
-        try {
-          const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-          return s?.access_token ? s : null;
-        } catch { return null; }
-      }
-
-      async function rpc(name, args = {}) {
-        const s = readSession();
-        if (!s) return null;
-        try {
-          const r = await fetch(`${API_URL}/rest/v1/rpc/${name}`, {
-            method: 'POST',
-            headers: { apikey: PUB_KEY, 'Content-Type': 'application/json', Authorization: `Bearer ${s.access_token}` },
-            body: JSON.stringify(args),
-          });
-          if (!r.ok) return null;
-          return await r.json();
-        } catch { return null; }
-      }
-
-      /* ── OWNER CHECK ── */
-      async function checkIsOwner() {
-        const s = readSession();
-        if (!s) return false;
-        const settings = await rpc('chat_get_name_settings');
-        return settings?.is_owner === true;
-      }
-
-      /* ── DATA ── */
-      function load() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-        catch { return []; }
-      }
-      function save(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-
-      /* ── STATE ── */
-      let editMode = false;
-
-      /* ── RENDER ── */
-      const container  = document.getElementById('sections-container');
-      const emptyState = document.getElementById('empty-state');
-      const addWrap    = document.getElementById('add-section-wrap');
-
-      function render() {
-        const data = load();
-        container.replaceChildren();
-
-        const hasContent = data.length > 0;
-        emptyState.hidden = hasContent || editMode;
-        addWrap.hidden = !editMode;
-
-        if (!hasContent && !editMode) return;
-
-        data.forEach(section => {
-          const sec = document.createElement('div');
-          sec.className = 'section';
-          sec.dataset.sid = section.id;
-
-          const hdr = document.createElement('div');
-          hdr.className = 'section-header';
-
-          const titleEl = document.createElement('div');
-          titleEl.className = 'section-title-text';
-          titleEl.textContent = section.title;
-
-          const actions = document.createElement('div');
-          actions.className = 'section-actions';
-
-          if (editMode) {
-            const renameBtn = mkIconBtn('', `<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/>`, 'Sectie hernoemen');
-            renameBtn.addEventListener('click', () => openSectionModal('rename', section.id, section.title));
-
-            const addBtn = document.createElement('button');
-            addBtn.className = 'btn section-add-btn';
-            addBtn.style.cssText = 'height:28px;font-size:12px;padding:0 10px;';
-            addBtn.innerHTML = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg> Toevoegen`;
-            addBtn.addEventListener('click', () => openCreditModal('add', section.id));
-
-            const delBtn = mkIconBtn('danger', `<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`, 'Sectie verwijderen');
-            delBtn.addEventListener('click', () => {
-              if (!confirm(`Sectie "${section.title}" en alle entries verwijderen?`)) return;
-              const d = load();
-              const idx = d.findIndex(s => s.id === section.id);
-              if (idx !== -1) { d.splice(idx, 1); save(d); render(); }
-            });
-
-            actions.append(renameBtn, addBtn, delBtn);
-          }
-
-          hdr.append(titleEl, actions);
-          sec.appendChild(hdr);
-
-          const list = document.createElement('div');
-          list.className = 'credit-list';
-
-          section.entries.forEach(entry => {
-            const row = document.createElement('div');
-            row.className = 'credit';
-            row.dataset.eid = entry.id;
-            row.draggable = editMode;
-
-            if (editMode) {
-              row.addEventListener('dragstart', e => {
-                e.dataTransfer.setData('text/plain', JSON.stringify({ sid: section.id, eid: entry.id }));
-                row.classList.add('dragging');
-              });
-              row.addEventListener('dragend', () => row.classList.remove('dragging'));
-              row.addEventListener('dragover', e => e.preventDefault());
-              row.addEventListener('drop', e => {
-                e.preventDefault();
-                const { sid: fromSid, eid: fromEid } = JSON.parse(e.dataTransfer.getData('text/plain') || '{}');
-                if (!fromEid || fromEid === entry.id) return;
-                const d = load();
-                const fromSec = d.find(s => s.id === fromSid);
-                const toSec   = d.find(s => s.id === section.id);
-                if (!fromSec || !toSec) return;
-                const fromIdx = fromSec.entries.findIndex(x => x.id === fromEid);
-                const toIdx   = toSec.entries.findIndex(x => x.id === entry.id);
-                if (fromIdx === -1 || toIdx === -1) return;
-                const [moved] = fromSec.entries.splice(fromIdx, 1);
-                toSec.entries.splice(toIdx, 0, moved);
-                save(d); render();
-              });
-            }
-
-            const drag = document.createElement('div');
-            drag.className = 'credit-drag';
-            drag.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M8 12h.01M8 18h.01M16 6h.01M16 12h.01M16 18h.01"/></svg>`;
-
-            const emoji = document.createElement('div');
-            emoji.className = 'credit-emoji';
-            emoji.textContent = entry.emoji || '•';
-
-            const body = document.createElement('div');
-            body.className = 'credit-body';
-            const nameEl = document.createElement('div');
-            nameEl.className = 'credit-name';
-            nameEl.textContent = entry.name;
-            const descEl = document.createElement('div');
-            descEl.className = 'credit-desc';
-            descEl.textContent = entry.desc || '';
-            body.append(nameEl, descEl);
-
-            let linkEl = null;
-            if (entry.url && entry.urlLabel) {
-              linkEl = document.createElement('a');
-              linkEl.className = 'credit-link';
-              linkEl.href = entry.url;
-              linkEl.target = '_blank';
-              linkEl.rel = 'noopener noreferrer';
-              linkEl.textContent = entry.urlLabel;
-            }
-
-            const editControls = document.createElement('div');
-            editControls.className = 'credit-edit-controls';
-
-            const editBtn = mkIconBtn('', `<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/>`, 'Bewerken');
-            editBtn.addEventListener('click', () => openCreditModal('edit', section.id, entry.id));
-
-            const delBtn = mkIconBtn('danger', `<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`, 'Verwijderen');
-            delBtn.addEventListener('click', () => {
-              if (!confirm(`"${entry.name}" verwijderen?`)) return;
-              const d = load();
-              const s = d.find(x => x.id === section.id);
-              if (!s) return;
-              s.entries = s.entries.filter(x => x.id !== entry.id);
-              save(d); render();
-            });
-
-            editControls.append(editBtn, delBtn);
-            row.append(drag, emoji, body);
-            if (linkEl) row.appendChild(linkEl);
-            row.appendChild(editControls);
-            list.appendChild(row);
-          });
-
-          sec.appendChild(list);
-          container.appendChild(sec);
-        });
-      }
-
-      function mkIconBtn(extraClass, pathSvg, title) {
-        const btn = document.createElement('button');
-        btn.className = 'btn-icon ' + extraClass;
-        btn.title = title;
-        btn.setAttribute('aria-label', title);
-        btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${pathSvg}</svg>`;
-        return btn;
-      }
-
-      /* ── EDIT MODE TOGGLE ── */
-      const editToggle = document.getElementById('edit-toggle');
-
-      /* Knop is standaard verborgen — wordt zichtbaar als owner */
-      editToggle.hidden = true;
-
-      async function initOwnerCheck() {
-        const isOwner = await checkIsOwner();
-        editToggle.hidden = !isOwner;
-      }
-
-      editToggle.addEventListener('click', () => {
-        editMode = !editMode;
-        document.body.classList.toggle('edit-mode', editMode);
-        editToggle.classList.toggle('active', editMode);
-        if (editMode) {
-          editToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M18 6 6 18M6 6l12 12"/></svg> Stoppen`;
-        } else {
-          editToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg> Bewerken`;
-        }
-        render();
-      });
-
-      /* ── SECTIE MODAL ── */
-      const sectionModal       = document.getElementById('section-modal');
-      const sectionModalTitle  = document.getElementById('section-modal-title');
-      const sectionName        = document.getElementById('section-name');
-      const sectionModalSave   = document.getElementById('section-modal-save');
-      const sectionModalCancel = document.getElementById('section-modal-cancel');
-      const sectionModalStatus = document.getElementById('section-modal-status');
-      let sectionEditId = null;
-
-      document.getElementById('add-section-btn').addEventListener('click', () => openSectionModal('add'));
-
-      function openSectionModal(mode, id = null, currentName = '') {
-        sectionEditId = id;
-        sectionModalTitle.textContent = mode === 'add' ? 'Sectie toevoegen' : 'Sectie hernoemen';
-        sectionName.value = currentName;
-        sectionModalStatus.textContent = '';
-        sectionModal.hidden = false;
-        sectionName.focus();
-      }
-      function closeSectionModal() { sectionModal.hidden = true; sectionEditId = null; }
-      sectionModalCancel.addEventListener('click', closeSectionModal);
-      sectionModal.addEventListener('click', e => { if (e.target === sectionModal) closeSectionModal(); });
-      sectionModalSave.addEventListener('click', () => {
-        const name = sectionName.value.trim();
-        if (!name) { sectionModalStatus.textContent = 'Vul een naam in.'; return; }
-        const d = load();
-        if (sectionEditId) {
-          const s = d.find(x => x.id === sectionEditId);
-          if (s) s.title = name;
-        } else {
-          d.push({ id: uid(), title: name, entries: [] });
-        }
-        save(d); closeSectionModal(); render();
-      });
-      sectionName.addEventListener('keydown', e => { if (e.key === 'Enter') sectionModalSave.click(); });
-
-      /* ── CREDIT MODAL ── */
-      const creditModal       = document.getElementById('credit-modal');
-      const creditModalTitle  = document.getElementById('credit-modal-title');
-      const creditEmoji       = document.getElementById('credit-emoji');
-      const creditName        = document.getElementById('credit-name');
-      const creditDesc        = document.getElementById('credit-desc');
-      const creditUrl         = document.getElementById('credit-url');
-      const creditUrlLabel    = document.getElementById('credit-url-label');
-      const creditModalSave   = document.getElementById('credit-modal-save');
-      const creditModalCancel = document.getElementById('credit-modal-cancel');
-      const creditModalStatus = document.getElementById('credit-modal-status');
-      let creditTargetSid = null;
-      let creditEditEid   = null;
-
-      function openCreditModal(mode, sid, eid = null) {
-        creditTargetSid = sid;
-        creditEditEid   = eid;
-        creditModalTitle.textContent = mode === 'add' ? 'Credit toevoegen' : 'Credit bewerken';
-        creditModalStatus.textContent = '';
-        if (mode === 'edit' && eid) {
-          const entry = load().find(s => s.id === sid)?.entries.find(e => e.id === eid);
-          if (entry) {
-            creditEmoji.value    = entry.emoji    || '';
-            creditName.value     = entry.name     || '';
-            creditDesc.value     = entry.desc     || '';
-            creditUrl.value      = entry.url      || '';
-            creditUrlLabel.value = entry.urlLabel || '';
-          }
-        } else {
-          creditEmoji.value = creditName.value = creditDesc.value = creditUrl.value = creditUrlLabel.value = '';
-        }
-        creditModal.hidden = false;
-        creditName.focus();
-      }
-      function closeCreditModal() { creditModal.hidden = true; creditTargetSid = null; creditEditEid = null; }
-      creditModalCancel.addEventListener('click', closeCreditModal);
-      creditModal.addEventListener('click', e => { if (e.target === creditModal) closeCreditModal(); });
-      creditModalSave.addEventListener('click', () => {
-        const name = creditName.value.trim();
-        if (!name) { creditModalStatus.textContent = 'Naam is verplicht.'; return; }
-        const url = creditUrl.value.trim();
-        if (url && !/^https?:\/\//.test(url)) { creditModalStatus.textContent = 'URL moet beginnen met https://'; return; }
-        const entry = {
-          id:       creditEditEid || uid(),
-          emoji:    creditEmoji.value.trim(),
-          name,
-          desc:     creditDesc.value.trim(),
-          url,
-          urlLabel: creditUrlLabel.value.trim() || (url ? '↗' : ''),
-        };
-        const d = load();
-        const sec = d.find(s => s.id === creditTargetSid);
-        if (!sec) return;
-        if (creditEditEid) {
-          const idx = sec.entries.findIndex(e => e.id === creditEditEid);
-          if (idx !== -1) sec.entries[idx] = entry;
-        } else {
-          sec.entries.push(entry);
-        }
-        save(d); closeCreditModal(); render();
-      });
-      creditName.addEventListener('keydown', e => { if (e.key === 'Enter') creditModalSave.click(); });
-
-      /* Escape sluit modals */
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          if (!creditModal.hidden) closeCreditModal();
-          else if (!sectionModal.hidden) closeSectionModal();
-        }
-      });
-
-      /* ── START ── */
-      render();
-      initOwnerCheck();
-    })();
-    </script>
-
-  </body>
+		<script>
+			;(() => {
+				const eli_6630 = 'yalsify_credits'
+				const lars_7293 = 'https://ckyesuxrwsavqmqverdb.supabase.co'
+				const daan_1504 = 'sb_publishable_SoLVNu7qu-GFqpb1GdePTg_P5xUR0-Z'
+				const yvonne_6364 = 'yalsify_web_chat_session'
+				function sara_3149() {
+					try {
+						const leon_4555 = JSON.parse(sessionStorage.getItem(yvonne_6364) || 'null')
+						return leon_4555?.access_token ? leon_4555 : null
+					} catch {
+						return null
+					}
+				}
+				async function roos_8403(maya_8635, finn_1897 = {}) {
+					const hans_3143 = sara_3149()
+					if (!hans_3143) return null
+					try {
+						const rick_9882 = await fetch(`${lars_7293}/rest/v1/rpc/${maya_8635}`, {
+							method: 'POST',
+							headers: {
+								apikey: daan_1504,
+								'Content-Type': 'application/json',
+								Authorization: `Bearer ${hans_3143.access_token}`
+							},
+							body: JSON.stringify(finn_1897)
+						})
+						if (!rick_9882.ok) return null
+						return await rick_9882.json()
+					} catch {
+						return null
+					}
+				}
+				async function zara_2984() {
+					const nina_5964 = sara_3149()
+					if (!nina_5964) return false
+					const jasmine_1861 = await roos_8403('chat_get_name_settings')
+					return jasmine_1861?.is_owner === true
+				}
+				function eva_1103() {
+					try {
+						return JSON.parse(localStorage.getItem(eli_6630) || '[]')
+					} catch {
+						return []
+					}
+				}
+				function max_9849(dylan_3748) {
+					localStorage.setItem(eli_6630, JSON.stringify(dylan_3748))
+				}
+				function roos_6236() {
+					return Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+				}
+				let nina_6686 = false
+				const tim_2850 = document.getElementById('xander_4418')
+				const aaron_1499 = document.getElementById('kevin_3826')
+				const aaron_8730 = document.getElementById('rick_7881')
+				function casper_1576() {
+					const victor_7235 = eva_1103()
+					tim_2850.replaceChildren()
+					const robin_6655 = victor_7235.length > 0
+					aaron_1499.hidden = robin_6655 || nina_6686
+					aaron_8730.hidden = !nina_6686
+					if (!robin_6655 && !nina_6686) return
+					victor_7235.forEach(stefan_1389 => {
+						const vera_9734 = document.createElement('div')
+						vera_9734.className = 'section'
+						vera_9734.dataset.sid = stefan_1389.id
+						const yvonne_3656 = document.createElement('div')
+						yvonne_3656.className = 'section-header'
+						const mila_6669 = document.createElement('div')
+						mila_6669.className = 'section-title-text'
+						mila_6669.textContent = stefan_1389.title
+						const lars_7290 = document.createElement('div')
+						lars_7290.className = 'section-actions'
+						if (nina_6686) {
+							const alex_3699 = lotte_4432(
+								'',
+								`<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/>`,
+								'Sectie hernoemen'
+							)
+							alex_3699.addEventListener('click', () => lucas_1390('rename', stefan_1389.id, stefan_1389.title))
+							const sam_1325 = document.createElement('button')
+							sam_1325.className = 'btn section-add-btn'
+							sam_1325.style.cssText = 'height:28px;font-size:12px;padding:0 10px;'
+							sam_1325.innerHTML = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg> Toevoegen`
+							sam_1325.addEventListener('click', () => milo_9913('add', stefan_1389.id))
+							const koen_7733 = lotte_4432('danger', `<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`, 'Sectie verwijderen')
+							koen_7733.addEventListener('click', () => {
+								if (!confirm(`Sectie "${stefan_1389.title}" en alle entries verwijderen?`)) return
+								const zoe_5239 = eva_1103()
+								const mila_8620 = zoe_5239.findIndex(rick_2935 => rick_2935.id === stefan_1389.id)
+								if (mila_8620 !== -1) {
+									zoe_5239.splice(mila_8620, 1)
+									max_9849(zoe_5239)
+									casper_1576()
+								}
+							})
+							lars_7290.append(alex_3699, sam_1325, koen_7733)
+						}
+						yvonne_3656.append(mila_6669, lars_7290)
+						vera_9734.appendChild(yvonne_3656)
+						const ines_3688 = document.createElement('div')
+						ines_3688.className = 'credit-list'
+						stefan_1389.entries.forEach(sara_3951 => {
+							const sam_1854 = document.createElement('div')
+							sam_1854.className = 'credit'
+							sam_1854.dataset.eid = sara_3951.id
+							sam_1854.draggable = nina_6686
+							if (nina_6686) {
+								sam_1854.addEventListener('dragstart', pieter_3362 => {
+									pieter_3362.dataTransfer.setData(
+										'text/plain',
+										JSON.stringify({
+											sid: stefan_1389.id,
+											eid: sara_3951.id
+										})
+									)
+									sam_1854.classList.add('dragging')
+								})
+								sam_1854.addEventListener('dragend', () => sam_1854.classList.remove('dragging'))
+								sam_1854.addEventListener('dragover', yvonne_2090 => yvonne_2090.preventDefault())
+								sam_1854.addEventListener('drop', roos_9179 => {
+									roos_9179.preventDefault()
+									const {sid: thomas_6827, eid: leon_5399} = JSON.parse(roos_9179.dataTransfer.getData('text/plain') || '{}')
+									if (!leon_5399 || leon_5399 === sara_3951.id) return
+									const eli_8637 = eva_1103()
+									const jelle_4176 = eli_8637.find(jules_3542 => jules_3542.id === thomas_6827)
+									const ward_1153 = eli_8637.find(sofia_4269 => sofia_4269.id === stefan_1389.id)
+									if (!jelle_4176 || !ward_1153) return
+									const mila_9321 = jelle_4176.entries.findIndex(lars_7559 => lars_7559.id === leon_5399)
+									const aaron_9549 = ward_1153.entries.findIndex(ward_6514 => ward_6514.id === sara_3951.id)
+									if (mila_9321 === -1 || aaron_9549 === -1) return
+									const [zoe_8291] = jelle_4176.entries.splice(mila_9321, 1)
+									ward_1153.entries.splice(aaron_9549, 0, zoe_8291)
+									max_9849(eli_8637)
+									casper_1576()
+								})
+							}
+							const yara_6612 = document.createElement('div')
+							yara_6612.className = 'credit-drag'
+							yara_6612.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h.01M8 12h.01M8 18h.01M16 6h.01M16 12h.01M16 18h.01"/></svg>`
+							const yannick_9118 = document.createElement('div')
+							yannick_9118.className = 'credit-emoji'
+							yannick_9118.textContent = sara_3951.emoji || '•'
+							const pieter_7655 = document.createElement('div')
+							pieter_7655.className = 'credit-body'
+							const yannick_5244 = document.createElement('div')
+							yannick_5244.className = 'credit-name'
+							yannick_5244.textContent = sara_3951.name
+							const yara_8531 = document.createElement('div')
+							yara_8531.className = 'credit-desc'
+							yara_8531.textContent = sara_3951.desc || ''
+							pieter_7655.append(yannick_5244, yara_8531)
+							let kevin_3256 = null
+							if (sara_3951.url && sara_3951.urlLabel) {
+								kevin_3256 = document.createElement('a')
+								kevin_3256.className = 'credit-link'
+								kevin_3256.href = sara_3951.url
+								kevin_3256.target = '_blank'
+								kevin_3256.rel = 'noopener noreferrer'
+								kevin_3256.textContent = sara_3951.urlLabel
+							}
+							const sam_8964 = document.createElement('div')
+							sam_8964.className = 'credit-edit-controls'
+							const amber_1794 = lotte_4432(
+								'',
+								`<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/>`,
+								'Bewerken'
+							)
+							amber_1794.addEventListener('click', () => milo_9913('edit', stefan_1389.id, sara_3951.id))
+							const aaron_9313 = lotte_4432('danger', `<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`, 'Verwijderen')
+							aaron_9313.addEventListener('click', () => {
+								if (!confirm(`"${sara_3951.name}" verwijderen?`)) return
+								const kevin_4657 = eva_1103()
+								const olivia_6051 = kevin_4657.find(pieter_6493 => pieter_6493.id === stefan_1389.id)
+								if (!olivia_6051) return
+								olivia_6051.entries = olivia_6051.entries.filter(milo_8863 => milo_8863.id !== sara_3951.id)
+								max_9849(kevin_4657)
+								casper_1576()
+							})
+							sam_8964.append(amber_1794, aaron_9313)
+							sam_1854.append(yara_6612, yannick_9118, pieter_7655)
+							if (kevin_3256) sam_1854.appendChild(kevin_3256)
+							sam_1854.appendChild(sam_8964)
+							ines_3688.appendChild(sam_1854)
+						})
+						vera_9734.appendChild(ines_3688)
+						tim_2850.appendChild(vera_9734)
+					})
+				}
+				function lotte_4432(fleur_2063, nina_8525, casper_6037) {
+					const dylan_1476 = document.createElement('button')
+					dylan_1476.className = 'btn-icon ' + fleur_2063
+					dylan_1476.title = casper_6037
+					dylan_1476.setAttribute('aria-label', casper_6037)
+					dylan_1476.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${nina_8525}</svg>`
+					return dylan_1476
+				}
+				const rick_4528 = document.getElementById('stefan_2380')
+				rick_4528.hidden = true
+				async function amber_1238() {
+					const wout_3646 = await zara_2984()
+					rick_4528.hidden = !wout_3646
+				}
+				rick_4528.addEventListener('click', () => {
+					nina_6686 = !nina_6686
+					document.body.classList.toggle('edit-mode', nina_6686)
+					rick_4528.classList.toggle('active', nina_6686)
+					if (nina_6686) {
+						rick_4528.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M18 6 6 18M6 6l12 12"/></svg> Stoppen`
+					} else {
+						rick_4528.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg> Bewerken`
+					}
+					casper_1576()
+				})
+				const laura_7690 = document.getElementById('finn_4331')
+				const anouk_2722 = document.getElementById('tim_8612')
+				const amber_9690 = document.getElementById('daan_8228')
+				const pieter_6716 = document.getElementById('daan_4658')
+				const seppe_3511 = document.getElementById('ruben_1725')
+				const bas_9624 = document.getElementById('ward_8868')
+				let milo_5096 = null
+				document.getElementById('aaron_3321').addEventListener('click', () => lucas_1390('add'))
+				function lucas_1390(leon_3686, amber_4515 = null, roos_1792 = '') {
+					milo_5096 = amber_4515
+					anouk_2722.textContent = leon_3686 === 'add' ? 'Sectie toevoegen' : 'Sectie hernoemen'
+					amber_9690.value = roos_1792
+					bas_9624.textContent = ''
+					laura_7690.hidden = false
+					amber_9690.focus()
+				}
+				function nina_9220() {
+					laura_7690.hidden = true
+					milo_5096 = null
+				}
+				seppe_3511.addEventListener('click', nina_9220)
+				laura_7690.addEventListener('click', olivia_6374 => {
+					if (olivia_6374.target === laura_7690) nina_9220()
+				})
+				pieter_6716.addEventListener('click', () => {
+					const xander_3233 = amber_9690.value.trim()
+					if (!xander_3233) {
+						bas_9624.textContent = 'Vul een naam in.'
+						return
+					}
+					const max_4984 = eva_1103()
+					if (milo_5096) {
+						const stijn_8741 = max_4984.find(sofia_6417 => sofia_6417.id === milo_5096)
+						if (stijn_8741) stijn_8741.title = xander_3233
+					} else {
+						max_4984.push({
+							id: roos_6236(),
+							title: xander_3233,
+							entries: []
+						})
+					}
+					max_9849(max_4984)
+					nina_9220()
+					casper_1576()
+				})
+				amber_9690.addEventListener('keydown', lars_1696 => {
+					if (lars_1696.key === 'Enter') pieter_6716.click()
+				})
+				const roos_7625 = document.getElementById('olivia_9258')
+				const rick_5146 = document.getElementById('leon_9635')
+				const daan_9839 = document.getElementById('nina_8374')
+				const mila_9812 = document.getElementById('olivia_5164')
+				const hans_4228 = document.getElementById('yannick_9703')
+				const leon_4308 = document.getElementById('bram_8927')
+				const roos_4931 = document.getElementById('quinn_3174')
+				const emma_6120 = document.getElementById('nina_9034')
+				const eli_3905 = document.getElementById('zara_3036')
+				const laura_3173 = document.getElementById('rick_5118')
+				let bram_7670 = null
+				let katie_5881 = null
+				function milo_9913(sara_2920, xander_7614, yvonne_9810 = null) {
+					bram_7670 = xander_7614
+					katie_5881 = yvonne_9810
+					rick_5146.textContent = sara_2920 === 'add' ? 'Credit toevoegen' : 'Credit bewerken'
+					laura_3173.textContent = ''
+					if (sara_2920 === 'edit' && yvonne_9810) {
+						const hans_5350 = eva_1103()
+							.find(sofia_5927 => sofia_5927.id === xander_7614)
+							?.entries.find(wout_3211 => wout_3211.id === yvonne_9810)
+						if (hans_5350) {
+							daan_9839.value = hans_5350.emoji || ''
+							mila_9812.value = hans_5350.name || ''
+							hans_4228.value = hans_5350.desc || ''
+							leon_4308.value = hans_5350.url || ''
+							roos_4931.value = hans_5350.urlLabel || ''
+						}
+					} else {
+						daan_9839.value = mila_9812.value = hans_4228.value = leon_4308.value = roos_4931.value = ''
+					}
+					roos_7625.hidden = false
+					mila_9812.focus()
+				}
+				function casper_1005() {
+					roos_7625.hidden = true
+					bram_7670 = null
+					katie_5881 = null
+				}
+				eli_3905.addEventListener('click', casper_1005)
+				roos_7625.addEventListener('click', laura_1508 => {
+					if (laura_1508.target === roos_7625) casper_1005()
+				})
+				emma_6120.addEventListener('click', () => {
+					const sam_5327 = mila_9812.value.trim()
+					if (!sam_5327) {
+						laura_3173.textContent = 'Naam is verplicht.'
+						return
+					}
+					const thomas_5120 = leon_4308.value.trim()
+					if (thomas_5120 && !/^https?:\/\//.test(thomas_5120)) {
+						laura_3173.textContent = 'URL moet beginnen met https://'
+						return
+					}
+					const bas_1847 = {
+						id: katie_5881 || roos_6236(),
+						emoji: daan_9839.value.trim(),
+						name: sam_5327,
+						desc: hans_4228.value.trim(),
+						url: thomas_5120,
+						urlLabel: roos_4931.value.trim() || (thomas_5120 ? '↗' : '')
+					}
+					const xander_7473 = eva_1103()
+					const dylan_2611 = xander_7473.find(isa_2733 => isa_2733.id === bram_7670)
+					if (!dylan_2611) return
+					if (katie_5881) {
+						const niels_8552 = dylan_2611.entries.findIndex(hans_7141 => hans_7141.id === katie_5881)
+						if (niels_8552 !== -1) dylan_2611.entries[niels_8552] = bas_1847
+					} else {
+						dylan_2611.entries.push(bas_1847)
+					}
+					max_9849(xander_7473)
+					casper_1005()
+					casper_1576()
+				})
+				mila_9812.addEventListener('keydown', xander_7381 => {
+					if (xander_7381.key === 'Enter') emma_6120.click()
+				})
+				document.addEventListener('keydown', yara_4876 => {
+					if (yara_4876.key === 'Escape') {
+						if (!roos_7625.hidden) casper_1005()
+						else if (!laura_7690.hidden) nina_9220()
+					}
+				})
+				casper_1576()
+				amber_1238()
+			})()
+		</script>
+	</body>
 </html>

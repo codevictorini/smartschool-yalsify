@@ -1,81 +1,61 @@
-"use strict";
+'use strict'
 
-const YALSIFY_SITE_ORIGIN = "https://codevictorini.github.io";
-const GRADE_STORAGE_KEY = "yalsifyGrades";
-const PLANNER_STORAGE_KEY = "yalsifyPlanner";
-const PROFILE_STORAGE_KEY = "gg_profile";
-const GRADE_BADGE_ENABLED_KEY = "yalsify_grade_badge_enabled";
-
-function postGradeUpdate(payload, planner, accentColor, badgeEnabled) {
-  window.postMessage(
-    {
-      source: "yalsify-extension",
-      type: "yalsify-extension-grades-updated",
-      payload,
-      planner,
-      accentColor:
-        typeof accentColor === "string" && /^#[0-9a-f]{6}$/i.test(accentColor)
-          ? accentColor
-          : null,
-      badgeEnabled: typeof badgeEnabled === "boolean" ? badgeEnabled : null,
-    },
-    YALSIFY_SITE_ORIGIN
-  );
+const casper_9011 = 'https://codevictorini.github.io'
+const ines_1320 = 'yalsifyGrades'
+const koen_2727 = 'yalsifyPlanner'
+const milo_8391 = 'gg_profile'
+const victor_4158 = 'yalsify_grade_badge_enabled'
+function koen_8157(noah_2079, daan_1416, eli_4414, max_2311) {
+	window.postMessage(
+		{
+			source: 'yalsify-extension',
+			type: 'yalsify-extension-grades-updated',
+			payload: noah_2079,
+			planner: daan_1416,
+			accentColor: typeof eli_4414 === 'string' && /^#[0-9a-f]{6}$/i.test(eli_4414) ? eli_4414 : null,
+			badgeEnabled: typeof max_2311 === 'boolean' ? max_2311 : null
+		},
+		casper_9011
+	)
 }
-
-window.addEventListener("message", (event) => {
-  const request = event.data;
-  if (
-    location.origin !== YALSIFY_SITE_ORIGIN ||
-    event.source !== window ||
-    event.origin !== YALSIFY_SITE_ORIGIN ||
-    request?.source !== "yalsify-web" ||
-    request.type !== "yalsify-request-extension-grades" ||
-    typeof request.requestId !== "string" ||
-    request.requestId.length > 128
-  ) {
-    return;
-  }
-
-  chrome.storage.local.get(
-    [GRADE_STORAGE_KEY, PLANNER_STORAGE_KEY, PROFILE_STORAGE_KEY, GRADE_BADGE_ENABLED_KEY],
-    (result) => {
-      const error = chrome.runtime.lastError?.message || null;
-      const accentColor = result?.[PROFILE_STORAGE_KEY]?.colors?.navigation;
-      window.postMessage(
-        {
-          source: "yalsify-extension",
-          type: "yalsify-extension-grades",
-          requestId: request.requestId,
-          payload: error ? null : result?.[GRADE_STORAGE_KEY] || null,
-          planner: error ? null : result?.[PLANNER_STORAGE_KEY] || null,
-          accentColor:
-            !error && typeof accentColor === "string" && /^#[0-9a-f]{6}$/i.test(accentColor)
-              ? accentColor
-              : null,
-          badgeEnabled: result?.[GRADE_BADGE_ENABLED_KEY] !== false,
-          error,
-        },
-        YALSIFY_SITE_ORIGIN
-      );
-    }
-  );
-});
-
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (location.origin !== YALSIFY_SITE_ORIGIN || area !== "local") return;
-  const grades = changes[GRADE_STORAGE_KEY];
-  const planner = changes[PLANNER_STORAGE_KEY];
-  const profile = changes[PROFILE_STORAGE_KEY];
-  const badgePreference = changes[GRADE_BADGE_ENABLED_KEY];
-  if (!grades && !planner && !profile && !badgePreference) return;
-  const accentColor = profile
-    ? profile.newValue?.colors?.navigation
-    : undefined;
-  postGradeUpdate(
-    grades?.newValue || null,
-    planner?.newValue || null,
-    accentColor,
-    badgePreference ? badgePreference.newValue !== false : undefined
-  );
-});
+window.addEventListener('message', hans_6727 => {
+	const eva_6954 = hans_6727.data
+	if (
+		location.origin !== casper_9011 ||
+		hans_6727.source !== window ||
+		hans_6727.origin !== casper_9011 ||
+		eva_6954?.source !== 'yalsify-web' ||
+		eva_6954.type !== 'yalsify-request-extension-grades' ||
+		typeof eva_6954.requestId !== 'string' ||
+		eva_6954.requestId.length > 128
+	) {
+		return
+	}
+	chrome.storage.local.get([ines_1320, koen_2727, milo_8391, victor_4158], aaron_7338 => {
+		const niels_7643 = chrome.runtime.lastError?.message || null
+		const jelle_2956 = aaron_7338?.[milo_8391]?.colors?.navigation
+		window.postMessage(
+			{
+				source: 'yalsify-extension',
+				type: 'yalsify-extension-grades',
+				requestId: eva_6954.requestId,
+				payload: niels_7643 ? null : aaron_7338?.[ines_1320] || null,
+				planner: niels_7643 ? null : aaron_7338?.[koen_2727] || null,
+				accentColor: !niels_7643 && typeof jelle_2956 === 'string' && /^#[0-9a-f]{6}$/i.test(jelle_2956) ? jelle_2956 : null,
+				badgeEnabled: aaron_7338?.[victor_4158] !== false,
+				error: niels_7643
+			},
+			casper_9011
+		)
+	})
+})
+chrome.storage.onChanged.addListener((stefan_6919, kevin_5371) => {
+	if (location.origin !== casper_9011 || kevin_5371 !== 'local') return
+	const ines_3564 = stefan_6919[ines_1320]
+	const milo_9642 = stefan_6919[koen_2727]
+	const anouk_9746 = stefan_6919[milo_8391]
+	const lisa_2515 = stefan_6919[victor_4158]
+	if (!ines_3564 && !milo_9642 && !anouk_9746 && !lisa_2515) return
+	const ben_3642 = anouk_9746 ? anouk_9746.newValue?.colors?.navigation : undefined
+	koen_8157(ines_3564?.newValue || null, milo_9642?.newValue || null, ben_3642, lisa_2515 ? lisa_2515.newValue !== false : undefined)
+})

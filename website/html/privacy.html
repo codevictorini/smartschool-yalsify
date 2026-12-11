@@ -1,86 +1,103 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f9f8f5">
-    <title>Privacy — Yalsify</title>
-    <link rel="icon" href="../images/icon_128.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/privacy.css">
-  </head>
-  <body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f9f8f5" />
+		<title>Privacy — Yalsify</title>
+		<link rel="icon" href="../images/icon_128.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/privacy.css" />
+	</head>
+	<body>
+		<header>
+			<div class="header-inner wrap">
+				<a class="logo" href="index.html">
+					<img src="../images/icon_128.png" alt="" />
+					Yalsify
+				</a>
+				<nav>
+					<a href="index.html">Dashboard</a>
+					<a href="download.html">Download</a>
+					<a href="credits.html">Credits</a>
+				</nav>
+			</div>
+		</header>
 
-    <header>
-      <div class="header-inner wrap">
-        <a class="logo" href="index.html">
-          <img src="../images/icon_128.png" alt="">
-          Yalsify
-        </a>
-        <nav>
-          <a href="index.html">Dashboard</a>
-          <a href="download.html">Download</a>
-          <a href="credits.html">Credits</a>
-        </nav>
-      </div>
-    </header>
+		<main class="wrap">
+			<div class="page">
+				<div class="page-label">Yalsify</div>
+				<h1>Privacybeleid</h1>
+				<p class="page-meta">Laatst bijgewerkt: november 2026</p>
 
-    <main class="wrap">
-      <div class="page">
-        <div class="page-label">Yalsify</div>
-        <h1>Privacybeleid</h1>
-        <p class="page-meta">Laatst bijgewerkt: november 2026</p>
+				<div class="notice">
+					Yalsify is een browserextensie voor persoonlijk gebruik. We verzamelen zo min mogelijk gegevens. Dit document legt uit wat we opslaan, waar, en
+					waarom.
+				</div>
 
-        <div class="notice">
-          Yalsify is een browserextensie voor persoonlijk gebruik. We verzamelen zo min mogelijk gegevens. Dit document legt uit wat we opslaan, waar, en waarom.
-        </div>
+				<h2>Wat wordt lokaal opgeslagen</h2>
+				<p>
+					De meeste gegevens worden uitsluitend op jouw eigen apparaat bewaard, via de browser-API's <code>localStorage</code> en
+					<code>chrome.storage.local</code>. Ze verlaten je apparaat nooit.
+				</p>
+				<ul>
+					<li>Punten en resultaten van Smartschool</li>
+					<li>Notities en flashcards</li>
+					<li>Plannergegevens en favorieten</li>
+					<li>Persoonlijke instellingen (thema, lettertype, voorkeuren)</li>
+					<li>Focus-timersessies</li>
+				</ul>
 
-        <h2>Wat wordt lokaal opgeslagen</h2>
-        <p>De meeste gegevens worden uitsluitend op jouw eigen apparaat bewaard, via de browser-API's <code>localStorage</code> en <code>chrome.storage.local</code>. Ze verlaten je apparaat nooit.</p>
-        <ul>
-          <li>Punten en resultaten van Smartschool</li>
-          <li>Notities en flashcards</li>
-          <li>Plannergegevens en favorieten</li>
-          <li>Persoonlijke instellingen (thema, lettertype, voorkeuren)</li>
-          <li>Focus-timersessies</li>
-        </ul>
+				<h2>Wat wordt online opgeslagen</h2>
+				<p>
+					Voor de chat gebruikt Yalsify <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a> als backend. Wanneer je
+					deelneemt aan de chat worden de volgende gegevens opgeslagen op de Supabase-server:
+				</p>
+				<ul>
+					<li>Je accountgegevens van de OAuth-aanbieder (Google, GitHub of Discord) — naam en e-mailadres</li>
+					<li>Je gekozen chatnaam</li>
+					<li>Berichten die je verstuurt in de chat</li>
+					<li>Je profielinstellingen (avatar, status, biografie)</li>
+				</ul>
+				<p>Deelname aan de chat is volledig optioneel. Als je de chat niet gebruikt, worden er geen gegevens naar de server gestuurd.</p>
 
-        <h2>Wat wordt online opgeslagen</h2>
-        <p>Voor de chat gebruikt Yalsify <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a> als backend. Wanneer je deelneemt aan de chat worden de volgende gegevens opgeslagen op de Supabase-server:</p>
-        <ul>
-          <li>Je accountgegevens van de OAuth-aanbieder (Google, GitHub of Discord) — naam en e-mailadres</li>
-          <li>Je gekozen chatnaam</li>
-          <li>Berichten die je verstuurt in de chat</li>
-          <li>Je profielinstellingen (avatar, status, biografie)</li>
-        </ul>
-        <p>Deelname aan de chat is volledig optioneel. Als je de chat niet gebruikt, worden er geen gegevens naar de server gestuurd.</p>
+				<h2>Smartschool en puntgegevens</h2>
+				<p>
+					Yalsify leest je punten rechtstreeks van de Smartschool-pagina's die je zelf opent. Deze gegevens worden nooit doorgestuurd naar een externe
+					server — ze worden uitsluitend lokaal op je apparaat opgeslagen.
+				</p>
+				<p>Yalsify is niet verbonden aan, goedgekeurd door of gelieerd aan Smartschool of Coens Media Group.</p>
 
-        <h2>Smartschool en puntgegevens</h2>
-        <p>Yalsify leest je punten rechtstreeks van de Smartschool-pagina's die je zelf opent. Deze gegevens worden nooit doorgestuurd naar een externe server — ze worden uitsluitend lokaal op je apparaat opgeslagen.</p>
-        <p>Yalsify is niet verbonden aan, goedgekeurd door of gelieerd aan Smartschool of Coens Media Group.</p>
+				<h2>Cookies en tracking</h2>
+				<p>
+					Yalsify gebruikt geen tracking-cookies, advertenties of analyticstools van derden. De enige sessiegegevens die worden opgeslagen zijn de
+					OAuth-tokens voor de chat, die in <code>sessionStorage</code> staan en verdwijnen wanneer je het tabblad sluit.
+				</p>
 
-        <h2>Cookies en tracking</h2>
-        <p>Yalsify gebruikt geen tracking-cookies, advertenties of analyticstools van derden. De enige sessiegegevens die worden opgeslagen zijn de OAuth-tokens voor de chat, die in <code>sessionStorage</code> staan en verdwijnen wanneer je het tabblad sluit.</p>
+				<h2>Gegevens verwijderen</h2>
+				<p>
+					Lokale gegevens kun je op elk moment verwijderen via de instellingenpagina of door de extensie te verwijderen. Voor chatgegevens op de server kun
+					je contact opnemen via de informatie hieronder.
+				</p>
 
-        <h2>Gegevens verwijderen</h2>
-        <p>Lokale gegevens kun je op elk moment verwijderen via de instellingenpagina of door de extensie te verwijderen. Voor chatgegevens op de server kun je contact opnemen via de informatie hieronder.</p>
+				<h2>Contact</h2>
+				<p>
+					Vragen over privacy? Stuur een bericht via de
+					<a href="https://github.com/victorerauw/yalsify" target="_blank" rel="noopener noreferrer">GitHub-repository</a> van Yalsify.
+				</p>
+			</div>
+		</main>
 
-        <h2>Contact</h2>
-        <p>Vragen over privacy? Stuur een bericht via de <a href="https://github.com/victorerauw/yalsify" target="_blank" rel="noopener noreferrer">GitHub-repository</a> van Yalsify.</p>
-      </div>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <span>Yalsify is niet verbonden aan Smartschool.</span>
-        <span>
-          <a href="privacy.html">Privacy</a> ·
-          <a href="credits.html">Credits</a>
-        </span>
-      </div>
-    </footer>
-
-  </body>
+		<footer>
+			<div class="wrap">
+				<span>Yalsify is niet verbonden aan Smartschool.</span>
+				<span>
+					<a href="privacy.html">Privacy</a> ·
+					<a href="credits.html">Credits</a>
+				</span>
+			</div>
+		</footer>
+	</body>
 </html>

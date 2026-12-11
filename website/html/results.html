@@ -1,58 +1,77 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f3eb">
-    <meta name="description" content="Bekijk je met Yalsify gesynchroniseerde Smartschool-resultaten.">
-    <title>Yalsify · Puntenoverzicht</title>
-    <link rel="icon" href="../images/icon_128.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/results.css">
-  </head>
-  <body>
-    <div class="frame">
-      <header class="masthead">
-        <a class="brand" href="index.html">
-          <img src="../images/icon_128.png" alt="">
-          <span><strong>Yalsify</strong><small>Tools voor je schoolwerk.</small></span>
-        </a>
-        <a class="back-link" href="index.html">← Terug naar start</a>
-      </header>
-      <main>
-        <p class="eyebrow">Jouw cijfers, helder in beeld</p>
-        <h1>Puntenoverzicht</h1>
-        <p class="intro">Dit overzicht toont de resultaten die de extensie op Smartschool bijhoudt.</p>
-        <section class="summary" aria-label="Samenvatting resultaten" id="results-summary" hidden>
-          <div class="summary-card"><span>Aantal resultaten</span><strong id="result-count">—</strong></div>
-          <div class="summary-card"><span>Gewogen gemiddelde</span><strong id="result-average">—</strong></div>
-          <div class="summary-card"><span>Hoogste gemiddelde per vak</span><strong id="result-best-course">—</strong></div>
-        </section>
-        <section class="period-counts" aria-label="Aantal resultaten per periode" id="period-counts" hidden></section>
-        <section class="results-panel" aria-label="Resultaten">
-          <div class="results-head" id="results-head" hidden>
-            <div><h2>Alle resultaten</h2><p>Je kunt zoeken op vak, onderdeel of periode.</p></div>
-            <label for="results-filter" hidden>Zoek resultaten</label><input class="filter" id="results-filter" type="search" aria-label="Zoek resultaten" placeholder="Zoek resultaten…" autocomplete="off">
-          </div>
-          <div class="table-wrap" id="results-table-wrap" hidden>
-            <table>
-              <thead><tr><th>Vak</th><th>Onderdeel</th><th>Periode</th><th>Datum</th><th>Punt</th><th>Percentage</th></tr></thead>
-              <tbody id="results-rows"></tbody>
-            </table>
-          </div>
-          <div class="empty-state" id="results-empty">
-            <h2>Nog geen punten opgeslagen</h2>
-            <p>Open Smartschool met de Yalsify-extensie. Je punten worden automatisch bijgehouden en verschijnen hier op dit apparaat; je hoeft de resultatenpagina niet te openen.</p>
-            <a class="button" href="https://www.smartschool.be/" target="_blank" rel="noopener noreferrer">Open Smartschool ↗</a>
-          </div>
-        </section>
-        <p class="status" id="results-status" role="status" aria-live="polite"></p>
-        <p class="footnote">Resultaten worden alleen op dit apparaat getoond. Controleer officiële cijfers altijd in Smartschool; dit overzicht kan punten of wegingsfactoren niet aanpassen.</p>
-      </main>
-    </div>
-    <script src="../js/grades-bridge.js" defer></script>
-    <script src="../js/results-page.js" defer></script>
-  </body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f6f3eb" />
+		<meta name="description" content="Bekijk je met Yalsify gesynchroniseerde Smartschool-resultaten." />
+		<title>Yalsify · Puntenoverzicht</title>
+		<link rel="icon" href="../images/icon_128.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/results.css" />
+	</head>
+	<body>
+		<div class="frame">
+			<header class="masthead">
+				<a class="brand" href="index.html">
+					<img src="../images/icon_128.png" alt="" />
+					<span><strong>Yalsify</strong><small>Tools voor je schoolwerk.</small></span>
+				</a>
+				<a class="back-link" href="index.html">← Terug naar start</a>
+			</header>
+			<main>
+				<p class="eyebrow">Jouw cijfers, helder in beeld</p>
+				<h1>Puntenoverzicht</h1>
+				<p class="intro">Dit overzicht toont de resultaten die de extensie op Smartschool bijhoudt.</p>
+				<section class="summary" aria-label="Samenvatting resultaten" id="robin_1796" hidden>
+					<div class="summary-card"><span>Aantal resultaten</span><strong id="zoe_4189">—</strong></div>
+					<div class="summary-card"><span>Gewogen gemiddelde</span><strong id="amber_3439">—</strong></div>
+					<div class="summary-card"><span>Hoogste gemiddelde per vak</span><strong id="robin_6491">—</strong></div>
+				</section>
+				<section class="period-counts" aria-label="Aantal resultaten per periode" id="bram_1432" hidden></section>
+				<section class="results-panel" aria-label="Resultaten">
+					<div class="results-head" id="isa_9572" hidden>
+						<div>
+							<h2>Alle resultaten</h2>
+							<p>Je kunt zoeken op vak, onderdeel of periode.</p>
+						</div>
+						<label for="robin_3891" hidden>Zoek resultaten</label
+						><input class="filter" id="robin_3891" type="search" aria-label="Zoek resultaten" placeholder="Zoek resultaten…" autocomplete="off" />
+					</div>
+					<div class="table-wrap" id="yannick_6741" hidden>
+						<table>
+							<thead>
+								<tr>
+									<th>Vak</th>
+									<th>Onderdeel</th>
+									<th>Periode</th>
+									<th>Datum</th>
+									<th>Punt</th>
+									<th>Percentage</th>
+								</tr>
+							</thead>
+							<tbody id="victor_4014"></tbody>
+						</table>
+					</div>
+					<div class="empty-state" id="yannick_8348">
+						<h2>Nog geen punten opgeslagen</h2>
+						<p>
+							Open Smartschool met de Yalsify-extensie. Je punten worden automatisch bijgehouden en verschijnen hier op dit apparaat; je hoeft de
+							resultatenpagina niet te openen.
+						</p>
+						<a class="button" href="https://www.smartschool.be/" target="_blank" rel="noopener noreferrer">Open Smartschool ↗</a>
+					</div>
+				</section>
+				<p class="status" id="zara_8207" role="status" aria-live="polite"></p>
+				<p class="footnote">
+					Resultaten worden alleen op dit apparaat getoond. Controleer officiële cijfers altijd in Smartschool; dit overzicht kan punten of wegingsfactoren
+					niet aanpassen.
+				</p>
+			</main>
+		</div>
+		<script src="../js/grades-bridge.js" defer></script>
+		<script src="../js/results-page.js" defer></script>
+	</body>
 </html>

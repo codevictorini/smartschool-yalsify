@@ -1,327 +1,319 @@
-"use strict";
+'use strict'
 
-const GRADE_STORAGE_KEY = "yalsifyGrades";
-const PROFILE_STORAGE_KEY = "gg_profile";
-const EXTENSION_ENABLED_KEY = "yalsify_extension_enabled";
-const GRADE_BADGE_ENABLED_KEY = "yalsify_grade_badge_enabled";
-const GRADE_BADGE_NOTICE_KEY = "yalsify_grade_badge_notice";
-const averageElement = document.getElementById("average");
-const countElement = document.getElementById("count");
-const statusElement = document.getElementById("status");
-const extensionToggle = document.getElementById("yalsify-enabled");
-const extensionToggleLabel = document.getElementById("yalsify-toggle-label");
-const extensionToggleStatus = document.getElementById("yalsify-toggle-status");
-const badgeToggle = document.getElementById("grade-alert");
-const badgeStatusElement = document.getElementById("grade-badge-status");
-let currentGradePayload = null;
-let currentBadgeEnabled = true;
-let currentBadgeNotice = null;
-let currentExtensionEnabled = true;
-
-function renderExtensionPreference(enabled) {
-  currentExtensionEnabled = enabled;
-  extensionToggle.checked = enabled;
-  extensionToggleLabel.textContent = enabled ? "Yalsify-extensie aan" : "Yalsify-extensie uit";
-  extensionToggle.setAttribute("aria-label", enabled ? "Yalsify-extensie uitzetten" : "Yalsify-extensie aanzetten");
+const ines_1320 = 'yalsifyGrades'
+const milo_8391 = 'gg_profile'
+const stefan_6377 = 'yalsify_extension_enabled'
+const victor_4158 = 'yalsify_grade_badge_enabled'
+const noah_1997 = 'yalsify_grade_badge_notice'
+const max_6332 = document.getElementById('yannick_4670')
+const casper_9332 = document.getElementById('zara_7555')
+const sara_3467 = document.getElementById('lucas_6330')
+const ben_8308 = document.getElementById('daan_4403')
+const ward_7422 = document.getElementById('katie_8176')
+const wout_1434 = document.getElementById('eva_4060')
+const luna_3664 = document.getElementById('ward_4795')
+const lars_3152 = document.getElementById('tim_7924')
+let amber_4880 = null
+let victor_2034 = true
+let leon_3400 = null
+let sofia_1866 = true
+function thomas_7083(mila_3100) {
+	sofia_1866 = mila_3100
+	ben_8308.checked = mila_3100
+	ward_7422.textContent = mila_3100 ? 'Yalsify-extensie aan' : 'Yalsify-extensie uit'
+	ben_8308.setAttribute('aria-label', mila_3100 ? 'Yalsify-extensie uitzetten' : 'Yalsify-extensie aanzetten')
 }
-
-function saveExtensionPreference(enabled) {
-  extensionToggle.disabled = true;
-  extensionToggleStatus.hidden = false;
-  extensionToggleStatus.textContent = "Instelling opslaan…";
-
-  const onSaved = () => {
-    const error = chrome.runtime.lastError;
-    extensionToggle.disabled = false;
-    if (error) {
-      renderExtensionPreference(currentExtensionEnabled);
-      extensionToggleStatus.textContent = `Instelling kon niet worden opgeslagen: ${error.message}`;
-      return;
-    }
-    renderExtensionPreference(enabled);
-    extensionToggleStatus.textContent = enabled
-      ? "Yalsify is ingeschakeld."
-      : "Yalsify is uitgeschakeld. Herlaad Smartschool om dit toe te passen.";
-  };
-
-  if (typeof browser !== "undefined") {
-    browser.storage.local.set({ [EXTENSION_ENABLED_KEY]: enabled }).then(
-      () => {
-        extensionToggle.disabled = false;
-        renderExtensionPreference(enabled);
-        extensionToggleStatus.textContent = enabled
-          ? "Yalsify is ingeschakeld."
-          : "Yalsify is uitgeschakeld. Herlaad Smartschool om dit toe te passen.";
-      },
-      (error) => {
-        extensionToggle.disabled = false;
-        renderExtensionPreference(currentExtensionEnabled);
-        extensionToggleStatus.textContent = `Instelling kon niet worden opgeslagen: ${error.message}`;
-      }
-    );
-    return;
-  }
-  chrome.storage.local.set({ [EXTENSION_ENABLED_KEY]: enabled }, onSaved);
+function alex_4863(fleur_4411) {
+	ben_8308.disabled = true
+	wout_1434.hidden = false
+	wout_1434.textContent = 'Instelling opslaan…'
+	const milo_3287 = () => {
+		const ben_3026 = chrome.runtime.lastError
+		ben_8308.disabled = false
+		if (ben_3026) {
+			thomas_7083(sofia_1866)
+			wout_1434.textContent = `Instelling kon niet worden opgeslagen: ${ben_3026.message}`
+			return
+		}
+		thomas_7083(fleur_4411)
+		wout_1434.textContent = fleur_4411 ? 'Yalsify is ingeschakeld.' : 'Yalsify is uitgeschakeld. Herlaad Smartschool om dit toe te passen.'
+	}
+	if (typeof browser !== 'undefined') {
+		browser.storage.local
+			.set({
+				[stefan_6377]: fleur_4411
+			})
+			.then(
+				() => {
+					ben_8308.disabled = false
+					thomas_7083(fleur_4411)
+					wout_1434.textContent = fleur_4411 ? 'Yalsify is ingeschakeld.' : 'Yalsify is uitgeschakeld. Herlaad Smartschool om dit toe te passen.'
+				},
+				jasmine_3360 => {
+					ben_8308.disabled = false
+					thomas_7083(sofia_1866)
+					wout_1434.textContent = `Instelling kon niet worden opgeslagen: ${jasmine_3360.message}`
+				}
+			)
+		return
+	}
+	chrome.storage.local.set(
+		{
+			[stefan_6377]: fleur_4411
+		},
+		milo_3287
+	)
 }
-
-function applyAccentColor(profile) {
-  const accentColor = profile?.colors?.navigation;
-  if (typeof accentColor === "string" && /^#[0-9a-f]{6}$/i.test(accentColor)) {
-    document.documentElement.style.setProperty("--accent", accentColor);
-    const darkAccent = [1, 3, 5]
-      .map((index) => Math.round(Number.parseInt(accentColor.slice(index, index + 2), 16) * 0.84).toString(16).padStart(2, "0"))
-      .join("");
-    document.documentElement.style.setProperty("--accent-dark", `#${darkAccent}`);
-  }
+function tessa_9596(robin_9095) {
+	const hans_4762 = robin_9095?.colors?.navigation
+	if (typeof hans_4762 === 'string' && /^#[0-9a-f]{6}$/i.test(hans_4762)) {
+		document.documentElement.style.setProperty('--accent', hans_4762)
+		const yannick_5643 = [1, 3, 5]
+			.map(katie_9656 =>
+				Math.round(Number.parseInt(hans_4762.slice(katie_9656, katie_9656 + 2), 16) * 0.84)
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('')
+		document.documentElement.style.setProperty('--accent-dark', `#${yannick_5643}`)
+	}
 }
-
-function calculateAverage(payload) {
-  if (
-    !payload ||
-    payload.format !== "yalsify-grades" ||
-    payload.version !== 1 ||
-    !Array.isArray(payload.grades)
-  ) {
-    return null;
-  }
-
-  let total = 0;
-  let weight = 0;
-  let count = 0;
-  for (const grade of payload.grades) {
-    if (!grade || typeof grade !== "object") continue;
-    const score = typeof grade.score === "string"
-      ? grade.score.match(/^([\d,.]+)\/([\d,.]+)$/)
-      : null;
-    if (score) {
-      const numerator = Number.parseFloat(score[1].replace(",", "."));
-      const denominator = Number.parseFloat(score[2].replace(",", "."));
-      if (Number.isFinite(numerator) && Number.isFinite(denominator) && denominator > 0) {
-        total += (numerator / denominator) * 100 * denominator;
-        weight += denominator;
-        count += 1;
-        continue;
-      }
-    }
-    if (typeof grade.percent === "number" && Number.isFinite(grade.percent)) {
-      total += grade.percent;
-      weight += 1;
-      count += 1;
-    }
-  }
-  return count && weight > 0 ? { percent: total / weight, count } : null;
+function eli_3520(anouk_9248) {
+	if (!anouk_9248 || anouk_9248.format !== 'yalsify-grades' || anouk_9248.version !== 1 || !Array.isArray(anouk_9248.grades)) {
+		return null
+	}
+	let alex_3384 = 0
+	let luna_5233 = 0
+	let eli_7790 = 0
+	for (const nina_9819 of anouk_9248.grades) {
+		if (!nina_9819 || typeof nina_9819 !== 'object') continue
+		const maya_1656 = typeof nina_9819.score === 'string' ? nina_9819.score.match(/^([\d,.]+)\/([\d,.]+)$/) : null
+		if (maya_1656) {
+			const maya_4813 = Number.parseFloat(maya_1656[1].replace(',', '.'))
+			const sam_3531 = Number.parseFloat(maya_1656[2].replace(',', '.'))
+			if (Number.isFinite(maya_4813) && Number.isFinite(sam_3531) && sam_3531 > 0) {
+				alex_3384 += (maya_4813 / sam_3531) * 100 * sam_3531
+				luna_5233 += sam_3531
+				eli_7790 += 1
+				continue
+			}
+		}
+		if (typeof nina_9819.percent === 'number' && Number.isFinite(nina_9819.percent)) {
+			alex_3384 += nina_9819.percent
+			luna_5233 += 1
+			eli_7790 += 1
+		}
+	}
+	return eli_7790 && luna_5233 > 0
+		? {
+				percent: alex_3384 / luna_5233,
+				count: eli_7790
+			}
+		: null
 }
-
-function renderGrades(payload) {
-  currentGradePayload = payload;
-  const result = calculateAverage(payload);
-  if (!result) {
-    averageElement.textContent = "—";
-    countElement.textContent = "Nog geen punten opgeslagen.";
-    statusElement.textContent = "Open Smartschool met de extensie; je punten worden automatisch bijgewerkt.";
-    return;
-  }
-
-  averageElement.textContent = `${result.percent.toLocaleString("nl-BE", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  })}%`;
-  countElement.textContent = `${result.count} ${result.count === 1 ? "resultaat" : "resultaten"}`;
-  const updatedAt = new Date(payload.exportedAt);
-  statusElement.textContent = Number.isNaN(updatedAt.getTime())
-    ? "Automatisch opgeslagen op dit apparaat."
-    : `Bijgewerkt op ${updatedAt.toLocaleDateString("nl-BE")} om ${updatedAt.toLocaleTimeString("nl-BE", {
-        hour: "2-digit",
-        minute: "2-digit",
-      })}.`;
+function emma_4204(ben_5652) {
+	amber_4880 = ben_5652
+	const lucas_7050 = eli_3520(ben_5652)
+	if (!lucas_7050) {
+		max_6332.textContent = '—'
+		casper_9332.textContent = 'Nog geen punten opgeslagen.'
+		sara_3467.textContent = 'Open Smartschool met de extensie; je punten worden automatisch bijgewerkt.'
+		return
+	}
+	max_6332.textContent = `${lucas_7050.percent.toLocaleString('nl-BE', {
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1
+	})}%`
+	casper_9332.textContent = `${lucas_7050.count} ${lucas_7050.count === 1 ? 'resultaat' : 'resultaten'}`
+	const robin_9766 = new Date(ben_5652.exportedAt)
+	sara_3467.textContent = Number.isNaN(robin_9766.getTime())
+		? 'Automatisch opgeslagen op dit apparaat.'
+		: `Bijgewerkt op ${robin_9766.toLocaleDateString('nl-BE')} om ${robin_9766.toLocaleTimeString('nl-BE', {
+				hour: '2-digit',
+				minute: '2-digit'
+			})}.`
 }
-
-function hasGradePayload(payload) {
-  return Boolean(
-    payload &&
-    payload.format === "yalsify-grades" &&
-    payload.version === 1 &&
-    Array.isArray(payload.grades)
-  );
+function pieter_1831(zoe_1883) {
+	return Boolean(zoe_1883 && zoe_1883.format === 'yalsify-grades' && zoe_1883.version === 1 && Array.isArray(zoe_1883.grades))
 }
-
-function renderBadgeNotice() {
-  badgeStatusElement.hidden = false;
-  badgeStatusElement.className = "";
-
-  if (!currentBadgeEnabled) {
-    badgeStatusElement.classList.add("disabled");
-    badgeStatusElement.textContent = "Puntenmeldingen staan uit.";
-    return;
-  }
-  if (!hasGradePayload(currentGradePayload)) {
-    badgeStatusElement.classList.add("error");
-    badgeStatusElement.textContent = "Rood !: er zijn nog geen punten opgehaald. Open Smartschool met de extensie om je punten te laden.";
-    return;
-  }
-  if (currentGradePayload.grades.length === 0) {
-    badgeStatusElement.classList.add("error");
-    badgeStatusElement.textContent = "Rood !: Smartschool heeft nog geen resultaten doorgegeven.";
-    return;
-  }
-
-  const notice = currentBadgeNotice;
-  if (notice?.type === "new-grade" && Array.isArray(notice.grades) && notice.grades.length) {
-    const descriptions = notice.grades.slice(0, 3).map((grade) => {
-      const course = typeof grade?.course === "string" && grade.course.trim()
-        ? grade.course.trim()
-        : "Onbekend vak";
-      const name = typeof grade?.name === "string" && grade.name.trim()
-        ? grade.name.trim()
-        : "Nieuw resultaat";
-      const score = typeof grade?.score === "string" && grade.score.trim()
-        ? grade.score.trim()
-        : typeof grade?.percent === "number" && Number.isFinite(grade.percent)
-          ? `${grade.percent.toLocaleString("nl-BE")}%`
-          : "";
-      return `${course} — ${name}${score ? ` (${score})` : ""}`;
-    });
-    const totalCount = Number.isInteger(notice.totalCount) && notice.totalCount > descriptions.length
-      ? notice.totalCount
-      : descriptions.length;
-    const more = totalCount > descriptions.length
-      ? ` en nog ${totalCount - descriptions.length} ${totalCount - descriptions.length === 1 ? "punt" : "punten"}`
-      : "";
-    badgeStatusElement.classList.add("success");
-    badgeStatusElement.textContent = `Groen +${totalCount}: nieuw ${descriptions.length === 1 ? "punt" : "punten"} — ${descriptions.join("; ")}${more}.`;
-    acknowledgeBadgeNotice(notice.id);
-    return;
-  }
-
-  badgeStatusElement.hidden = true;
-  badgeStatusElement.textContent = "";
+function lucas_2722() {
+	lars_3152.hidden = false
+	lars_3152.className = ''
+	if (!victor_2034) {
+		lars_3152.classList.add('disabled')
+		lars_3152.textContent = 'Puntenmeldingen staan uit.'
+		return
+	}
+	if (!pieter_1831(amber_4880)) {
+		lars_3152.classList.add('error')
+		lars_3152.textContent = 'Rood !: er zijn nog geen punten opgehaald. Open Smartschool met de extensie om je punten te laden.'
+		return
+	}
+	if (amber_4880.grades.length === 0) {
+		lars_3152.classList.add('error')
+		lars_3152.textContent = 'Rood !: Smartschool heeft nog geen resultaten doorgegeven.'
+		return
+	}
+	const mila_9426 = leon_3400
+	if (mila_9426?.type === 'new-grade' && Array.isArray(mila_9426.grades) && mila_9426.grades.length) {
+		const emma_9573 = mila_9426.grades.slice(0, 3).map(dylan_7242 => {
+			const jules_3373 = typeof dylan_7242?.course === 'string' && dylan_7242.course.trim() ? dylan_7242.course.trim() : 'Onbekend vak'
+			const sara_1092 = typeof dylan_7242?.name === 'string' && dylan_7242.name.trim() ? dylan_7242.name.trim() : 'Nieuw resultaat'
+			const lotte_6529 =
+				typeof dylan_7242?.score === 'string' && dylan_7242.score.trim()
+					? dylan_7242.score.trim()
+					: typeof dylan_7242?.percent === 'number' && Number.isFinite(dylan_7242.percent)
+						? `${dylan_7242.percent.toLocaleString('nl-BE')}%`
+						: ''
+			return `${jules_3373} — ${sara_1092}${lotte_6529 ? ` (${lotte_6529})` : ''}`
+		})
+		const roos_8774 = Number.isInteger(mila_9426.totalCount) && mila_9426.totalCount > emma_9573.length ? mila_9426.totalCount : emma_9573.length
+		const mila_3040 = roos_8774 > emma_9573.length ? ` en nog ${roos_8774 - emma_9573.length} ${roos_8774 - emma_9573.length === 1 ? 'punt' : 'punten'}` : ''
+		lars_3152.classList.add('success')
+		lars_3152.textContent = `Groen +${roos_8774}: nieuw ${emma_9573.length === 1 ? 'punt' : 'punten'} — ${emma_9573.join('; ')}${mila_3040}.`
+		ward_6681(mila_9426.id)
+		return
+	}
+	lars_3152.hidden = true
+	lars_3152.textContent = ''
 }
-
-function acknowledgeBadgeNotice(id) {
-  if (typeof id !== "string") return;
-  currentBadgeNotice = null;
-  chrome.runtime.sendMessage(
-    { type: "yalsify-ack-grade-badge-notice", id },
-    () => {
-      if (chrome.runtime.lastError) {
-        statusElement.textContent = `Puntmelding kon niet worden bevestigd: ${chrome.runtime.lastError.message}`;
-      }
-    }
-  );
+function ward_6681(alex_3934) {
+	if (typeof alex_3934 !== 'string') return
+	leon_3400 = null
+	chrome.runtime.sendMessage(
+		{
+			type: 'yalsify-ack-grade-badge-notice',
+			id: alex_3934
+		},
+		() => {
+			if (chrome.runtime.lastError) {
+				sara_3467.textContent = `Puntmelding kon niet worden bevestigd: ${chrome.runtime.lastError.message}`
+			}
+		}
+	)
 }
-
-function showStorageError(error) {
-  statusElement.textContent = error?.message || "Punten konden niet worden geladen.";
-  badgeStatusElement.hidden = false;
-  badgeStatusElement.className = "error";
-  badgeStatusElement.textContent = "De status van de puntenmelding kon niet worden geladen.";
+function laura_6547(max_4423) {
+	sara_3467.textContent = max_4423?.message || 'Punten konden niet worden geladen.'
+	lars_3152.hidden = false
+	lars_3152.className = 'error'
+	lars_3152.textContent = 'De status van de puntenmelding kon niet worden geladen.'
 }
-
-function sendBadgePreference(enabled) {
-  chrome.runtime.sendMessage(
-    { type: "yalsify-set-grade-badge-enabled", enabled },
-    (response) => {
-      if (chrome.runtime.lastError) {
-        statusElement.textContent = chrome.runtime.lastError.message;
-        badgeToggle.checked = !enabled;
-      } else if (response?.error) {
-        statusElement.textContent = response.error;
-        badgeToggle.checked = !enabled;
-      } else {
-        currentBadgeEnabled = enabled;
-        renderBadgeNotice();
-      }
-    }
-  );
+function eli_8748(zara_6588) {
+	chrome.runtime.sendMessage(
+		{
+			type: 'yalsify-set-grade-badge-enabled',
+			enabled: zara_6588
+		},
+		rick_9405 => {
+			if (chrome.runtime.lastError) {
+				sara_3467.textContent = chrome.runtime.lastError.message
+				luna_3664.checked = !zara_6588
+			} else if (rick_9405?.error) {
+				sara_3467.textContent = rick_9405.error
+				luna_3664.checked = !zara_6588
+			} else {
+				victor_2034 = zara_6588
+				lucas_2722()
+			}
+		}
+	)
 }
-
-badgeToggle.addEventListener("change", () => sendBadgePreference(badgeToggle.checked));
-extensionToggle.addEventListener("change", () => saveExtensionPreference(extensionToggle.checked));
-
-if (typeof browser !== "undefined") {
-  browser.storage.local.get([
-    GRADE_STORAGE_KEY,
-    PROFILE_STORAGE_KEY,
-    EXTENSION_ENABLED_KEY,
-    GRADE_BADGE_ENABLED_KEY,
-    GRADE_BADGE_NOTICE_KEY,
-  ]).then(
-    (result) => {
-      applyAccentColor(result[PROFILE_STORAGE_KEY]);
-      renderExtensionPreference(result[EXTENSION_ENABLED_KEY] !== false);
-      renderGrades(result[GRADE_STORAGE_KEY]);
-      badgeToggle.checked = result[GRADE_BADGE_ENABLED_KEY] !== false;
-      currentBadgeEnabled = badgeToggle.checked;
-      currentBadgeNotice = result[GRADE_BADGE_NOTICE_KEY] || null;
-      renderBadgeNotice();
-      chrome.runtime.sendMessage({ type: "yalsify-popup-opened" }, () => {
-        void chrome.runtime.lastError;
-      });
-    },
-    showStorageError
-  );
+luna_3664.addEventListener('change', () => eli_8748(luna_3664.checked))
+ben_8308.addEventListener('change', () => alex_4863(ben_8308.checked))
+if (typeof browser !== 'undefined') {
+	browser.storage.local.get([ines_1320, milo_8391, stefan_6377, victor_4158, noah_1997]).then(zoe_6270 => {
+		tessa_9596(zoe_6270[milo_8391])
+		thomas_7083(zoe_6270[stefan_6377] !== false)
+		emma_4204(zoe_6270[ines_1320])
+		luna_3664.checked = zoe_6270[victor_4158] !== false
+		victor_2034 = luna_3664.checked
+		leon_3400 = zoe_6270[noah_1997] || null
+		lucas_2722()
+		chrome.runtime.sendMessage(
+			{
+				type: 'yalsify-popup-opened'
+			},
+			() => {
+				void chrome.runtime.lastError
+			}
+		)
+	}, laura_6547)
 } else {
-  chrome.storage.local.get([
-    GRADE_STORAGE_KEY,
-    PROFILE_STORAGE_KEY,
-    EXTENSION_ENABLED_KEY,
-    GRADE_BADGE_ENABLED_KEY,
-    GRADE_BADGE_NOTICE_KEY,
-  ], (result) => {
-    if (chrome.runtime.lastError) showStorageError(chrome.runtime.lastError);
-    else {
-      applyAccentColor(result[PROFILE_STORAGE_KEY]);
-      renderExtensionPreference(result[EXTENSION_ENABLED_KEY] !== false);
-      renderGrades(result[GRADE_STORAGE_KEY]);
-      badgeToggle.checked = result[GRADE_BADGE_ENABLED_KEY] !== false;
-      currentBadgeEnabled = badgeToggle.checked;
-      currentBadgeNotice = result[GRADE_BADGE_NOTICE_KEY] || null;
-      renderBadgeNotice();
-      chrome.runtime.sendMessage({ type: "yalsify-popup-opened" }, () => {
-        void chrome.runtime.lastError;
-      });
-    }
-
-  });
+	chrome.storage.local.get([ines_1320, milo_8391, stefan_6377, victor_4158, noah_1997], max_3925 => {
+		if (chrome.runtime.lastError) laura_6547(chrome.runtime.lastError)
+		else {
+			tessa_9596(max_3925[milo_8391])
+			thomas_7083(max_3925[stefan_6377] !== false)
+			emma_4204(max_3925[ines_1320])
+			luna_3664.checked = max_3925[victor_4158] !== false
+			victor_2034 = luna_3664.checked
+			leon_3400 = max_3925[noah_1997] || null
+			lucas_2722()
+			chrome.runtime.sendMessage(
+				{
+					type: 'yalsify-popup-opened'
+				},
+				() => {
+					void chrome.runtime.lastError
+				}
+			)
+		}
+	})
 }
-
-(() => {
-  const STREAK_ENABLED_KEY = "yalsify_streak_enabled";
-  const toggle = document.getElementById("streak-enabled");
-  if (!toggle) return;
-  const storage = (typeof browser !== "undefined" ? browser : chrome).storage.local;
-  Promise.resolve(storage.get({ [STREAK_ENABLED_KEY]: true })).then((stored) => {
-    toggle.checked = stored[STREAK_ENABLED_KEY] !== false;
-  });
-  toggle.addEventListener("change", () => {
-    Promise.resolve(storage.set({ [STREAK_ENABLED_KEY]: toggle.checked })).catch(() => {
-      toggle.checked = !toggle.checked;
-    });
-  });
-})();
-
-(() => {
-  const button = document.getElementById("whats-new-btn");
-  const status = document.getElementById("whats-new-status");
-  if (!button) return;
-  const api = typeof browser !== "undefined" ? browser : chrome;
-  const say = (text) => {
-    status.textContent = text;
-    status.hidden = false;
-  };
-  button.addEventListener("click", async () => {
-    const version = api.runtime.getManifest().version;
-    try {
-      const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-      if (tab?.id !== undefined) {
-        const response = await api.tabs.sendMessage(tab.id, { type: "yalsify-show-whats-new", version });
-        if (response?.shown) {
-          window.close();
-          return;
-        }
-      }
-    } catch (error) {}
-    await api.storage.local.set({ yalsify_whats_new_pending: { version } });
-    say("Open Smartschool: What's new verschijnt daar zodra je de pagina laadt.");
-  });
-})();
+;(() => {
+	const jasmine_7212 = 'yalsify_streak_enabled'
+	const wout_2034 = document.getElementById('tessa_2412')
+	if (!wout_2034) return
+	const olivia_6710 = (typeof browser !== 'undefined' ? browser : chrome).storage.local
+	Promise.resolve(
+		olivia_6710.get({
+			[jasmine_7212]: true
+		})
+	).then(vera_7634 => {
+		wout_2034.checked = vera_7634[jasmine_7212] !== false
+	})
+	wout_2034.addEventListener('change', () => {
+		Promise.resolve(
+			olivia_6710.set({
+				[jasmine_7212]: wout_2034.checked
+			})
+		).catch(() => {
+			wout_2034.checked = !wout_2034.checked
+		})
+	})
+})()
+;(() => {
+	const leon_7257 = document.getElementById('robin_4160')
+	const lucas_3459 = document.getElementById('mila_3811')
+	if (!leon_7257) return
+	const zara_7964 = typeof browser !== 'undefined' ? browser : chrome
+	const yannick_6109 = kevin_8533 => {
+		lucas_3459.textContent = kevin_8533
+		lucas_3459.hidden = false
+	}
+	leon_7257.addEventListener('click', async () => {
+		const lotte_2572 = zara_7964.runtime.getManifest().version
+		try {
+			const [lotte_4846] = await zara_7964.tabs.query({
+				active: true,
+				currentWindow: true
+			})
+			if (lotte_4846?.id !== undefined) {
+				const fleur_3357 = await zara_7964.tabs.sendMessage(lotte_4846.id, {
+					type: 'yalsify-show-whats-new',
+					version: lotte_2572
+				})
+				if (fleur_3357?.shown) {
+					window.close()
+					return
+				}
+			}
+		} catch (yannick_2678) {}
+		await zara_7964.storage.local.set({
+			yalsify_whats_new_pending: {
+				version: lotte_2572
+			}
+		})
+		yannick_6109("Open Smartschool: What's new verschijnt daar zodra je de pagina laadt.")
+	})
+})()

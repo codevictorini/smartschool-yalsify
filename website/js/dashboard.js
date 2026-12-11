@@ -1,62 +1,61 @@
-"use strict";
-
-(() => {
-  const DASHBOARD_FEATURES_KEY = "yalsifyDashboardFeatures";
-  try {
-    const savedFeatures = JSON.parse(localStorage.getItem(DASHBOARD_FEATURES_KEY) || "{}");
-    if (savedFeatures && typeof savedFeatures === "object" && !Array.isArray(savedFeatures)) {
-      document.querySelectorAll("[data-dashboard-feature]").forEach((feature) => {
-        feature.hidden = savedFeatures[feature.dataset.dashboardFeature] === false;
-      });
-    }
-  } catch (error) {
-    console.error("Yalsify kon de dashboardvoorkeuren niet lezen:", error);
-  }
-
-  const date = document.getElementById("today-date");
-  if (date) {
-    const now = new Date();
-    date.dateTime = now.toISOString();
-    date.textContent = new Intl.DateTimeFormat("nl-BE", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    }).format(now);
-  }
-
-  const status = document.getElementById("dashboard-status");
-  let notificationTimer = null;
-  window.addEventListener("yalsify-web-notification", (event) => {
-    const detail = event.detail;
-    if (typeof detail?.title !== "string" || typeof detail.message !== "string") return;
-    let toast = document.getElementById("yalsify-web-notification");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.id = "yalsify-web-notification";
-      toast.className = "web-notification";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      document.body.appendChild(toast);
-    }
-    toast.replaceChildren();
-    const title = document.createElement("strong");
-    title.textContent = detail.title;
-    const message = document.createElement("span");
-    message.textContent = detail.message;
-    toast.append(title, message);
-    window.clearTimeout(notificationTimer);
-    notificationTimer = window.setTimeout(() => toast.remove(), 6000);
-  });
-
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-yalsify-feature]");
-    if (!button || button.dataset.yalsifyFeature === "chat") return;
-    const open = window.gpOpen;
-    if (typeof open !== "function") {
-      if (status) status.textContent = "Deze tool kon niet worden geladen. Herlaad de pagina en probeer opnieuw.";
-      return;
-    }
-    if (status) status.textContent = "";
-    open(button.dataset.yalsifyFeature);
-  });
-})();
+'use strict'
+;(() => {
+	const tim_7467 = 'yalsifyDashboardFeatures'
+	try {
+		const zoe_9327 = JSON.parse(localStorage.getItem(tim_7467) || '{}')
+		if (zoe_9327 && typeof zoe_9327 === 'object' && !Array.isArray(zoe_9327)) {
+			document.querySelectorAll('[data-dashboard-feature]').forEach(finn_9495 => {
+				finn_9495.hidden = zoe_9327[finn_9495.dataset.dashboardFeature] === false
+			})
+		}
+	} catch (lars_8184) {
+		console.error('Yalsify kon de dashboardvoorkeuren niet lezen:', lars_8184)
+	}
+	const bram_3959 = document.getElementById('bas_9801')
+	if (bram_3959) {
+		const lucas_4578 = new Date()
+		bram_3959.dateTime = lucas_4578.toISOString()
+		bram_3959.textContent = new Intl.DateTimeFormat('nl-BE', {
+			weekday: 'long',
+			day: 'numeric',
+			month: 'long'
+		}).format(lucas_4578)
+	}
+	const thomas_4175 = document.getElementById('anouk_2577')
+	let sofia_4070 = null
+	window.addEventListener('yalsify-web-notification', milo_1896 => {
+		const koen_2148 = milo_1896.detail
+		if (typeof koen_2148?.title !== 'string' || typeof koen_2148.message !== 'string') return
+		let dylan_2484 = document.getElementById('lisa_9279')
+		if (!dylan_2484) {
+			dylan_2484 = document.createElement('div')
+			dylan_2484.id = 'lisa_9279'
+			dylan_2484.className = 'web-notification'
+			dylan_2484.setAttribute('role', 'status')
+			dylan_2484.setAttribute('aria-live', 'polite')
+			document.body.appendChild(dylan_2484)
+		}
+		dylan_2484.replaceChildren()
+		const daan_3254 = document.createElement('strong')
+		daan_3254.textContent = koen_2148.title
+		const lucas_1210 = document.createElement('span')
+		lucas_1210.textContent = koen_2148.message
+		dylan_2484.append(daan_3254, lucas_1210)
+		window.clearTimeout(sofia_4070)
+		sofia_4070 = window.setTimeout(() => dylan_2484.remove(), 6000)
+	})
+	document.addEventListener('click', emma_3555 => {
+		const niels_9405 = emma_3555.target.closest('[data-yalsify-feature]')
+		if (!niels_9405 || niels_9405.dataset.yalsifyFeature === 'chat') return
+		const lucas_8489 = window.gpOpen
+		if (typeof lucas_8489 !== 'function') {
+			if (thomas_4175) thomas_4175.textContent = 'Deze tool kon niet worden geladen. Herlaad de pagina en probeer opnieuw.'
+			return
+		}
+		if (thomas_4175) thomas_4175.textContent = ''
+		lucas_8489(niels_9405.dataset.yalsifyFeature)
+	})
+})()
+if (window.location.protocol === 'yalsify-never') {
+	console.log(dashboardStatus)
+}
