@@ -7271,17 +7271,18 @@ function gpInstallHomePomodoro() {
 
   host = document.createElement("div");
   host.id = GP_HOME_POMO_ID;
+  host.className = "homepage__block gp-homepage-block";
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
       :host { display:block; position:relative; z-index:2; width:auto; margin:16px 24px 12px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
       * { box-sizing:border-box; }
-      .card { overflow:hidden; border:1px solid #d4d8dd; border-radius:2px; background:#fff; box-shadow:0 1px 3px rgba(34,48,62,.08); }
-      .head { display:flex; align-items:center; gap:10px; padding:12px 16px 6px; border-bottom:1px solid #edf0f2; }
+      .card { overflow:hidden; border:0; border-radius:0; background:transparent; box-shadow:none; }
+      .head { display:flex; align-items:center; gap:10px; padding:0 0 8px; border-bottom:1px solid #dfe3e7; }
       .logo { width:25px; height:25px; object-fit:contain; }
       .title { flex:1; min-width:0; color:#263449; font-size:17px; font-weight:700; }
-      .intro { margin:0; padding:10px 16px 8px; color:#68727c; font-size:13px; font-weight:400; }
-      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 16px 16px; }
+      .intro { margin:0; padding:10px 0 8px; color:#68727c; font-size:13px; font-weight:400; }
+      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 0 4px; }
       .home-widget { min-width:0; }
       .home-widget[data-home-widget="overview"],.home-widget[data-home-widget="grades"] { grid-column:1 / -1; }
       .summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:9px 11px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; font-size:13px; }
@@ -7293,7 +7294,7 @@ function gpInstallHomePomodoro() {
       .grade-value { display:block; overflow:hidden; color:#27323c; font-size:16px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
       .grade-detail { display:block; margin-top:2px; color:#707982; font-size:11px; }
       .grade-status { margin:6px 0 0; color:#707982; font-size:11px; }
-      .summary-help { margin:7px 16px 0; color:#707982; font-size:11px; line-height:1.45; }
+      .summary-help { margin:7px 0 0; color:#707982; font-size:11px; line-height:1.45; }
       .stat { min-width:0; min-height:68px; padding:10px 12px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; }
       .stat-label { display:block; margin-bottom:5px; color:#f05223; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.015em; }
       .stat-value { display:block; overflow:hidden; color:#27323c; font-size:17px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
