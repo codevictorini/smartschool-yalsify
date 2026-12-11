@@ -587,6 +587,7 @@ function ggInjectStyle() {
     #gg-help-page,#gg-ads-page { flex:1;min-height:0;overflow:auto;padding:22px clamp(16px,4vw,42px) 32px;background:#f5f6f7;color:#28313a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
     #gg-help-page[hidden],#gg-ads-page[hidden] { display:none !important; }
     .gg-ads-trigger { height:34px;padding:0 12px;flex-shrink:0;border:1px solid #d1d5da;border-radius:5px;background:#fff;color:#526174;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer; }
+    .gg-ads-trigger,#gg-ads-page { display:none !important; }
     .gg-ads-trigger:hover,.gg-ads-trigger:focus-visible { border-color:#315fbd;background:#f3f6fc;color:#315fbd;outline:none; }
     .gg-ad-tag { display:inline-block;margin:0 0 8px;padding:2px 7px;border:1px solid #cfd5dc;border-radius:3px;color:#66717d;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase; }
     .gg-ads-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); }
