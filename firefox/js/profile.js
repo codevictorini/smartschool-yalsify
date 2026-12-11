@@ -7563,6 +7563,15 @@ function gpInstallHomeStreak() {
       :host([data-smpp-theme="true"]) .tile,:host([data-smpp-theme="true"]) .day:not(.done) { border-color:var(--color-base02,#2c2c2c); background:var(--color-base01,#1c1c1c); }
       :host([data-smpp-theme="true"]) .tv { color:var(--color-text,#adadad); }
       :host([data-smpp-theme="true"]) button:disabled { border-color:var(--color-base02,#2c2c2c); background:var(--color-base01,#1c1c1c); color:var(--color-text,#adadad); }
+      :host([data-smpp-theme="true"]) { margin:0 0 14px; color:var(--color-text,#adadad); }
+      :host([data-smpp-theme="true"]) .card { padding:12px 14px; border:1px solid var(--color-base02,#2c2c2c); border-radius:14px; background:var(--color-base00,#141414); box-shadow:0 4px 14px rgba(0,0,0,.16); }
+      :host([data-smpp-theme="true"]) .tile { border-radius:10px; background:var(--color-base01,#1c1c1c); }
+      :host([data-smpp-theme="true"]) .day { border-radius:50%; background:var(--color-base01,#1c1c1c); }
+      :host([data-smpp-theme="true"]) .day.done { border-color:var(--color-accent,#e8e8e8); background:var(--color-accent,#e8e8e8); color:var(--color-base00,#141414); }
+      :host([data-smpp-theme="true"]) .day.today:not(.done) { border-color:var(--color-accent,#e8e8e8); color:var(--color-accent,#e8e8e8); }
+      :host([data-smpp-theme="true"]) .tile.streak.on svg { color:var(--color-accent,#e8e8e8); }
+      :host([data-smpp-theme="true"]) button:not(:disabled) { border-color:var(--color-accent,#e8e8e8); background:transparent; color:var(--color-accent,#e8e8e8); }
+      :host([data-smpp-theme="true"]) button:not(:disabled):hover { background:var(--color-base01,#1c1c1c); }
     </style>
     <section class="card" aria-label="Yalsify-streak">
       <div class="rossi"><div class="fox" title="Rossi"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40 24 L108 82 L52 126 Z" fill="#ff520e"/><path d="M216 24 L148 82 L204 126 Z" fill="#ff520e"/><path d="M54 52 L90 82 L62 104 Z" fill="#2b2f36"/><path d="M202 52 L166 82 L194 104 Z" fill="#2b2f36"/><path d="M128 70C176 70 214 92 222 128 214 176 176 220 128 236 80 220 42 176 34 128 42 92 80 70 128 70Z" fill="#ff520e"/><path d="M34 128C50 132 86 140 106 168 112 176 118 182 128 182 138 182 144 176 150 168 170 140 206 132 222 128 214 176 176 220 128 236 80 220 42 176 34 128Z" fill="#fff6ee"/><g class="eyes-open"><ellipse cx="94" cy="128" rx="9" ry="11" fill="#2b2f36"/><ellipse cx="162" cy="128" rx="9" ry="11" fill="#2b2f36"/><circle cx="97" cy="124" r="3" fill="#fff"/><circle cx="165" cy="124" r="3" fill="#fff"/></g><g class="eyes-happy" display="none"><path d="M84 132Q94 118 104 132M152 132Q162 118 172 132" fill="none" stroke="#2b2f36" stroke-width="6" stroke-linecap="round"/></g><path d="M116 190Q128 184 140 190 134 202 128 202 122 202 116 190Z" fill="#2b2f36"/><path d="M128 202V210M128 210Q118 218 110 212M128 210Q138 218 146 212" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/><g data-acc></g></svg></div><span class="sub streak-sub"></span></div>
