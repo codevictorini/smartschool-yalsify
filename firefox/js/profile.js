@@ -7113,14 +7113,7 @@ function gpFindHomePomodoroTarget() {
   const main = [...document.querySelectorAll("main,[role='main']")].find(
     (node) => node !== document.body && node.getClientRects().length > 0
   );
-  if (main) {
-    const greeting = [...main.querySelectorAll("*")].find((node) =>
-      /^we are ['’]t karmelieten/i.test((node.textContent || "").trim())
-    );
-    let before = greeting || main.firstElementChild;
-    while (before?.parentElement && before.parentElement !== main) before = before.parentElement;
-    return { parent: main, before };
-  }
+  if (main) return { parent: main, before: main.firstElementChild };
 
   const candidates = [
     ...document.querySelectorAll(
@@ -7293,9 +7286,6 @@ function gpInstallHomePomodoro() {
       host.dataset.smppFixedWidget = "true";
     } else if (smppNewsContainer) {
       host.dataset.smppFixedWidget = "true";
-    } else {
-      const target = gpFindHomePomodoroTarget();
-      if (target?.parent && host.parentElement === target.parent) target.parent.insertBefore(host, target.before || null);
     }
     gpSetHomeSummaryTheme();
     gpHomePomoControls.render(gpHomePomoSnapshot);
@@ -7309,7 +7299,7 @@ function gpInstallHomePomodoro() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
+      :host { position:relative; z-index:2147483000; display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; isolation:isolate; }
       * { box-sizing:border-box; }
       .card { overflow:hidden; border:1px solid #d5d9de; border-radius:6px; background:#fff; box-shadow:0 2px 7px rgba(34,48,62,.08); }
       .head { display:flex; align-items:center; gap:10px; padding:12px 14px 5px; }
