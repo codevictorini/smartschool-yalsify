@@ -957,21 +957,21 @@ function gpEnsureQuickMenuStyle() {
     }
     /* Plain, flat look */
     #${GP_QUICK_MENU_ID},
-    body.gg-smpp #${GP_QUICK_MENU_ID} { border-radius:3px !important;box-shadow:0 2px 8px rgba(0,0,0,.14) !important; }
+    body.gg-smpp #${GP_QUICK_MENU_ID} { border-radius:12px !important;box-shadow:0 5px 18px rgba(0,0,0,.16) !important; }
     #${GP_QUICK_MENU_ID}.gg-quick-modal .gg-quick-shell,
-    body.gg-smpp #${GP_QUICK_MENU_ID}.gg-quick-modal .gg-quick-shell { border-radius:3px !important;box-shadow:0 6px 20px rgba(0,0,0,.2) !important; }
+    body.gg-smpp #${GP_QUICK_MENU_ID}.gg-quick-modal .gg-quick-shell { border-radius:14px !important;box-shadow:0 8px 26px rgba(0,0,0,.22) !important; }
     #${GP_QUICK_MENU_ID} .gg-quick-icon { display:none !important; }
     #${GP_QUICK_MENU_ID} .gg-quick-search,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-search,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-homework,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-homework input,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-homework button,
-    body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-close { border-radius:3px !important; }
+    body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-close { border-radius:9px !important; }
     #${GP_QUICK_MENU_ID} .gg-quick-search-title { font-size:13px !important;font-weight:600;color:#555; }
     #${GP_QUICK_MENU_ID} .gg-quick-heading,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-heading { margin:12px 10px 4px !important;color:#7a8597 !important;font-size:11px !important;font-weight:600 !important;letter-spacing:.06em !important;text-transform:uppercase !important; }
     #${GP_QUICK_MENU_ID} .gg-quick-item,
-    body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-item { min-height:32px !important;padding:5px 10px !important;border-radius:2px !important;border-left:3px solid transparent !important;font-size:14px; }
+    body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-item { min-height:34px !important;padding:6px 10px !important;border-radius:8px !important;border-left:3px solid transparent !important;font-size:14px; }
     #${GP_QUICK_MENU_ID} .gg-quick-item:hover,
     #${GP_QUICK_MENU_ID} .gg-quick-item:focus-visible,
     body.gg-smpp #${GP_QUICK_MENU_ID} .gg-quick-item:hover,
