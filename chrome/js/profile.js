@@ -7365,14 +7365,14 @@ function gpInstallHomePomodoro() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0 0 12px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.45; }
+      :host { display:block; margin:0; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
       * { box-sizing:border-box; }
-      .card { overflow:hidden; border:1px solid #d6d8da; border-radius:20px; background:#f5f6f7; }
-      .head { display:flex; align-items:center; gap:10px; padding:13px 20px 5px; }
+      .card { overflow:hidden; border:0; border-bottom:1px solid #d5d9de; border-radius:0; background:#fff; }
+      .head { display:flex; align-items:center; gap:10px; padding:12px 14px 5px; }
       .logo { width:25px; height:25px; object-fit:contain; }
-      .title { flex:1; min-width:0; color:#ed5148; font-size:20px; font-weight:500; }
-      .intro { margin:0; padding:10px 20px 7px; font-size:14px; font-weight:600; }
-      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:0 20px 17px; }
+      .title { flex:1; min-width:0; color:#343a40; font-size:16px; font-weight:600; }
+      .intro { margin:0; padding:8px 14px 7px; color:#68727c; font-size:13px; font-weight:400; }
+      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 14px 14px; }
       .home-widget { min-width:0; }
       .home-widget[data-home-widget="overview"],.home-widget[data-home-widget="grades"] { grid-column:1 / -1; }
       .summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:8px 11px; border:1px solid #d6d6d6; border-radius:6px; background:#eeeeef; font-size:13px; }
@@ -7384,7 +7384,7 @@ function gpInstallHomePomodoro() {
       .grade-value { display:block; overflow:hidden; color:#27323c; font-size:16px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
       .grade-detail { display:block; margin-top:2px; color:#707982; font-size:11px; }
       .grade-status { margin:6px 0 0; color:#707982; font-size:11px; }
-      .summary-help { margin:6px 20px 0; color:#707982; font-size:11px; line-height:1.45; }
+      .summary-help { margin:6px 14px 0; color:#707982; font-size:11px; line-height:1.45; }
       .stat { min-width:0; min-height:68px; padding:10px 12px; border:1px solid #d5d5d5; border-radius:6px; background:#eeeeef; }
       .stat-label { display:block; margin-bottom:5px; color:#e64d3d; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.015em; }
       .stat-value { display:block; overflow:hidden; color:#27323c; font-size:17px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
