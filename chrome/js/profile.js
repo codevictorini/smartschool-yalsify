@@ -7167,42 +7167,17 @@ function gpIsLoginPage() {
 }
 
 function gpFindHomePomodoroTarget() {
-  const smppNewsContainer = document.querySelector(".smpp-news-container");
-  if (smppNewsContainer) {
-    return {
-      parent: smppNewsContainer,
-      before: smppNewsContainer.querySelector("#smpp-news-content"),
-    };
+  const news = document.querySelector(".smpp-news-container");
+  if (news) return { parent: news, before: news.querySelector("#smpp-news-content,.smpp-news-editor") || news.firstElementChild };
+  const center = document.getElementById("centercontainer") || document.querySelector(".homepage__center");
+  if (center) return { parent: center, before: center.firstElementChild };
+  for (const selector of ["main", "[role='main']", "#smscMain", "#main", ".smsc-main", ".main-content", ".content", "[class*='mainContent']", "[class*='MainContent']"]) {
+    const node = document.querySelector(selector);
+    if (!node || node === document.body || node.closest("header,nav,aside,#leftcontainer,#rightcontainer,.homepage__left,.homepage__right")) continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.width > 360 && rect.height > 80) return { parent: node, before: node.firstElementChild };
   }
-
-  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-  const main = [...document.querySelectorAll("main,[role='main']")].find(
-    (node) => node !== document.body && node.getClientRects().length > 0
-  );
-  if (main) return { parent: main, before: main.firstElementChild };
-
-  const candidates = [
-    ...document.querySelectorAll(
-      ".col-md-6,.col-sm-6,.col-lg-6,[class*='column'],[class*='content']"
-    ),
-  ]
-    .filter((node) => !node.closest(`#${GP_HOME_POMO_ID}`) && node !== document.body)
-    .map((node) => ({ node, rect: node.getBoundingClientRect() }))
-    .filter(
-      ({ rect }) =>
-        rect.width >= Math.min(280, viewportWidth * 0.3) &&
-        rect.height > 120 &&
-        rect.top < window.innerHeight
-    )
-    .sort(
-      (a, b) =>
-        Math.abs(a.rect.left + a.rect.width / 2 - viewportWidth / 2) -
-          Math.abs(b.rect.left + b.rect.width / 2 - viewportWidth / 2) ||
-        a.rect.width - b.rect.width
-    );
-  const column = candidates[0]?.node;
-  if (!column) return null;
-  return { parent: column, before: column.firstElementChild };
+  return null;
 }
 
 function gpHomeSummaryDropTargetAt(x, y, host) {
@@ -7365,14 +7340,14 @@ function gpInstallHomePomodoro() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
+      :host { display:block; position:relative; z-index:2; width:auto; margin:16px 24px 12px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
       * { box-sizing:border-box; }
-      .card { overflow:hidden; border:1px solid #d5d9de; border-radius:6px; background:#fff; box-shadow:0 2px 7px rgba(34,48,62,.08); }
-      .head { display:flex; align-items:center; gap:10px; padding:12px 14px 5px; }
+      .card { overflow:hidden; border:1px solid #d4d8dd; border-radius:2px; background:#fff; box-shadow:0 1px 3px rgba(34,48,62,.08); }
+      .head { display:flex; align-items:center; gap:10px; padding:12px 16px 6px; border-bottom:1px solid #edf0f2; }
       .logo { width:25px; height:25px; object-fit:contain; }
-      .title { flex:1; min-width:0; color:#343a40; font-size:16px; font-weight:600; }
-      .intro { margin:0; padding:8px 14px 7px; color:#68727c; font-size:13px; font-weight:400; }
-      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 14px 14px; }
+      .title { flex:1; min-width:0; color:#263449; font-size:17px; font-weight:700; }
+      .intro { margin:0; padding:10px 16px 8px; color:#68727c; font-size:13px; font-weight:400; }
+      .widgets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 16px 16px; }
       .home-widget { min-width:0; }
       .home-widget[data-home-widget="overview"],.home-widget[data-home-widget="grades"] { grid-column:1 / -1; }
       .summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:9px 11px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; font-size:13px; }
@@ -7384,7 +7359,7 @@ function gpInstallHomePomodoro() {
       .grade-value { display:block; overflow:hidden; color:#27323c; font-size:16px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
       .grade-detail { display:block; margin-top:2px; color:#707982; font-size:11px; }
       .grade-status { margin:6px 0 0; color:#707982; font-size:11px; }
-      .summary-help { margin:6px 14px 0; color:#707982; font-size:11px; line-height:1.45; }
+      .summary-help { margin:7px 16px 0; color:#707982; font-size:11px; line-height:1.45; }
       .stat { min-width:0; min-height:68px; padding:10px 12px; border:1px solid #d9dee4; border-radius:4px; background:#f8f9fa; }
       .stat-label { display:block; margin-bottom:5px; color:#f05223; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.015em; }
       .stat-value { display:block; overflow:hidden; color:#27323c; font-size:17px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
@@ -7404,7 +7379,7 @@ function gpInstallHomePomodoro() {
       :host(.gp-home-summary-dragging) { opacity:.65; }
       :host([data-smpp-fixed-widget="true"]) { margin:0 1rem 12px; width:calc(100% - 2rem); }
       button:focus-visible { outline:2px solid #245eaa; outline-offset:2px; }
-      @media(max-width:560px) { .widgets,.grade-stats { grid-template-columns:1fr; } .summary { align-items:flex-start; flex-direction:column; } }
+      @media(max-width:560px) { :host { margin:12px 12px 10px; }.widgets,.grade-stats { grid-template-columns:1fr; } .summary { align-items:flex-start; flex-direction:column; } }
       :host([data-smpp-theme="true"]) { color:var(--color-text,#adadad); }
       :host([data-smpp-theme="true"]) .card { border-color:var(--color-base02,#2c2c2c); background:var(--color-base00,#141414); color:var(--color-text,#adadad); }
       :host([data-smpp-theme="true"]) .title,
