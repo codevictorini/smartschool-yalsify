@@ -172,6 +172,17 @@ const GP_THEME_STYLES = Object.freeze({
   beach: "beach",
   neon: "neon",
 });
+const GP_PREMIUM_THEME_SIGNATURES = Object.freeze({
+  "#356b49|#eff5ee|verdana": "forest",
+  "#39724b|#f0f5f0|verdana": "forest",
+  "#2d7b86|#edf7f5|trebuchet": "beach",
+  "#ff2bd6|#100a24|trebuchet": "neon",
+});
+const GP_PREMIUM_THEME_IMAGES = Object.freeze({
+  forest: "images/premium-forest.jpg",
+  beach: "images/premium-beach.jpg",
+  neon: "images/premium-neon.jpg",
+});
 const GP_QUICK_BTN_ID = "gg-quick-btn";
 const GP_QUICK_MENU_ID = "gg-quick-menu";
 const GP_QUICK_MENU_STY = "gg-quick-menu-style";
@@ -4915,6 +4926,9 @@ function gpGetNavigationTextColor(color) {
 function gpThemeStyleFor(colors, fontFamily) {
   const navigation = gpValidColor(colors?.navigation)?.toLowerCase();
   const background = gpValidColor(colors?.background)?.toLowerCase();
+  const signature = `${navigation}|${background}|${fontFamily}`;
+  const presetStyle = GP_PREMIUM_THEME_SIGNATURES[signature];
+  if (presetStyle) return presetStyle;
   const theme = GP_THEME_LIBRARY.find(
     (item) =>
       item.navigation.toLowerCase() === navigation &&
@@ -4927,11 +4941,12 @@ function gpThemeStyleFor(colors, fontFamily) {
 function gpThemeStyleCss(style, navigation, background) {
   if (!style) return "";
   const navigationText = gpGetNavigationTextColor(navigation);
+  const imageUrl = chrome.runtime.getURL(GP_PREMIUM_THEME_IMAGES[style]);
   const calm =
     style === "forest"
       ? {
           gradient:
-            "radial-gradient(circle at 14% 12%,rgba(255,255,255,.72),transparent 34%),linear-gradient(145deg,#f7faf6,#dce8d7)",
+            "radial-gradient(circle at 14% 12%,rgba(255,255,255,.42),transparent 34%),linear-gradient(145deg,rgba(247,250,246,.42),rgba(220,232,215,.28))",
           surface: "rgba(255,255,255,.84)",
           border: "#bfd0ba",
           text: "#26382b",
@@ -4939,7 +4954,7 @@ function gpThemeStyleCss(style, navigation, background) {
         }
       : {
           gradient:
-            "radial-gradient(circle at 18% 14%,rgba(255,255,255,.82),transparent 38%),linear-gradient(150deg,#f4fbfa,#d6e8e8)",
+            "radial-gradient(circle at 18% 14%,rgba(255,255,255,.48),transparent 38%),linear-gradient(150deg,rgba(244,251,250,.44),rgba(214,232,232,.26))",
           surface: "rgba(255,255,255,.86)",
           border: "#b9d7d8",
           text: "#244044",
@@ -4947,7 +4962,7 @@ function gpThemeStyleCss(style, navigation, background) {
         };
   const neon = {
     gradient:
-      "radial-gradient(circle at 18% 12%,rgba(255,43,214,.24),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.22),transparent 34%),linear-gradient(145deg,#100a24,#081c29)",
+      "radial-gradient(circle at 18% 12%,rgba(255,43,214,.28),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.24),transparent 34%),linear-gradient(145deg,rgba(16,10,36,.72),rgba(8,28,41,.58))",
     surface: "rgba(26,18,48,.94)",
     border: "#5e3a92",
     text: "#f7f3ff",
@@ -4959,7 +4974,7 @@ function gpThemeStyleCss(style, navigation, background) {
     body,
     body :is(#smscMain,main,.smsc-main,.smsc-content,.smsc-page,.page-content,.content-wrapper,.app-content,.main-content) {
       background-color:${background} !important;
-      background-image:${palette.gradient} !important;
+      background-image:${palette.gradient},url("${imageUrl}") !important;
       background-position:center center !important;
       background-size:cover !important;
       background-repeat:no-repeat !important;
@@ -6854,12 +6869,13 @@ function gpThemeDecode(text) {
 
 function gpThemePreviewBackground(theme) {
   const style = GP_THEME_STYLES[theme.id];
+  const imageUrl = style ? chrome.runtime.getURL(GP_PREMIUM_THEME_IMAGES[style]) : "";
   if (style === "forest")
-    return "radial-gradient(circle at 15% 12%,rgba(255,255,255,.8),transparent 38%),linear-gradient(145deg,#f7faf6,#dce8d7)";
+    return `radial-gradient(circle at 15% 12%,rgba(255,255,255,.42),transparent 38%),linear-gradient(145deg,rgba(247,250,246,.42),rgba(220,232,215,.28)),url("${imageUrl}")`;
   if (style === "beach")
-    return "radial-gradient(circle at 18% 12%,rgba(255,255,255,.86),transparent 40%),linear-gradient(150deg,#f4fbfa,#d6e8e8)";
+    return `radial-gradient(circle at 18% 12%,rgba(255,255,255,.48),transparent 40%),linear-gradient(150deg,rgba(244,251,250,.44),rgba(214,232,232,.26)),url("${imageUrl}")`;
   if (style === "neon")
-    return "radial-gradient(circle at 18% 12%,rgba(255,43,214,.32),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.28),transparent 34%),linear-gradient(145deg,#100a24,#081c29)";
+    return `radial-gradient(circle at 18% 12%,rgba(255,43,214,.28),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.24),transparent 34%),linear-gradient(145deg,rgba(16,10,36,.72),rgba(8,28,41,.58)),url("${imageUrl}")`;
   return `linear-gradient(135deg,${theme.navigation},${theme.background})`;
 }
 
