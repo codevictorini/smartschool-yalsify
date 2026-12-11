@@ -7565,10 +7565,12 @@ function gpFindHomeLeftColumn() {
 
 const GP_STREAK_ENABLED_KEY = "yalsify_streak_enabled";
 let gpStreakEnabled = true;
+let gpStreakObserver = null;
 chrome.storage.local.get({ [GP_STREAK_ENABLED_KEY]: true }, (stored) => {
   void chrome.runtime.lastError;
   gpStreakEnabled = stored[GP_STREAK_ENABLED_KEY] !== false;
   gpInstallHomeStreak();
+  gpStartStreakWatcher();
 });
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || !changes[GP_STREAK_ENABLED_KEY]) return;
@@ -7599,7 +7601,7 @@ function gpInstallHomeStreak() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { display:block; margin:0; color:#343a40; font-family:inherit; font-size:14px; line-height:1.35; }
+      :host { display:block; width:100%;max-width:100%;min-width:0;overflow:hidden;margin:0; color:#343a40; font-family:inherit; font-size:14px; line-height:1.35; }
       * { box-sizing:border-box; }
       .card { padding:12px 14px; border:0; border-bottom:1px solid #d5d9de; border-radius:0; background:#fff; }
       .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -7629,7 +7631,7 @@ function gpInstallHomeStreak() {
       :host([data-smpp-theme="true"]) .tile,:host([data-smpp-theme="true"]) .day:not(.done) { border-color:var(--color-base02,#2c2c2c); background:var(--color-base01,#1c1c1c); }
       :host([data-smpp-theme="true"]) .tv { color:var(--color-text,#adadad); }
       :host([data-smpp-theme="true"]) button:disabled { border-color:var(--color-base02,#2c2c2c); background:var(--color-base01,#1c1c1c); color:var(--color-text,#adadad); }
-      :host([data-smpp-theme="true"]) { margin:0 0 14px; color:var(--color-text,#adadad); }
+      :host([data-smpp-theme="true"]) { width:100%;max-width:100%;margin:0 0 14px; color:var(--color-text,#adadad); }
       :host([data-smpp-theme="true"]) .card { padding:12px 14px; border:1px solid var(--color-base02,#2c2c2c); border-radius:14px; background:var(--color-base00,#141414); box-shadow:0 4px 14px rgba(0,0,0,.16); }
       :host([data-smpp-theme="true"]) .tile { border-radius:10px; background:var(--color-base01,#1c1c1c); }
       :host([data-smpp-theme="true"]) .day { border-radius:50%; background:var(--color-base01,#1c1c1c); }
@@ -7676,6 +7678,21 @@ function gpInstallHomeStreak() {
   });
   target.parent.insertBefore(host, target.before || null);
   if (gpIsSmartschoolPlusActive()) host.dataset.smppTheme = "true";
+}
+
+function gpStartStreakWatcher() {
+  if (gpStreakObserver || !document.body) return;
+  let queued = false;
+  gpStreakObserver = new MutationObserver(() => {
+    if (queued || !gpStreakEnabled || !gpIsHomePage()) return;
+    if (document.getElementById(GP_STREAK_CARD_ID)?.isConnected) return;
+    queued = true;
+    setTimeout(() => {
+      queued = false;
+      if (gpStreakEnabled) gpInstallHomeStreak();
+    }, 120);
+  });
+  gpStreakObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 function gpSetHomeSummaryTheme() {
