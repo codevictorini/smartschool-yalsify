@@ -29,6 +29,9 @@ a:hover { border-color:var(--accent-dark);background:var(--accent-dark); }
 .extension-meta,.extension-description,.extension-compatibility { display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.45; }
 .extension-compatibility.overlap { color:#8f4b12; }
 .extension-compatibility.clear { color:#1d6a41; }
+.popup-links { display:flex;gap:14px;justify-content:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line); }
+.popup-links a { display:inline;margin:0;border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600; }
+.popup-links a:hover { border:0;background:transparent;color:var(--accent); }
 
 .whatsnew-btn { display:flex;width:100%;min-height:36px;align-items:center;justify-content:center;margin-top:14px;border:1px solid var(--accent);border-radius:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;font-weight:650;cursor:pointer; }
 .whatsnew-btn:hover { background:rgba(255,82,14,.08); }

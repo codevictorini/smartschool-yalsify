@@ -7299,7 +7299,7 @@ function gpInstallHomePomodoro() {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
     <style>
-      :host { position:relative; z-index:2147483000; display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; isolation:isolate; }
+      :host { display:block; margin:0 0 14px; color:#343a40; font-family:inherit; font-size:14px; line-height:1.4; }
       * { box-sizing:border-box; }
       .card { overflow:hidden; border:1px solid #d5d9de; border-radius:6px; background:#fff; box-shadow:0 2px 7px rgba(34,48,62,.08); }
       .head { display:flex; align-items:center; gap:10px; padding:12px 14px 5px; }
