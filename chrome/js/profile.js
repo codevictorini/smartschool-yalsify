@@ -2333,6 +2333,7 @@ function gpInjectBtn() {
   gpBuildMenu();
   const existingButton = document.getElementById(GP_BTN_ID);
   if (existingButton) {
+    gpWireYalsifyButton(existingButton);
     existingButton.classList.remove("js-btn-home");
     gpPlaceYalsifyButton(topnav, existingButton);
     if (gpExtensionEnabled) {
@@ -2358,6 +2359,7 @@ function gpInjectBtn() {
     gpMentionCount ? `${gpMenuTitle}, ${gpMentionCount} nieuwe vermeldingen` : gpMenuTitle
   );
 
+  gpWireYalsifyButton(btn);
   gpPlaceYalsifyButton(topnav, btn);
   if (gpExtensionEnabled) {
     gpInjectQuickBtn();
@@ -2466,6 +2468,17 @@ window.ggRefreshYalsifyPinnedTools = gpRenderPinnedButtons;
 function gpMenuIsOpen() {
   const menu = document.getElementById(GP_MENU_ID);
   return Boolean(menu && !menu.hidden);
+}
+
+function gpWireYalsifyButton(button) {
+  if (!button || button.dataset.ggYalsifyClickWired === "true") return;
+  button.dataset.ggYalsifyClickWired = "true";
+  button.removeAttribute("data-gg-toggle");
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    gpMenuIsOpen() ? gpMenuClose() : gpMenuOpen();
+  });
 }
 
 function gpMenuOpen() {
