@@ -22,20 +22,27 @@ insert into public.yalsify_profile_themes (id, name, navigation, background, fon
 values
   ('smartschool', 'Smartschool', '#ff520e', '#f6f7f8', 'system', 1),
   ('ocean', 'Oceaan', '#1677a8', '#eef6f9', 'system', 2),
-  ('forest', 'Bos', '#39724b', '#f0f5f0', 'verdana', 3),
-  ('lavender', 'Lavendel', '#7562a8', '#f5f2fa', 'arial', 4),
-  ('rose', 'Roos', '#b9516b', '#fbf1f3', 'georgia', 5),
-  ('slate', 'Leisteen', '#465466', '#f1f3f5', 'system', 6),
-  ('mint', 'Mint', '#267768', '#edf8f4', 'system', 7),
-  ('sky', 'Hemelsblauw', '#37689a', '#eef5fc', 'arial', 8),
-  ('sunset', 'Zonsondergang', '#a94b36', '#fff2eb', 'georgia', 9),
-  ('butter', 'Vanille', '#80651a', '#fff9e7', 'system', 10),
-  ('plum', 'Pruim', '#704d70', '#f7f0f7', 'georgia', 11),
-  ('coral', 'Koraal', '#b94c58', '#fff0f1', 'arial', 12),
-  ('graphite', 'Grafiet', '#3f4b57', '#f0f2f4', 'system', 13),
-  ('lagoon', 'Lagune', '#176d78', '#edf7f8', 'verdana', 14),
-  ('peach', 'Perzik', '#ad6335', '#fff4ea', 'trebuchet', 15)
-on conflict (id) do nothing;
+  ('forest', 'Rustig bos', '#39724b', '#f0f5f0', 'verdana', 3),
+  ('beach', 'Rustig strand', '#2d7b86', '#edf7f5', 'trebuchet', 4),
+  ('neon', 'Neon', '#ff2bd6', '#100a24', 'trebuchet', 5),
+  ('lavender', 'Lavendel', '#7562a8', '#f5f2fa', 'arial', 6),
+  ('rose', 'Roos', '#b9516b', '#fbf1f3', 'georgia', 7),
+  ('slate', 'Leisteen', '#465466', '#f1f3f5', 'system', 8),
+  ('mint', 'Mint', '#267768', '#edf8f4', 'system', 9),
+  ('sky', 'Hemelsblauw', '#37689a', '#eef5fc', 'arial', 10),
+  ('sunset', 'Zonsondergang', '#a94b36', '#fff2eb', 'georgia', 11),
+  ('butter', 'Vanille', '#80651a', '#fff9e7', 'system', 12),
+  ('plum', 'Pruim', '#704d70', '#f7f0f7', 'georgia', 13),
+  ('coral', 'Koraal', '#b94c58', '#fff0f1', 'arial', 14),
+  ('graphite', 'Grafiet', '#3f4b57', '#f0f2f4', 'system', 15),
+  ('lagoon', 'Lagune', '#176d78', '#edf7f8', 'verdana', 16),
+  ('peach', 'Perzik', '#ad6335', '#fff4ea', 'trebuchet', 17)
+on conflict (id) do update set
+  name = excluded.name,
+  navigation = excluded.navigation,
+  background = excluded.background,
+  font = excluded.font,
+  sort_order = excluded.sort_order;
 
 create or replace function public.yalsify_profile_themes_get()
 returns jsonb

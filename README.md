@@ -30,7 +30,7 @@ Via de Yalsify-knop in Smartschool kun je onder andere:
 - je weergavenaam en profielfoto aanpassen;
 - de navigatie- en achtergrondkleur kiezen;
 - een lettertype, thema of achtergrondafbeelding instellen;
-- een thema delen of een thema uit de thema-bibliotheek toepassen;
+- een thema delen of een thema uit de thema-bibliotheek toepassen, waaronder rustig bos, rustig strand en neon;
 - het Yalsify-menu aan- en uitzetten en de volgorde wijzigen;
 - namen en pictogrammen van topbar-items aanpassen;
 - de plaats van de Yalsify-knop in de topbar kiezen;

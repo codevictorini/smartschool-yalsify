@@ -117,10 +117,24 @@ let GP_THEME_LIBRARY = [
   },
   {
     id: "forest",
-    name: "Bos",
+    name: "Rustig bos",
     navigation: "#356b49",
     background: "#eff5ee",
     font: "verdana",
+  },
+  {
+    id: "beach",
+    name: "Rustig strand",
+    navigation: "#2d7b86",
+    background: "#edf7f5",
+    font: "trebuchet",
+  },
+  {
+    id: "neon",
+    name: "Neon",
+    navigation: "#ff2bd6",
+    background: "#100a24",
+    font: "trebuchet",
   },
   {
     id: "lavender",
@@ -153,6 +167,11 @@ let GP_THEME_LIBRARY = [
   { id: "lagoon", name: "Lagune", navigation: "#155e68", background: "#edf5f5", font: "verdana" },
   { id: "peach", name: "Perzik", navigation: "#96552f", background: "#fff3e8", font: "trebuchet" },
 ];
+const GP_THEME_STYLES = Object.freeze({
+  forest: "forest",
+  beach: "beach",
+  neon: "neon",
+});
 const GP_QUICK_BTN_ID = "gg-quick-btn";
 const GP_QUICK_MENU_ID = "gg-quick-menu";
 const GP_QUICK_MENU_STY = "gg-quick-menu-style";
@@ -4396,7 +4415,7 @@ function gpApply({
   gpApplyMenuTitle(menuTitle);
   gpApplyTabTitle(tabTitle);
   gpApplyHomeWidgetPrefs(homeWidgetPrefs);
-  gpApplyColors(colors);
+  gpApplyColors(colors, fontFamily);
   gpApplyFavicon(useYalsifyFavicon === true, faviconImage);
   gpApplyBackground(backgroundImage);
   gpApplyNavigation(navigation);
@@ -4880,7 +4899,86 @@ function gpGetNavigationTextColor(color) {
   return whiteContrast >= inkContrast ? "#fff" : "#263246";
 }
 
-function gpApplyColors(colors) {
+function gpThemeStyleFor(colors, fontFamily) {
+  const navigation = gpValidColor(colors?.navigation)?.toLowerCase();
+  const background = gpValidColor(colors?.background)?.toLowerCase();
+  const theme = GP_THEME_LIBRARY.find(
+    (item) =>
+      item.navigation.toLowerCase() === navigation &&
+      item.background.toLowerCase() === background &&
+      item.font === fontFamily
+  );
+  return GP_THEME_STYLES[theme?.id] || "";
+}
+
+function gpThemeStyleCss(style, navigation, background) {
+  if (!style) return "";
+  const navigationText = gpGetNavigationTextColor(navigation);
+  const calm =
+    style === "forest"
+      ? {
+          gradient:
+            "radial-gradient(circle at 14% 12%,rgba(255,255,255,.72),transparent 34%),linear-gradient(145deg,#f7faf6,#dce8d7)",
+          surface: "rgba(255,255,255,.84)",
+          border: "#bfd0ba",
+          text: "#26382b",
+          shadow: "rgba(42,76,49,.12)",
+        }
+      : {
+          gradient:
+            "radial-gradient(circle at 18% 14%,rgba(255,255,255,.82),transparent 38%),linear-gradient(150deg,#f4fbfa,#d6e8e8)",
+          surface: "rgba(255,255,255,.86)",
+          border: "#b9d7d8",
+          text: "#244044",
+          shadow: "rgba(39,95,103,.12)",
+        };
+  const neon = {
+    gradient:
+      "radial-gradient(circle at 18% 12%,rgba(255,43,214,.24),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.22),transparent 34%),linear-gradient(145deg,#100a24,#081c29)",
+    surface: "rgba(26,18,48,.94)",
+    border: "#5e3a92",
+    text: "#f7f3ff",
+    shadow: "rgba(255,43,214,.24)",
+  };
+  const palette = style === "neon" ? neon : calm;
+  const exclusions = `:not(#${GP_MOD_ID}):not(#${GP_MOD_ID} *):not(#${GP_MENU_ID}):not(#${GP_MENU_ID} *):not(#gg-yalsify-bd):not(#gg-yalsify-bd *):not(#gg-gridgrades-chat):not(#gg-gridgrades-chat *):not(#gg-chat-profile):not(#gg-chat-profile *):not(#gp-toast)`;
+  return `
+    body,
+    body :is(#smscMain,main,.smsc-main,.smsc-content,.smsc-page,.page-content,.content-wrapper,.app-content,.main-content) {
+      background-color:${background} !important;
+      background-image:${palette.gradient} !important;
+      background-position:center center !important;
+      background-size:cover !important;
+      background-repeat:no-repeat !important;
+      background-attachment:fixed !important;
+      color:${palette.text} !important;
+    }
+    body :is(.smsc-card,.smsc-panel,.smsc-block,.card,.panel,.content-card,.tile,.widget,.smsc-widget)${exclusions} {
+      background:${palette.surface} !important;
+      border-color:${palette.border} !important;
+      box-shadow:0 8px 24px ${palette.shadow} !important;
+      color:${palette.text} !important;
+    }
+    body :is(button,input[type="submit"],input[type="button"],.btn,[role="button"])${exclusions} {
+      background:${navigation} !important;
+      border-color:${style === "neon" ? "#00e5ff" : navigation} !important;
+      color:${navigationText} !important;
+      box-shadow:${style === "neon" ? `0 0 18px ${palette.shadow}` : "none"} !important;
+      transition:filter .16s ease,box-shadow .16s ease !important;
+    }
+    body :is(button,input[type="submit"],input[type="button"],.btn,[role="button"]):hover${exclusions} {
+      filter:brightness(1.08) !important;
+      box-shadow:${style === "neon" ? "0 0 24px rgba(0,229,255,.34)" : `0 3px 10px ${palette.shadow}`} !important;
+    }
+    body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),textarea,select)${exclusions} {
+      background:${palette.surface} !important;
+      border-color:${palette.border} !important;
+      color:${palette.text} !important;
+    }
+  `;
+}
+
+function gpApplyColors(colors, fontFamily) {
   const styleId = "gg-profile-colors";
   let style = document.getElementById(styleId);
   const navigation = gpValidColor(colors?.navigation);
@@ -4890,6 +4988,7 @@ function gpApplyColors(colors) {
     return;
   }
   const navigationText = navigation ? gpGetNavigationTextColor(navigation) : "";
+  const themeStyle = navigation && background ? gpThemeStyleFor(colors, fontFamily) : "";
   if (!style) {
     style = document.createElement("style");
     style.id = styleId;
@@ -4897,7 +4996,8 @@ function gpApplyColors(colors) {
   }
   style.textContent = `
     ${navigation ? `:is(.smsc-top-bar,.smsc-top,#smsc-top,.smsc-header,.topnav,[role="banner"],nav){background-color:${navigation} !important;color:${navigationText} !important;}:is(.smsc-top-bar,.smsc-top,#smsc-top,.smsc-header,.topnav,[role="banner"],nav) :is(a,button){color:${navigationText} !important;}` : ""}
-    ${background ? `:is(body,#smscMain,main,.smsc-main,.smsc-content){background-color:${background} !important;}` : ""}
+    ${background && !themeStyle ? `:is(body,#smscMain,main,.smsc-main,.smsc-content){background-color:${background} !important;}` : ""}
+    ${themeStyle ? gpThemeStyleCss(themeStyle, navigation, background) : ""}
   `;
 }
 
@@ -6739,6 +6839,17 @@ function gpThemeDecode(text) {
   return { navigation: data.n.toLowerCase(), background: data.b.toLowerCase(), font: data.f };
 }
 
+function gpThemePreviewBackground(theme) {
+  const style = GP_THEME_STYLES[theme.id];
+  if (style === "forest")
+    return "radial-gradient(circle at 15% 12%,rgba(255,255,255,.8),transparent 38%),linear-gradient(145deg,#f7faf6,#dce8d7)";
+  if (style === "beach")
+    return "radial-gradient(circle at 18% 12%,rgba(255,255,255,.86),transparent 40%),linear-gradient(150deg,#f4fbfa,#d6e8e8)";
+  if (style === "neon")
+    return "radial-gradient(circle at 18% 12%,rgba(255,43,214,.32),transparent 32%),radial-gradient(circle at 82% 78%,rgba(0,229,255,.28),transparent 34%),linear-gradient(145deg,#100a24,#081c29)";
+  return `linear-gradient(135deg,${theme.navigation},${theme.background})`;
+}
+
 function gpWireThemeShare(modal) {
   const message = modal.querySelector("#gp-theme-share-msg");
   const say = (text, error = false) => {
@@ -6845,6 +6956,7 @@ function gpWireThemeLibrary(modal) {
         const previewPage = document.createElement("span");
         previewPage.className = "gp-theme-preview-page";
         previewPage.style.backgroundColor = theme.background;
+        previewPage.style.backgroundImage = gpThemePreviewBackground(theme);
         const sample = document.createElement("span");
         sample.textContent = "Aa";
         sample.style.color = theme.navigation;
